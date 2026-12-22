@@ -1,0 +1,204 @@
+{
+ "title": "Pixel Past",
+ "icon": "🕹️",
+ "tagline": "PRESS START. From blips on a screen to whole worlds.",
+ "theme": {
+  "bg": "#0b0420",
+  "card": "#160a35",
+  "ink": "#e9e4ff",
+  "accent": "#ff3df2",
+  "style": "neon"
+ },
+ "exhibits": [
+  {
+   "i": "🎾",
+   "t": "The First Bleeps",
+   "s": "1958 and 1972",
+   "x": "In 1958, a scientist named William Higinbotham made a tennis game on a laboratory screen for visitors. In 1972, an arcade game of table tennis with two paddles and a dot became a huge hit.",
+   "f": "Early game machines had no pictures stored inside: the dots were drawn by the circuits themselves.",
+   "see": "video-game",
+   "img": {
+    "u": "data/photos/game-bleeps.webp",
+    "t": "Tennis for Two, from 1958, played on an oscilloscope screen",
+    "spots": [
+     [
+      "Ball",
+      0.55,
+      0.4,
+      "The ball was a dot of light bouncing over the net."
+     ],
+     [
+      "Knobs",
+      0.08,
+      0.25,
+      "Players had a box each with a knob and a button to hit the ball."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "👾",
+   "t": "The Arcade Age",
+   "s": "Late 1970s and 1980s",
+   "x": "Arcades were rooms full of big game cabinets. You put in a coin and tried to beat the high score. Space shooters and maze games had players lining up.",
+   "f": "High-score tables let players type just three letters for their name.",
+   "img": {
+    "u": "data/photos/game-arcade.webp",
+    "t": "An arcade game cabinet",
+    "spots": [
+     [
+      "Screen",
+      0.5,
+      0.28,
+      "The game showed on a big screen inside the cabinet."
+     ],
+     [
+      "Controls",
+      0.5,
+      0.45,
+      "A joystick and buttons, and a slot for coins underneath."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "📺",
+   "t": "Games at Home",
+   "s": "Consoles",
+   "x": "Game consoles plugged into the family TV. Games came on cartridges, plastic cases with chips inside. Now the arcade could be in your living room.",
+   "f": "Some early cartridges held less information than a single photo on a phone today.",
+   "img": {
+    "u": "data/photos/game-home.webp",
+    "t": "The Magnavox Odyssey, the first home game console, from 1972",
+    "spots": [
+     [
+      "Console",
+      0.6,
+      0.35,
+      "It plugged into a TV and drew simple white squares and lines."
+     ],
+     [
+      "Controller",
+      0.15,
+      0.55,
+      "Each player turned knobs to move."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🟩",
+   "t": "Pixels",
+   "s": "Tiny squares",
+   "x": "Early game characters were made of a few chunky squares called pixels. Artists had to show a whole hero with just a few colours in a small grid. That chunky look is called pixel art.",
+   "f": "Pixel art is still popular, and some new games are made in that style on purpose.",
+   "see": "computer",
+   "img": {
+    "u": "data/photos/game-pixels.webp",
+    "t": "Close up, a picture on a screen is made of tiny squares",
+    "spots": [
+     [
+      "Pixels",
+      0.85,
+      0.4,
+      "Zoom in on a screen and lines become steps of tiny squares: pixels."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🎮",
+   "t": "Handhelds",
+   "s": "Games in your pocket",
+   "x": "Handheld game machines let you play anywhere: in the car, on a trip, under the covers. Early ones had small green-and-black screens and ran on AA batteries.",
+   "f": "Some handhelds could run for over 10 hours on four AA batteries.",
+   "img": {
+    "u": "data/photos/game-handheld.webp",
+    "t": "A handheld game console with two screens",
+    "spots": [
+     [
+      "Screens",
+      0.55,
+      0.3,
+      "Two screens; the bottom one could be touched."
+     ],
+     [
+      "Buttons",
+      0.7,
+      0.65,
+      "Buttons for your thumbs."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🧊",
+   "t": "The Third Dimension",
+   "s": "The 1990s",
+   "x": "In the 1990s, games started using 3D shapes called polygons. Players could run around whole worlds and move the camera.",
+   "f": "The first 3D characters were made from just a few hundred triangles.",
+   "img": {
+    "u": "data/photos/game-3d.webp",
+    "t": "A dolphin made of flat triangles, called polygons",
+    "spots": [
+     [
+      "Triangles",
+      0.5,
+      0.4,
+      "Lots of small flat shapes joined together make a 3D shape a computer can draw."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌐",
+   "t": "Playing Together",
+   "s": "Online and side by side",
+   "x": "Games became a way to play with friends, from two players on one couch to whole teams. Building games let players create their own worlds block by block.",
+   "f": "Many game makers started as kids who made their own simple games.",
+   "img": {
+    "u": "data/photos/game-together.webp",
+    "t": "Thousands of players at a LAN party in Sweden, 2004",
+    "spots": [
+     [
+      "Players",
+      0.5,
+      0.75,
+      "Players bring their own computers and connect them together to play."
+     ],
+     [
+      "Screens",
+      0.5,
+      0.3,
+      "Every light is a screen: this hall held thousands of players."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🛠️",
+   "t": "You Can Make Games",
+   "s": "Game designers",
+   "x": "Games are made by artists, musicians, writers and programmers working together. You can start by drawing your own game level on paper, or by making up rules for a game with friends.",
+   "f": "Board games are thousands of years old: the Royal Game of Ur was played in Mesopotamia over 4,000 years ago.",
+   "img": {
+    "u": "data/photos/game-make.webp",
+    "t": "People making games together at a game jam",
+    "spots": [
+     [
+      "Laptop",
+      0.55,
+      0.45,
+      "Programmers write the code that makes a game work."
+     ],
+     [
+      "Game pieces",
+      0.4,
+      0.82,
+      "Many games start as paper and card versions, to test the rules."
+     ]
+    ]
+   }
+  }
+ ]
+}

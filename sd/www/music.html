@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Studio · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #1d1638; color: #fff; }
+  .ctrl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .ctrl select { background: #2c2350; color: #fff; border-color: #463a7a; }
+  .seq { display: grid; grid-template-columns: 64px repeat(16, 1fr); gap: 4px; user-select: none; touch-action: none; }
+  .lab { font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: flex-end; padding-right: 6px; opacity: .8; }
+  .cell { height: var(--ch, 32px); border-radius: 8px; background: #2c2350; border: 0; padding: 0; }
+  .cell.beat { background: #372c63; }
+  .cell.on { background: var(--c); box-shadow: 0 0 12px var(--c); }
+  .cell.now { outline: 2px solid #fff; }
+  .drum .cell.on { border-radius: 50%; }
+  .sep { grid-column: 1 / -1; height: 8px; }
+  #title { width: 180px; }
+  .seq.half { grid-template-columns: 52px repeat(8, 1fr); }
+  .seq.half.a .cell.s2, .seq.half.b .cell.s1 { display: none; }
+  #halfBtn { display: none; }
+  @media (max-width: 640px) { #halfBtn { display: inline-block; } .ctrl label { font-size: 15px; } #title { width: 130px; } }
+</style>
+</head>
+<body data-page="music">
+<div class="wrap">
+  <div class="ctrl">
+    <button class="btn mint" id="play" style="min-width:110px">▶ Play</button>
+    <label>Speed <select id="tempo"><option value="80">Slow</option><option value="110" selected>Medium</option><option value="140">Fast</option><option value="170">Super fast</option></select></label>
+    <label>Sound <select id="inst"><option value="ins:piano">Piano</option><option value="ins:guitar">Guitar</option><option value="ins:harp">Harp</option><option value="ins:violin">Violin</option><option value="triangle">Flute</option><option value="ins:clarinet">Clarinet</option><option value="ins:saxophone">Saxophone</option><option value="ins:trumpet">Trumpet</option><option value="ins:balafon">Xylophone</option><option value="sine">Marimba</option><option value="square">Robot</option><option value="sawtooth">Buzzy</option></select></label>
+    <button class="btn alt" id="clear">🗑️ Clear</button>
+    <span style="flex:1"></span>
+    <input type="text" id="title" maxlength="32" placeholder="Song name">
+    <button class="btn" id="save">💾 Save</button>
+    <span class="egg" data-egg="9">🗝️</span>
+  </div>
+  <p><button class="btn sky" id="halfBtn">Beats 1–8 ▶</button></p>
+  <div class="seq" id="seq"></div>
+  <p id="loaded" class="muted" style="color:#b9b0e0"></p>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/synth.js"></script>
+<script>
+const NOTES = [['C6', 1046.5], ['A5', 880], ['G5', 784], ['E5', 659.3], ['D5', 587.3], ['C5', 523.3], ['A4', 440], ['G4', 392], ['E4', 329.6], ['D4', 293.7], ['C4', 261.6]];
+const DRUMS = ['Hat', 'Snare', 'Kick'];
+const ROWS = NOTES.length + DRUMS.length, STEPS = 16;
+let grid = Array.from({ length: ROWS }, () => Array(STEPS).fill(0));
+const seq = document.getElementById('seq');
+const cells = [];
+let build = function () {
+  seq.innerHTML = '';
+  for (let r = 0; r < ROWS; r++) {
+    if (r === NOTES.length) seq.appendChild(KN.el('<div class="sep"></div>'));
+    const drum = r >= NOTES.length;
+    seq.appendChild(KN.el(`<div class="lab">${drum ? DRUMS[r - NOTES.length] : NOTES[r][0]}</div>`));
+    cells[r] = [];
+    for (let s = 0; s < STEPS; s++) {
+      const hue = drum ? 30 + (r - NOTES.length) * 40 : (r * 33) % 360;
+      const b = KN.el(`<button class="cell ${s % 4 === 0 ? 'beat' : ''} ${s < 8 ? 's1' : 's2'} ${grid[r][s] ? 'on' : ''}" style="--c:hsl(${hue},90%,60%)"></button>`);
+      b.dataset.r = r; b.dataset.s = s;
+      seq.appendChild(b);
+      cells[r][s] = b;
+    }
+  }
+};
+// Cells are square when there is room, and shorter when the window is short, so it all fits.
+function fitCells() {
+  const vis = cells.flat().find((c) => c.offsetParent);
+  if (!vis) return;
+  const w = vis.getBoundingClientRect().width;
+  seq.style.setProperty('--ch', w + 'px');
+  const room = KN.roomFor(seq), gaps = ROWS * 4 + 12;
+  seq.style.setProperty('--ch', Math.max(18, Math.min(w, (room - gaps) / ROWS)) + 'px');
+}
+addEventListener('resize', fitCells);
+KN.ready.then(() => setTimeout(fitCells, 50));
+// Paint cells by dragging across them.
+let painting = null;
+seq.onpointerdown = (e) => {
+  const b = e.target.closest('.cell'); if (!b) return;
+  painting = grid[b.dataset.r][b.dataset.s] ? 0 : 1;
+  toggle(b);
+  seq.setPointerCapture(e.pointerId);
+};
+seq.onpointermove = (e) => {
+  if (painting === null) return;
+  const b = document.elementFromPoint(e.clientX, e.clientY);
+  if (b && b.classList.contains('cell') && grid[b.dataset.r][b.dataset.s] !== painting) toggle(b);
+};
+seq.onpointerup = () => (painting = null);
+function toggle(b) {
+  const r = +b.dataset.r, s = +b.dataset.s;
+  grid[r][s] = painting;
+  b.classList.toggle('on', !!painting);
+  if (painting) { ensureAudio(); sound(r, actx.currentTime); }
+}
+let actx = null, timer = null, step = 0, nextTime = 0;
+function ensureAudio() { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); }
+function sound(r, t) {
+  const inst = document.getElementById('inst').value;
+  if (r < NOTES.length && (inst === 'triangle' || inst.startsWith('ins:'))) { // real instrument voices (saved songs call the flute 'triangle')
+    KN_SYNTH.note(inst === 'triangle' ? 'flute' : inst.slice(4), actx, actx.destination, NOTES[r][1], t, 0.35).stop(t + 0.3);
+  } else if (r < NOTES.length) {
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = document.getElementById('inst').value;
+    o.frequency.value = NOTES[r][1];
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.45);
+  } else {
+    const k = r - NOTES.length;
+    if (k === 2) { // kick
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.setValueAtTime(150, t); o.frequency.exponentialRampToValueAtTime(40, t + 0.15);
+      g.gain.setValueAtTime(0.9, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + 0.22);
+    } else { // noise for snare / hat
+      const len = actx.sampleRate * (k ? 0.18 : 0.05), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      const src = actx.createBufferSource(); src.buffer = buf;
+      const f = actx.createBiquadFilter(); f.type = k ? 'bandpass' : 'highpass'; f.frequency.value = k ? 1800 : 7000;
+      const g = actx.createGain(); g.gain.setValueAtTime(k ? 0.5 : 0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + (k ? 0.18 : 0.05));
+      src.connect(f).connect(g).connect(actx.destination); src.start(t);
+    }
+  }
+}
+function tick() {
+  const spb = 60 / +document.getElementById('tempo').value / 4;
+  while (nextTime < actx.currentTime + 0.12) {
+    for (let r = 0; r < ROWS; r++) if (grid[r][step]) sound(r, nextTime);
+    const s = step;
+    setTimeout(() => { cells.forEach((row) => row.forEach((c, i) => c.classList.toggle('now', i === s))); }, Math.max(0, (nextTime - actx.currentTime) * 1000));
+    step = (step + 1) % STEPS;
+    nextTime += spb;
+  }
+}
+document.getElementById('play').onclick = (e) => {
+  ensureAudio();
+  if (timer) { clearInterval(timer); timer = null; e.target.textContent = '▶ Play'; cells.forEach((row) => row.forEach((c) => c.classList.remove('now'))); return; }
+  step = 0; nextTime = actx.currentTime + 0.05; timer = setInterval(tick, 25); e.target.textContent = '⏹ Stop';
+};
+document.getElementById('clear').onclick = () => { grid = grid.map((r) => r.map(() => 0)); build(); };
+document.getElementById('save').onclick = async () => {
+  const title = document.getElementById('title').value.trim() || 'My song';
+  const song = { v: 1, tempo: +document.getElementById('tempo').value, inst: document.getElementById('inst').value, grid: grid.map((r) => r.join('')) };
+  try { await KN.saveCreation('song', title, JSON.stringify(song), 'json'); KN.toast('🎵 Song saved to the gallery!'); } catch (err) { KN.toast('Could not save: ' + err.message); }
+};
+// Phones: 8 beats at a time so the squares are big enough for fingers.
+const mq = matchMedia('(max-width: 640px)');
+let half = 'a';
+function layout() {
+  seq.classList.toggle('half', mq.matches);
+  seq.classList.toggle('a', mq.matches && half === 'a');
+  seq.classList.toggle('b', mq.matches && half === 'b');
+  document.getElementById('halfBtn').textContent = half === 'a' ? 'Beats 1–8 ▶' : '◀ Beats 9–16';
+  fitCells();
+}
+document.getElementById('halfBtn').onclick = () => { half = half === 'a' ? 'b' : 'a'; layout(); };
+mq.addEventListener('change', layout);
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('play').click(); }
+});
+const _build = build;
+build = function () { _build(); layout(); };
+build();
+// Open a song from the gallery: music.html?song=<id>
+const songId = new URLSearchParams(location.search).get('song');
+if (songId) fetch(`gallery/${encodeURIComponent(songId)}.json`).then((r) => r.json()).then((s) => {
+  grid = s.grid.map((row) => row.split('').map(Number));
+  document.getElementById('tempo').value = s.tempo;
+  document.getElementById('inst').value = s.inst;
+  document.getElementById('loaded').textContent = 'Loaded from the gallery. Press play! You can change it and save your own version.';
+  build();
+});
+</script>
+</body>
+</html>

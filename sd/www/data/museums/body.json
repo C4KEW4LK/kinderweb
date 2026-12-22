@@ -1,0 +1,73 @@
+{
+ "title": "The Human Body",
+ "icon": "🫀",
+ "tagline": "A tour of you, from the inside out.",
+ "theme": {
+  "bg": "#ffeef0",
+  "card": "#ffffff",
+  "ink": "#3d1520",
+  "accent": "#e0405e"
+ },
+ "exhibits": [
+  {
+   "i": "🧠",
+   "t": "The Brain",
+   "s": "Your control centre",
+   "x": "Your brain controls everything you do: thinking, moving, remembering and dreaming. It sends messages along nerves to your whole body faster than a racing car.",
+   "f": "Your brain uses about a fifth of all the energy your body makes.",
+   "see": "brain"
+  },
+  {
+   "i": "🫀",
+   "t": "The Heart",
+   "s": "A tireless pump",
+   "x": "Your heart is a muscle about the size of your fist. It pumps blood all around your body through tubes called blood vessels. Put your hand on your chest and feel it beat!",
+   "f": "Your heart beats about 100,000 times every day.",
+   "see": "heart"
+  },
+  {
+   "i": "🫁",
+   "t": "The Lungs",
+   "s": "Breathe in, breathe out",
+   "x": "When you breathe in, your lungs fill with air. Oxygen from the air moves into your blood, and carbon dioxide moves out so you can breathe it away.",
+   "f": "If you spread out all the tiny air sacs in your lungs, they would cover about half a tennis court."
+  },
+  {
+   "i": "🦴",
+   "t": "The Skeleton",
+   "s": "Your frame",
+   "x": "Your bones hold you up, protect your insides and let you move. Adults have 206 bones. Babies are born with nearly 300, and some join together as they grow.",
+   "f": "The smallest bone, in your ear, is about the size of a grain of rice.",
+   "see": "bones"
+  },
+  {
+   "i": "💪",
+   "t": "Muscles",
+   "s": "Move it!",
+   "x": "You have more than 600 muscles. They pull on your bones to make you move. Muscles in your face help you smile, and your heart is a muscle too.",
+   "f": "It takes about 17 muscles to smile."
+  },
+  {
+   "i": "🍎",
+   "t": "The Food Journey",
+   "s": "Digestion",
+   "x": "Food goes from your mouth down a tube to your stomach, where it gets mashed with juices. Then it travels through your long, coiled intestines, where the good stuff soaks into your blood.",
+   "f": "Your small intestine is about as long as a bus, all folded up inside you."
+  },
+  {
+   "i": "👀",
+   "t": "The Senses",
+   "s": "See, hear, smell, taste, touch",
+   "x": "Your eyes, ears, nose, tongue and skin collect information and send it to your brain. Your brain puts it all together so you understand the world.",
+   "f": "Your nose can tell apart a huge number of different smells."
+  },
+  {
+   "i": "🛡️",
+   "t": "Germ Fighters",
+   "s": "Your immune system",
+   "x": "White blood cells are your body's guards. When germs get in, they find them and fight them off. Sleep, healthy food and washing your hands help your guards do their job.",
+   "f": "A scab is your body's own bandage while new skin grows underneath.",
+   "see": "bacteria"
+  }
+ ]
+}

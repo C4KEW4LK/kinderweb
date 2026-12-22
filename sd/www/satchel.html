@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Satchel · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fff0e3; }
+  .saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .saved .tile { position: relative; }
+  .saved .x { position: absolute; top: 8px; right: 8px; border: 0; background: #f6efe2; border-radius: 50%; width: 30px; height: 30px; }
+  .chest { background: linear-gradient(#a8692f, #7d4a1d); border-radius: 22px; padding: 18px; color: #fff; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  .gem { background: rgba(255,255,255,.12); border-radius: 14px; padding: 8px; text-align: center; font-size: 13px; font-weight: 700; }
+  .gem div { font-size: 38px; }
+  .gem.no div { filter: brightness(0) opacity(.35); }
+  .wid { display: flex; gap: 10px; flex-wrap: wrap; }
+  .wid label { background: #fff; border-radius: 14px; padding: 10px 14px; font-weight: 800; display: flex; gap: 8px; align-items: center; box-shadow: 0 3px 0 var(--line); }
+  section { margin-bottom: 26px; }
+</style>
+</head>
+<body data-page="satchel">
+<div class="wrap">
+  <h1>👜 My Satchel</h1>
+  <section><h2>⭐ Saved places</h2><div class="saved" id="saved"></div></section>
+  <section><h2>🧩 Home widgets</h2><div class="wid" id="wid"></div></section>
+  <section><h2>💎 Treasure chest</h2><div class="chest" id="chest"></div></section>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const C = KN_CATALOG;
+function draw(me) {
+  document.getElementById('saved').innerHTML = me.satchel.length
+    ? me.satchel.map((b) => `<a class="tile" href="${KN.esc(b.url)}"><span class="ic">${KN.esc(b.icon)}</span><b>${KN.esc(b.title)}</b><button class="x" data-url="${KN.esc(b.url)}" title="Take out">✕</button></a>`).join('')
+    : '<p class="muted">Tap the ☆ at the top of any page to save it here.</p>';
+  document.getElementById('wid').innerHTML = C.widgets.map((w) => `<label><input type="checkbox" data-bit="${w.bit}" ${me.widgets & w.bit ? 'checked' : ''}> ${w.i} ${w.t}</label>`).join('');
+  document.getElementById('chest').innerHTML = C.treasures.map((t, i) => {
+    const got = me.eggs & (1 << i);
+    return `<div class="gem ${got ? '' : 'no'}"><div>${t.e}</div>${got ? KN.esc(t.n) : '???'}</div>`;
+  }).join('');
+}
+document.getElementById('saved').onclick = async (e) => {
+  const b = e.target.closest('.x'); if (!b) return;
+  e.preventDefault();
+  const item = KN.me.satchel.find((x) => x.url === b.dataset.url);
+  await KN.api('/api/satchel', { op: 'del', url: item.url });
+  draw(await KN.refresh());
+};
+document.getElementById('wid').onchange = async () => {
+  let w = 0;
+  document.querySelectorAll('#wid input:checked').forEach((i) => (w |= +i.dataset.bit));
+  await KN.api('/api/widgets', { widgets: w });
+  KN.toast('Home page updated');
+};
+KN.ready.then(draw);
+</script>
+</body>
+</html>

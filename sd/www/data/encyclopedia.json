@@ -1,0 +1,689 @@
+[
+ {
+  "id": "animal",
+  "i": "🐾",
+  "t": "Animals",
+  "x": "Animals are living things that move around and eat other living things for energy. They range from tiny [[insect|insects]] to giant [[whale|whales]]. Scientists sort animals into groups: mammals, [[bird|birds]], reptiles like the [[dinosaur|dinosaurs]], amphibians, fish, and animals without backbones such as [[octopus|octopuses]] and spiders. All animals are made of many [[cell|cells]]."
+ },
+ {
+  "id": "ant",
+  "i": "🐜",
+  "t": "Ants",
+  "x": "Ants are [[insect|insects]] that live together in colonies. A queen lays the eggs while workers gather food, care for young and dig tunnels. Ants follow scent trails left by other ants. Leafcutter ants grow gardens of fungus underground, and army ants march in huge groups. Ants have lived on Earth since the time of the [[dinosaur|dinosaurs]]."
+ },
+ {
+  "id": "bacteria",
+  "i": "🦠",
+  "t": "Bacteria",
+  "x": "Bacteria are tiny living things made of just one [[cell]]. You need a microscope to see them. They live almost everywhere: in soil, in the [[ocean]], in hot springs and inside your body. Most bacteria are harmless or helpful, like the ones that help digest food or turn milk into yogurt. A few cause illness, so washing hands matters. See also [[invention|medicine inventions]]."
+ },
+ {
+  "id": "bat",
+  "i": "🦇",
+  "t": "Bats",
+  "x": "Bats are the only mammals that can truly fly. Their wings are skin stretched between long finger bones. Many bats find insects in the dark using echolocation: they shout high squeaks and listen for echoes. Bats often sleep upside down in a [[cave]]. Fruit bats help spread seeds and pollinate [[plant|plants]]."
+ },
+ {
+  "id": "bee",
+  "i": "🐝",
+  "t": "Bees",
+  "x": "Bees are flying [[insect|insects]] that feed on nectar and pollen from flowers. Honeybees live in hives with a queen and thousands of workers, and they make honey to eat in winter. As bees fly from flower to flower they carry pollen, which helps [[plant|plants]] make fruit and seeds. Bumblebees are fuzzy and can fly in cooler weather."
+ },
+ {
+  "id": "bird",
+  "i": "🐦",
+  "t": "Birds",
+  "x": "Birds are animals with feathers, beaks and wings, and they lay eggs. Most can fly, but [[penguin|penguins]] swim instead and ostriches run. Scientists now know birds are living [[dinosaur|dinosaurs]]: they descend from small feathered dinosaurs. The smallest bird, the bee hummingbird, is about 5 centimetres long."
+ },
+ {
+  "id": "bones",
+  "i": "🦴",
+  "t": "Bones",
+  "x": "Bones make up your skeleton. They hold you up, protect soft parts like your [[brain]] and [[heart]], and work with muscles so you can move. Bones are alive and can heal when broken. Inside some bones is marrow, which makes new blood cells. [[fossil|Fossils]] are often bones that turned to stone."
+ },
+ {
+  "id": "brain",
+  "i": "🧠",
+  "t": "The Brain",
+  "x": "Your brain is inside your skull and controls your body. It is made of billions of nerve [[cell|cells]] called neurons, which send tiny electrical signals to each other. Different parts handle seeing, moving, remembering and feeling. Sleep helps your brain store what you learned today. Your brain works with your [[heart]], which keeps it supplied with blood."
+ },
+ {
+  "id": "butterfly",
+  "i": "🦋",
+  "t": "Butterflies",
+  "x": "Butterflies are [[insect|insects]] with big, colourful wings covered in tiny scales. They start life as a caterpillar, which eats and grows, then forms a chrysalis. Inside, its body changes completely, and a butterfly comes out. Butterflies drink nectar through a long tongue that curls up like a spring. They help pollinate [[plant|plants]]."
+ },
+ {
+  "id": "castle",
+  "i": "🏰",
+  "t": "Castles",
+  "x": "Castles were strong homes built by kings and lords in the Middle Ages. They had thick stone walls, towers, narrow windows for archers and sometimes a moat of water around them. A drawbridge could be raised to keep enemies out. Many castles still stand today as museums. Compare them with the much older [[pyramid|pyramids]]."
+ },
+ {
+  "id": "cave",
+  "i": "🕳️",
+  "t": "Caves",
+  "x": "A cave is a natural hole in the ground big enough to go into. Most form when [[water-cycle|rainwater]] slowly dissolves limestone. Caves can have stalactites hanging down and stalagmites growing up. [[bat|Bats]], blind fish and glowworms live in caves. Early people sheltered in caves and painted on their walls."
+ },
+ {
+  "id": "cell",
+  "i": "🧫",
+  "t": "Cells",
+  "x": "Cells are the tiny building blocks of all living things. [[bacteria|Bacteria]] are a single cell, while you are made of trillions. Each cell has a thin skin called a membrane, and many have a centre called a nucleus that holds DNA, the instructions for life. [[plant|Plant]] cells have stiff walls and green parts that capture sunlight."
+ },
+ {
+  "id": "computer",
+  "i": "💻",
+  "t": "Computers",
+  "x": "A computer is a machine that follows instructions, called a program, to work with information. It stores everything as numbers made of ones and zeros. Computers run phones, games, cars and spacecraft. The kinderweb box itself is a tiny computer with no keyboard at all. See also [[video-game|video games]] and [[electricity]]."
+ },
+ {
+  "id": "desert",
+  "i": "🏜️",
+  "t": "Deserts",
+  "x": "A desert is a place that gets very little rain. Some deserts are hot and sandy, like the Sahara in Africa, and some are cold, like Antarctica, which is the biggest desert of all. Desert animals such as camels, fennec foxes and lizards have clever ways to save water. Cactus [[plant|plants]] store water in their thick stems."
+ },
+ {
+  "id": "dinosaur",
+  "i": "🦖",
+  "t": "Dinosaurs",
+  "x": "Dinosaurs were reptiles that ruled the land for about 165 million years. Some were huge plant-eaters with long necks, and others, like Tyrannosaurus, were fierce meat-eaters. They died out 66 million years ago after a giant space rock hit [[earth|Earth]], except for one group: [[bird|birds]]. We know about them from [[fossil|fossils]]."
+ },
+ {
+  "id": "earth",
+  "i": "🌍",
+  "t": "Earth",
+  "x": "Earth is the [[planet]] we live on, the third from the [[sun|Sun]]. It is the only place we know of with life. About 70 percent of its surface is covered by [[ocean|oceans]]. Earth spins once a day, which gives us day and night, and goes around the Sun once a year. It has one natural satellite, the [[moon|Moon]]."
+ },
+ {
+  "id": "electricity",
+  "i": "⚡",
+  "t": "Electricity",
+  "x": "Electricity is a kind of energy made by tiny moving particles called electrons. It flows through wires to power lights, [[computer|computers]] and fridges. Lightning in a [[weather|storm]] is a giant spark of natural electricity. Power stations make electricity from wind, sunlight, water and other sources. Never play with plugs or sockets!"
+ },
+ {
+  "id": "fossil",
+  "i": "🐚",
+  "t": "Fossils",
+  "x": "Fossils are the remains or traces of ancient living things preserved in rock. When an animal is buried in mud, its hard parts can slowly be replaced by minerals and turn to stone. Footprints and even poo can become fossils! Fossils teach us about [[dinosaur|dinosaurs]] and life long ago. A scientist who studies them is a palaeontologist."
+ },
+ {
+  "id": "gravity",
+  "i": "🍎",
+  "t": "Gravity",
+  "x": "Gravity is the pull that everything has on everything else. The bigger something is, the stronger its pull. Earth's gravity keeps your feet on the ground and makes dropped things fall. The [[sun|Sun]]'s gravity keeps the [[planet|planets]] in orbit, and the [[moon|Moon]]'s gravity pulls on the [[ocean]], causing tides."
+ },
+ {
+  "id": "heart",
+  "i": "🫀",
+  "t": "The Heart",
+  "x": "Your heart is a strong muscle in your chest that pumps blood around your body. Blood carries oxygen from your lungs and food energy to every [[cell]]. The heart has four rooms called chambers, and valves that open and shut, making the \"lub-dub\" sound of a heartbeat. Exercise makes your heart stronger. See also [[brain]]."
+ },
+ {
+  "id": "insect",
+  "i": "🐞",
+  "t": "Insects",
+  "x": "Insects are small animals with six legs and three body parts: head, thorax and abdomen. Many have wings and feelers called antennae. There are more kinds of insect than any other animal, including [[ant|ants]], [[bee|bees]], [[butterfly|butterflies]] and beetles. Insects have a hard outside skeleton instead of [[bones]]."
+ },
+ {
+  "id": "invention",
+  "i": "💡",
+  "t": "Inventions",
+  "x": "An invention is a new thing or way of doing something that someone thought up. The [[wheel]], writing, the printing press, the light bulb and the [[computer]] are famous inventions. Inventors try ideas, fail, learn and try again. Many great inventions were made by accident, like penicillin, a medicine that fights [[bacteria]]."
+ },
+ {
+  "id": "light",
+  "i": "💡",
+  "t": "Light",
+  "x": "Light is a kind of energy that lets us see. It travels incredibly fast: about 300,000 kilometres every second. Light from the [[sun|Sun]] takes about 8 minutes to reach [[earth|Earth]]. White sunlight is really a mix of colours, which you can see in a rainbow. [[plant|Plants]] use light to make their food."
+ },
+ {
+  "id": "mars",
+  "i": "🔴",
+  "t": "Mars",
+  "x": "Mars is the fourth [[planet]] from the [[sun|Sun]], called the Red Planet because its dust is full of rusty iron. It has the tallest volcano in the solar system, Olympus Mons, and giant canyons. Robot rovers drive around Mars taking pictures and testing rocks. It has two tiny moons, Phobos and Deimos."
+ },
+ {
+  "id": "moon",
+  "i": "🌙",
+  "t": "The Moon",
+  "x": "The Moon goes around [[earth|Earth]] about once a month. It has no air, so its sky is always black. It shines because it reflects [[light]] from the [[sun|Sun]]. As it travels, we see different amounts of its sunny side, called phases: new, crescent, half, gibbous and full. Its [[gravity]] causes ocean tides. Twelve astronauts have walked on it."
+ },
+ {
+  "id": "music",
+  "i": "🎵",
+  "t": "Music",
+  "x": "Music is sound arranged in patterns of rhythm, melody and harmony. People in every culture make music, using voices, drums, strings and wind instruments. Sounds are vibrations travelling through the air: fast vibrations make high notes and slow ones make low notes. Try composing in the Music Studio! See also [[painting]]."
+ },
+ {
+  "id": "ocean",
+  "i": "🌊",
+  "t": "Oceans",
+  "x": "Oceans are huge bodies of salty water covering most of [[earth|Earth]]. There are five: the Pacific, Atlantic, Indian, Southern and Arctic. The deepest place, the Mariana Trench, is nearly 11 kilometres deep. Oceans are home to [[whale|whales]], [[octopus|octopuses]], coral reefs and tiny plankton that make much of the oxygen we breathe."
+ },
+ {
+  "id": "octopus",
+  "i": "🐙",
+  "t": "Octopuses",
+  "x": "An octopus is a soft-bodied sea animal with eight arms covered in suckers. It has three hearts and blue blood! Octopuses are clever: they can solve puzzles, open jars and squeeze through tiny gaps. They change colour and texture in a blink to hide, and squirt ink to escape. They live in every [[ocean]]."
+ },
+ {
+  "id": "painting",
+  "i": "🎨",
+  "t": "Painting",
+  "x": "Painting means putting colour on a surface to make a picture. The first paintings were on [[cave]] walls. Artists use watercolour, oil paint, acrylics and more, with brushes, sponges or even fingers. Famous painters include Frida Kahlo, Claude Monet and Vincent van Gogh. Try the Paint Pad studio! See also [[music]]."
+ },
+ {
+  "id": "penguin",
+  "i": "🐧",
+  "t": "Penguins",
+  "x": "Penguins are [[bird|birds]] that cannot fly but are excellent swimmers, using their wings as flippers. Most live in the cold southern half of the world, especially Antarctica. Emperor penguin dads keep the egg warm on their feet through the freezing winter. Penguins huddle together to stay warm."
+ },
+ {
+  "id": "planet",
+  "i": "🪐",
+  "t": "Planets",
+  "x": "A planet is a large, round world that travels around a star. Our solar system has eight: Mercury, Venus, [[earth|Earth]], [[mars|Mars]], Jupiter, Saturn, Uranus and Neptune. The first four are rocky; the outer four are giant balls of gas and ice. Jupiter is so big all the other planets could fit inside it. They orbit the [[sun|Sun]] because of [[gravity]]."
+ },
+ {
+  "id": "plant",
+  "i": "🌱",
+  "t": "Plants",
+  "x": "Plants are living things that make their own food from sunlight, water and air. This is called photosynthesis, and it gives off the oxygen we breathe. Plants have roots to drink water, stems to stand tall and leaves to catch [[light]]. Flowers make seeds, often with help from [[bee|bees]] and [[butterfly|butterflies]]. Rainforests hold more kinds of plants than anywhere else."
+ },
+ {
+  "id": "pyramid",
+  "i": "🔺",
+  "t": "Pyramids",
+  "x": "Pyramids are buildings with a square base and four sloping sides meeting at a point. The most famous are in Egypt, built over 4,500 years ago as tombs for pharaohs. The Great Pyramid used over two million stone blocks. People in Central America, like the Maya, built stepped pyramids with temples on top. Compare them with [[castle|castles]]."
+ },
+ {
+  "id": "star",
+  "i": "⭐",
+  "t": "Stars",
+  "x": "Stars are giant balls of hot, glowing gas. They shine because of nuclear reactions deep inside. Our [[sun|Sun]] is a star, and the closest; others look tiny because they are very far away. Groups of stars that make pictures in the sky are called constellations. Visit the Planetarium to see tonight's stars."
+ },
+ {
+  "id": "snail",
+  "i": "🐌",
+  "t": "Snails",
+  "x": "Snails are soft-bodied [[animal|animals]] that carry a coiled shell on their backs. When it is dry or dangerous they pull right inside and seal the door with slime. A snail glides on one big muscly foot, laying down a trail of slime that helps it grip, even upside down. Most land snails eat [[plant|plants]] and rotting leaves with a tongue covered in thousands of tiny teeth. Their eyes sit on the tips of their long tentacles. Snails love damp weather, which is why you see so many after [[weather|rain]]. Some live in ponds and the [[ocean]] too."
+ },
+ {
+  "id": "sun",
+  "i": "☀️",
+  "t": "The Sun",
+  "x": "The Sun is the [[star]] at the centre of our solar system. It is so big that about a million [[earth|Earths]] could fit inside. Its [[light]] and heat make life on Earth possible. The Sun's [[gravity]] holds all the [[planet|planets]] in their orbits. Never look straight at the Sun, even with sunglasses."
+ },
+ {
+  "id": "tornado",
+  "i": "🌪️",
+  "t": "Tornadoes",
+  "x": "A tornado is a violently spinning column of air reaching from a thunderstorm down to the ground. Its winds can be the fastest on [[earth|Earth]]. Tornadoes happen most in the central United States, an area nicknamed Tornado Alley. Scientists called storm chasers study them to improve warnings. See also [[weather]]."
+ },
+ {
+  "id": "video-game",
+  "i": "🕹️",
+  "t": "Video Games",
+  "x": "Video games are games played on a screen, using a [[computer]] or games console. Early games in the 1970s were simple dots and lines. Today, teams of artists, musicians, writers and programmers make games together. Some games are for learning, some for building, and some just for fun."
+ },
+ {
+  "id": "water-cycle",
+  "i": "💧",
+  "t": "The Water Cycle",
+  "x": "The water cycle is how water moves around [[earth|Earth]]. The Sun warms the [[ocean]] and lakes, and water evaporates into the air as vapour. High up, it cools and forms clouds. Then it falls as rain or snow, flows into rivers and goes back to the sea. The same water has been cycling for billions of years, so you might drink water a [[dinosaur]] drank!"
+ },
+ {
+  "id": "weather",
+  "i": "⛅",
+  "t": "Weather",
+  "x": "Weather is what the air is doing right now: sunny, rainy, windy, snowy or stormy. It is driven by the [[sun|Sun]] heating the air and the [[water-cycle|water cycle]]. Meteorologists use thermometers, satellites and radar to forecast it. Extreme weather includes hurricanes, blizzards and [[tornado|tornadoes]]."
+ },
+ {
+  "id": "whale",
+  "i": "🐋",
+  "t": "Whales",
+  "x": "Whales are huge mammals that live in the [[ocean]]. They breathe air through blowholes on top of their heads. The blue whale is the largest animal that has ever lived, bigger than any [[dinosaur]]. Humpback whales sing long songs that can travel for kilometres underwater. Baby whales drink their mother's milk."
+ },
+ {
+  "id": "wheel",
+  "i": "🛞",
+  "t": "The Wheel",
+  "x": "The wheel is a round object that turns on an axle. It was invented about 5,500 years ago and made it far easier to move heavy things. Wheels are in cars, bicycles, clocks, gears and even computer hard drives. It is one of the most important [[invention|inventions]] ever."
+ },
+ {
+  "id": "astronaut",
+  "i": "🧑‍🚀",
+  "t": "Astronauts",
+  "x": "Astronauts are people trained to travel into space. Yuri Gagarin was the first, in 1961, and in 1969 Neil Armstrong became the first person to walk on the [[moon|Moon]]. Today astronauts live on the International Space Station, which circles [[earth|Earth]] about every 90 minutes. With no [[gravity]] pulling them down, they float, so they strap themselves in to sleep."
+ },
+ {
+  "id": "rocket",
+  "i": "🚀",
+  "t": "Rockets",
+  "x": "A rocket burns fuel and blasts hot gas out of the back. Pushing the gas backwards pushes the rocket forwards, even in empty space where there is no air. To stay up in orbit around [[earth|Earth]], a rocket has to reach about 28,000 kilometres an hour. Rockets carry [[astronaut|astronauts]], satellites and robots to other [[planet|planets]]."
+ },
+ {
+  "id": "comet",
+  "i": "☄️",
+  "t": "Comets",
+  "x": "Comets are balls of ice, rock and dust that travel around the [[sun|Sun]]. Far away they are frozen and dark, but when one comes close, the Sun's heat turns some of its ice to gas, making a glowing cloud and a long tail. The tail always points away from the Sun. Halley's Comet comes back about every 76 years."
+ },
+ {
+  "id": "galaxy",
+  "i": "🌌",
+  "t": "Galaxies",
+  "x": "A galaxy is a gigantic group of [[star|stars]], gas and dust held together by [[gravity]]. Our [[sun|Sun]] is one of hundreds of billions of stars in the Milky Way galaxy. On a dark night you can see part of it as a pale band across the sky. There are billions of other galaxies; the nearest big one is called Andromeda."
+ },
+ {
+  "id": "jupiter",
+  "i": "🟠",
+  "t": "Jupiter",
+  "x": "Jupiter is the biggest [[planet]], so big that more than 1,300 [[earth|Earths]] could fit inside it. It is a giant ball of gas with no solid ground to stand on. Its stripes are bands of clouds, and the Great Red Spot is a storm bigger than Earth that has been blowing for hundreds of years. Jupiter has dozens of moons."
+ },
+ {
+  "id": "saturn",
+  "i": "🪐",
+  "t": "Saturn",
+  "x": "Saturn is the [[planet]] with the most famous rings. They are made of billions of pieces of ice and rock, from tiny specks to chunks as big as a house, all circling the planet. Saturn is a giant ball of gas, and it is so light for its size that it would float if you could find a bathtub big enough!"
+ },
+ {
+  "id": "eclipse",
+  "i": "🌑",
+  "t": "Eclipses",
+  "x": "An eclipse happens when one thing in space blocks the light of another. In a solar eclipse the [[moon|Moon]] passes between the [[sun|Sun]] and [[earth|Earth]], and for a few minutes day can turn almost as dark as night. In a lunar eclipse Earth's shadow falls on the Moon and turns it a coppery red. Never look straight at the Sun."
+ },
+ {
+  "id": "telescope",
+  "i": "🔭",
+  "t": "Telescopes",
+  "x": "A telescope makes faraway things look closer by collecting lots of [[light]] with lenses or curved mirrors. Galileo pointed one at the sky over 400 years ago and discovered four moons going around [[jupiter|Jupiter]]. Today giant telescopes sit on mountain tops, and space telescopes like Hubble and James Webb look back at [[galaxy|galaxies]] billions of years old."
+ },
+ {
+  "id": "volcano",
+  "i": "🌋",
+  "t": "Volcanoes",
+  "x": "A volcano is an opening in the ground where melted [[rock]] from deep inside [[earth|Earth]] comes out. Underground it is called magma; once it pours out it is lava. Some volcanoes explode with ash and gas, and others ooze rivers of glowing lava. Many sit around the Pacific Ocean in the Ring of Fire. The biggest known volcano is on [[mars|Mars]].",
+  "w": "Volcano"
+ },
+ {
+  "id": "earthquake",
+  "i": "🫨",
+  "t": "Earthquakes",
+  "x": "Earth's outer layer is cracked into giant pieces called plates, which slowly push and slide past each other. When two plates get stuck and then suddenly slip, the ground shakes: that is an earthquake. Scientists measure them with machines called seismometers. The same moving plates build [[mountain|mountains]] and [[volcano|volcanoes]]."
+ },
+ {
+  "id": "mountain",
+  "i": "🏔️",
+  "t": "Mountains",
+  "x": "Mountains are land that rises high above everything around it. Most formed when the plates of [[earth|Earth]]'s crust pushed together and crumpled upwards, very slowly, over millions of years. The highest is Mount Everest, 8,849 metres tall. It is so high that the air has too little oxygen to breathe easily. Some mountains are [[volcano|volcanoes]]."
+ },
+ {
+  "id": "river",
+  "i": "🏞️",
+  "t": "Rivers",
+  "x": "A river is fresh water flowing downhill to a lake or the [[ocean]]. Rivers start as rain, melting snow or springs, and small streams join to make bigger rivers, all part of the [[water-cycle|water cycle]]. Over thousands of years a river can carve a deep valley or canyon. The Nile and the Amazon are the two longest rivers on Earth."
+ },
+ {
+  "id": "rainforest",
+  "i": "🌴",
+  "t": "Rainforests",
+  "x": "Rainforests are thick, warm forests where it rains almost every day. More than half of all the world's kinds of [[plant|plants]] and [[animal|animals]] live in them, from jaguars and sloths to [[frog|frogs]] no bigger than a fingernail. The tall [[tree|trees]] make a roof called the canopy. The Amazon in South America is the largest rainforest."
+ },
+ {
+  "id": "coral-reef",
+  "i": "🪸",
+  "t": "Coral Reefs",
+  "x": "Coral looks like rock, but it is built by tiny [[animal|animals]] called polyps. Over hundreds of years their stony skeletons pile up into reefs. About a quarter of all kinds of [[ocean]] creature live on reefs, including turtles, [[octopus|octopuses]] and [[shark|sharks]]. The Great Barrier Reef off Australia is the biggest, so big it can be seen from space.",
+  "w": "Coral"
+ },
+ {
+  "id": "rainbow",
+  "i": "🌈",
+  "t": "Rainbows",
+  "x": "A rainbow appears when sunlight shines through raindrops. White [[light]] is really a mix of colours, and each drop bends the colours by slightly different amounts, spreading them apart: red, orange, yellow, green, blue, indigo and violet. To see one, stand with the [[sun|Sun]] behind you and rain in front of you. Red is always on the outside."
+ },
+ {
+  "id": "snow",
+  "i": "❄️",
+  "t": "Snow",
+  "x": "Snow forms when water vapour in a cold cloud freezes straight into tiny ice crystals. As a crystal falls it grows arms, and because water freezes in six-sided patterns, snowflakes almost always have six sides. Fresh snow is mostly air, which is why it is soft and quiet. Snow is part of the [[water-cycle|water cycle]] and the [[weather]]."
+ },
+ {
+  "id": "glacier",
+  "i": "🧊",
+  "t": "Glaciers",
+  "x": "A glacier is a huge river of ice that moves very slowly downhill, sometimes only a few centimetres a day. It forms where more [[snow]] falls each winter than melts each summer. Glaciers carve out valleys and push piles of [[rock]] along. About two thirds of all the fresh water on Earth is frozen in glaciers and ice sheets."
+ },
+ {
+  "id": "island",
+  "i": "🏝️",
+  "t": "Islands",
+  "x": "An island is land with water all around it. Some islands are pieces broken off a continent, some grow from undersea [[volcano|volcanoes]], like Hawaii, and some are built by [[coral-reef|coral]]. Greenland is the biggest island. Animals on islands can be very unusual, like the giant tortoises of the Galapagos and the lemurs of Madagascar."
+ },
+ {
+  "id": "rock",
+  "i": "🪨",
+  "t": "Rocks",
+  "x": "Rocks are made of minerals. There are three main kinds. Igneous rock forms when melted rock from a [[volcano]] cools. Sedimentary rock forms from layers of sand and mud pressed together over a long time, and it is where we find [[fossil|fossils]]. Metamorphic rock is rock squeezed and heated deep underground until it changes, like marble."
+ },
+ {
+  "id": "tree",
+  "i": "🌳",
+  "t": "Trees",
+  "x": "Trees are the biggest [[plant|plants]]. They have a woody trunk and can live for hundreds of years; one bristlecone pine is nearly 5,000 years old. Each year a tree grows a new ring of wood, so you can count rings to find its age. Trees make oxygen, give homes to birds and insects, and their roots hold soil in place."
+ },
+ {
+  "id": "flower",
+  "i": "🌸",
+  "t": "Flowers",
+  "x": "Flowers are the part of a [[plant]] that makes [[seed|seeds]]. Their bright colours and sweet smells attract [[bee|bees]], [[butterfly|butterflies]] and birds, which come to drink nectar and carry pollen from flower to flower. Once a flower has been pollinated, it can grow seeds, often inside a fruit. The biggest flower, the rafflesia, smells like rotting meat!"
+ },
+ {
+  "id": "seed",
+  "i": "🌰",
+  "t": "Seeds",
+  "x": "A seed is a baby [[plant]] packed up with a store of food, inside a tough coat. When it gets water and warmth, it sprouts. Plants have clever ways of spreading their seeds: dandelion seeds fly on tiny parachutes, burrs hitch rides on animal fur, and coconuts can float across the [[ocean]] to a new [[island]]."
+ },
+ {
+  "id": "mushroom",
+  "i": "🍄",
+  "t": "Mushrooms and Fungi",
+  "x": "Mushrooms belong to the fungi, which are not [[plant|plants]] or [[animal|animals]] but a group of their own. Most of a fungus is a web of thin threads hidden underground, and the mushroom is just the part that pops up to spread spores. Fungi break down dead leaves and wood. Never eat a wild mushroom: some are deadly.",
+  "w": "Mushroom"
+ },
+ {
+  "id": "shark",
+  "i": "🦈",
+  "t": "Sharks",
+  "x": "Sharks are fish that have lived in the [[ocean]] for over 400 million years, since before there were [[tree|trees]]. Their skeletons are made of bendy cartilage, not bone, and they grow new teeth all their lives. Most sharks are not dangerous to people. The biggest fish of all, the whale shark, eats only tiny floating animals."
+ },
+ {
+  "id": "dolphin",
+  "i": "🐬",
+  "t": "Dolphins",
+  "x": "Dolphins are clever mammals that live in the [[ocean]] and some rivers. They breathe air through a blowhole, like their cousins the [[whale|whales]]. Dolphins find fish by echolocation, clicking and listening to the echoes, like [[bat|bats]] do. Each dolphin has its own whistle, a bit like a name, so others in its group know who is calling."
+ },
+ {
+  "id": "elephant",
+  "i": "🐘",
+  "t": "Elephants",
+  "x": "Elephants are the largest animals on land. Their trunk is a nose and an upper lip joined together, with tens of thousands of muscles, strong enough to lift a log and gentle enough to pick up a peanut. Elephants live in family groups led by the oldest female. African elephants have bigger ears than Asian elephants."
+ },
+ {
+  "id": "frog",
+  "i": "🐸",
+  "t": "Frogs",
+  "x": "Frogs are amphibians: they start life in water and later live on land too. A frog egg hatches into a tadpole with a tail and gills. Slowly it grows legs, loses its tail and becomes a frog that breathes air. Frogs can also take in air through their damp skin. Some rainforest frogs are brightly coloured to warn they are poisonous."
+ },
+ {
+  "id": "spider",
+  "i": "🕷️",
+  "t": "Spiders",
+  "x": "Spiders have eight legs, so they are not [[insect|insects]], which have six. They belong to a group called arachnids. Many spiders spin webs of silk to catch insects, and for its weight their silk is stronger than steel. Spiders help gardens by eating pests. Most are harmless to people, but a few have a dangerous bite."
+ },
+ {
+  "id": "owl",
+  "i": "🦉",
+  "t": "Owls",
+  "x": "Owls are [[bird|birds]] that mostly hunt at night. Their big eyes see well in the dark, but they cannot move them, so an owl turns its whole head, about three quarters of the way round. Soft, fringed feathers let owls fly almost silently. Their hearing is so sharp they can catch a mouse moving under [[snow]]."
+ },
+ {
+  "id": "tiger",
+  "i": "🐅",
+  "t": "Tigers",
+  "x": "Tigers are the biggest cats in the world. They live in forests and grasslands in Asia and hunt alone, creeping close before pouncing. No two tigers have the same stripes, just like fingerprints, and the stripes help them hide in tall grass. Unlike most cats, tigers love water and are strong swimmers. Wild tigers are endangered."
+ },
+ {
+  "id": "giraffe",
+  "i": "🦒",
+  "t": "Giraffes",
+  "x": "Giraffes are the tallest animals in the world, up to about five and a half metres. Their long necks let them eat leaves from the tops of [[tree|trees]], using a dark tongue as long as your arm. Amazingly, a giraffe's neck has only seven [[bones]], the same number as yours, but each one is much longer."
+ },
+ {
+  "id": "crocodile",
+  "i": "🐊",
+  "t": "Crocodiles",
+  "x": "Crocodiles are big reptiles that live in rivers, lakes and swamps in warm places. Their relatives lived alongside the [[dinosaur|dinosaurs]]. A crocodile can float with just its eyes and nostrils above the water, waiting for prey. Mother crocodiles bury their eggs in nests and gently carry the babies to the water in their mouths."
+ },
+ {
+  "id": "jellyfish",
+  "i": "🪼",
+  "t": "Jellyfish",
+  "x": "Jellyfish have been drifting in the [[ocean]] for over 500 million years, longer than [[dinosaur|dinosaurs]] or [[shark|sharks]]. They have no brain, no heart and no [[bones]], and they are almost all water. They catch food with stinging tentacles, so it is best not to touch one, even on the beach. Some jellyfish glow in the dark."
+ },
+ {
+  "id": "horse",
+  "i": "🐎",
+  "t": "Horses",
+  "x": "Horses are strong, fast animals that people have ridden and worked with for thousands of years. They can sleep standing up by locking their legs, though they lie down for deep sleep. A baby horse, called a foal, can stand and walk within a couple of hours of being born. Horses walk on the tip of one large toe: the hoof."
+ },
+ {
+  "id": "dog",
+  "i": "🐕",
+  "t": "Dogs",
+  "x": "Dogs were the first animals people tamed, many thousands of years ago, and they come from wolves. A dog's sense of smell is far stronger than ours, so dogs help find lost people, sniff out things at airports and guide people who cannot see. Dogs show how they feel with their tails, ears and voices."
+ },
+ {
+  "id": "cat",
+  "i": "🐈",
+  "t": "Cats",
+  "x": "Pet cats are small relatives of [[tiger|tigers]] and lions. They are skilled hunters with sharp claws that pull back in when not needed, and whiskers that help them feel their way in the dark. Cats sleep for twelve hours or more a day. Nobody is completely sure how cats purr, but it often means they are content."
+ },
+ {
+  "id": "tardigrade",
+  "i": "🐻",
+  "t": "Water Bears",
+  "x": "Water bears, or tardigrades, are tiny [[animal|animals]] about half a millimetre long, with eight stubby legs. They live in moss, puddles and the sea, and you need a microscope to see them. They are famous for being tough: they can dry out for years and come back to life, and some even survived a trip into space."
+ },
+ {
+  "id": "worm",
+  "i": "🪱",
+  "t": "Earthworms",
+  "x": "Earthworms tunnel through soil, eating dead leaves and leaving behind rich earth that helps [[plant|plants]] grow. Their tunnels let air and water reach plant roots. A worm has no eyes, ears or lungs: it breathes through its damp skin and can sense light and shaking. Worms come up after rain because wet ground makes it easy to travel."
+ },
+ {
+  "id": "turtle",
+  "i": "🐢",
+  "t": "Turtles",
+  "x": "Turtles are reptiles with a shell, which is part of their skeleton and grows with them. Sea turtles swim huge distances across the [[ocean]], and the females come back to the same beach where they hatched to lay their eggs in the sand. Tortoises are turtles that live on land, and some live for more than 150 years.",
+  "w": "Sea Turtle"
+ },
+ {
+  "id": "teeth",
+  "i": "🦷",
+  "t": "Teeth",
+  "x": "Teeth cut and grind food so you can swallow it. Children have 20 baby teeth, which fall out to make room for up to 32 adult teeth. The outside of a tooth is enamel, the hardest stuff in your body. Brushing twice a day removes the [[bacteria]] that make acid and cause holes, which are called cavities."
+ },
+ {
+  "id": "eye",
+  "i": "👁️",
+  "t": "Eyes",
+  "x": "Your eyes let you see by catching [[light]]. Light comes in through the black pupil, and a lens focuses it onto the back of the eye, which sends messages to your [[brain]]. In the dark your pupils grow bigger to let in more light. You blink many thousands of times a day to keep your eyes clean and wet."
+ },
+ {
+  "id": "lungs",
+  "i": "🫁",
+  "t": "Lungs",
+  "x": "Your two lungs fill with air every time you breathe in. Inside, the air passes into millions of tiny bubbles, where oxygen goes into your [[blood]]. Your [[heart]] then pumps that blood all round your body. When you breathe out, you get rid of a waste gas called carbon dioxide. You breathe over 20,000 times a day."
+ },
+ {
+  "id": "blood",
+  "i": "🩸",
+  "t": "Blood",
+  "x": "Blood is pumped around your body by your [[heart]], through tubes called arteries and veins. Red blood [[cell|cells]] carry oxygen from your [[lungs]], white blood cells fight germs, and platelets plug cuts to stop bleeding. A grown-up has about five litres of blood. New blood cells are made inside your [[bones]]."
+ },
+ {
+  "id": "skin",
+  "i": "🖐️",
+  "t": "Skin",
+  "x": "Skin is your body's largest organ. It keeps germs out and water in, and it helps you stay at the right temperature by sweating when you are hot. Skin is full of nerves that feel touch, heat and pain. The outer layer is always wearing away and being replaced, so you are covered in brand new skin every month or so."
+ },
+ {
+  "id": "sleep",
+  "i": "😴",
+  "t": "Sleep",
+  "x": "Sleep gives your body and [[brain]] time to rest and repair. While you sleep, your brain sorts out what you learned during the day and stores memories, and growing bodies do a lot of their growing. Children need about nine to twelve hours a night. Dreams happen mostly during a stage of sleep when your eyes flick about."
+ },
+ {
+  "id": "magnet",
+  "i": "🧲",
+  "t": "Magnets",
+  "x": "Magnets pull on things made of iron and steel. Every magnet has a north and a south pole: opposite poles pull together and matching poles push apart. [[earth|Earth]] itself is a giant magnet, which is why a compass needle points north. Magnets are hidden in fridge doors, speakers, motors and the machines that make [[electricity]].",
+  "w": "Magnetism"
+ },
+ {
+  "id": "sound",
+  "i": "🔊",
+  "t": "Sound",
+  "x": "Sound is made when something shakes back and forth, or vibrates. The shaking passes through the air as waves until it reaches your ears. Sound cannot travel through empty space, so space is silent. It goes about 340 metres a second in air, much slower than [[light]], which is why you see lightning before you hear the thunder."
+ },
+ {
+  "id": "atom",
+  "i": "⚛️",
+  "t": "Atoms",
+  "x": "Everything is made of atoms: you, the air, the [[sun|Sun]] and this screen. Atoms are so small that millions of them side by side would fit across a full stop. Each atom has a centre called a nucleus with tiny electrons around it. There are just over a hundred kinds of atom, and they join together to make everything there is."
+ },
+ {
+  "id": "dna",
+  "i": "🧬",
+  "t": "DNA",
+  "x": "DNA is the set of instructions inside nearly every [[cell]] of a living thing. It is a very long, thin molecule twisted into a spiral ladder shape called a double helix. Your DNA came half from each parent, and it is why you might have your mum's eyes or your dad's hair. Uncoiled, the DNA in one cell would be about two metres long."
+ },
+ {
+  "id": "microscope",
+  "i": "🔬",
+  "t": "Microscopes",
+  "x": "A microscope uses lenses to make tiny things look much bigger. Over 350 years ago Antonie van Leeuwenhoek built his own and was the first person to see [[bacteria]] and other tiny living things swimming in water. Microscopes let us see [[cell|cells]], and the most powerful electron microscopes can even show single [[atom|atoms]]."
+ },
+ {
+  "id": "robot",
+  "i": "🤖",
+  "t": "Robots",
+  "x": "A robot is a machine that can sense what is around it and do jobs by itself, following a program on its [[computer]]. Robots build cars in factories, clean floors, explore the bottom of the [[ocean]] and drive around on [[mars|Mars]]. Some robots look like people, but most look nothing like us: they are shaped for their job."
+ },
+ {
+  "id": "internet",
+  "i": "🌐",
+  "t": "The Internet",
+  "x": "The internet is millions of [[computer|computers]] around the world joined together, so they can send each other messages, pictures and videos. Everything you send is split into small packets that find their own way and are put back together at the other end. kinderweb is like a tiny internet of its own that never leaves the room."
+ },
+ {
+  "id": "matter",
+  "i": "🫧",
+  "t": "Solids, Liquids and Gases",
+  "x": "Everything is made of matter, and matter can be a solid, a liquid or a gas. In a solid, like ice, the [[atom|atoms]] are packed tightly and hold their shape. In a liquid, like water, they slide around each other. In a gas, like steam, they zoom about freely. Heating and cooling can change matter from one state to another."
+ },
+ {
+  "id": "air",
+  "i": "💨",
+  "t": "Air",
+  "x": "Air is all around us, even though we cannot see it. It is a mix of gases: mostly nitrogen, about one fifth oxygen, which we need to breathe, and small amounts of others. Air has weight, and wind is air moving from one place to another. The blanket of air around [[earth|Earth]] is called the atmosphere."
+ },
+ {
+  "id": "recycling",
+  "i": "♻️",
+  "t": "Recycling",
+  "x": "Recycling means turning old things into new ones instead of throwing them away. Paper can be mashed up and made into new paper, glass melted into new bottles, and aluminium cans recycled again and again. Recycling saves energy and materials and keeps rubbish out of the [[ocean]], where plastic can harm [[turtle|turtles]] and birds."
+ },
+ {
+  "id": "romans",
+  "i": "🏛️",
+  "t": "Ancient Romans",
+  "x": "The Romans started in the city of Rome, in Italy, and built a huge empire about 2,000 years ago. They were great builders: they made straight roads, bridges, public baths and aqueducts to carry water to their cities. Their language, Latin, gave us many English words. Rich Romans decorated their floors with pictures made from tiny tiles.",
+  "w": "Roman Empire"
+ },
+ {
+  "id": "vikings",
+  "i": "⛵",
+  "t": "Vikings",
+  "x": "The Vikings came from Scandinavia, where Norway, Sweden and Denmark are today, about 1,200 years ago. They sailed fast wooden longships across the seas to trade, explore and sometimes raid. Vikings reached North America about 500 years before Columbus. They wrote with letters called runes, and, despite the pictures, they did not wear horned helmets."
+ },
+ {
+  "id": "egypt",
+  "i": "🏺",
+  "t": "Ancient Egypt",
+  "x": "Ancient Egypt grew up along the River Nile in Africa more than 5,000 years ago. It was ruled by kings called pharaohs, who were buried in [[pyramid|pyramids]] and tombs. Egyptians wrote with picture symbols called hieroglyphs and made mummies to keep bodies for the afterlife. The Nile's yearly floods made the land good for farming."
+ },
+ {
+  "id": "writing",
+  "i": "✍️",
+  "t": "Writing",
+  "x": "Writing was invented more than 5,000 years ago by the Sumerians, in what is now Iraq. They pressed wedge-shaped marks into soft clay. Ancient Egyptians used picture symbols called hieroglyphs. Later, people made alphabets, where each letter stands for a sound. Writing is one of the most important [[invention|inventions]], because it lets ideas last for thousands of years."
+ },
+ {
+  "id": "money",
+  "i": "🪙",
+  "t": "Money",
+  "x": "Long ago people traded things they had for things they needed, like swapping grain for a goat. Money made trading much easier. The first coins were made about 2,600 years ago, and later came paper money. Today a lot of money is just numbers stored on [[computer|computers]]. People have also used shells, beads and even giant stones as money."
+ },
+ {
+  "id": "map",
+  "i": "🗺️",
+  "t": "Maps",
+  "x": "A map is a drawing of a place as if seen from above. Maps use symbols, explained in a key, to show things like roads, rivers and forests, and a compass rose shows which way is north. A globe is a map shaped like a ball, the same shape as [[earth|Earth]]. Long ago, sailors' maps showed sea monsters where nobody had explored."
+ },
+ {
+  "id": "ship",
+  "i": "🚢",
+  "t": "Ships and Boats",
+  "x": "Boats float because they push aside, or displace, water, and the water pushes back up on them. Even huge steel ships float because their hulls are full of air. The first boats were hollowed-out logs and rafts. Sailing ships used the wind; now most ships have engines. The biggest ships carry thousands of containers across the [[ocean]].",
+  "w": "Ship"
+ },
+ {
+  "id": "train",
+  "i": "🚂",
+  "t": "Trains",
+  "x": "Trains run on rails, which makes them smooth and good at pulling heavy loads. The first steam trains were built over 200 years ago and burned coal to boil water. Most trains today run on diesel or [[electricity]]. The fastest, called maglev trains, use [[magnet|magnets]] to float above the track and can go over 600 kilometres an hour."
+ },
+ {
+  "id": "aeroplane",
+  "i": "✈️",
+  "t": "Aeroplanes",
+  "x": "In 1903 the Wright brothers made the first powered aeroplane flight. It lasted just 12 seconds. Planes fly because their wings are shaped so that moving [[air]] pushes them upwards, while engines push the plane forwards. Today big jets carry hundreds of passengers across the world in a day, flying above the clouds and the [[weather]].",
+  "w": "Airplane"
+ },
+ {
+  "id": "olympics",
+  "i": "🏅",
+  "t": "The Olympic Games",
+  "x": "The first Olympic Games were held in Olympia, in ancient Greece, nearly 2,800 years ago, with running, wrestling and chariot races. The modern Olympics began in 1896. Now athletes from almost every country compete every four years, in summer and winter games. The five rings on the flag stand for the continents joined together by sport."
+ },
+ {
+  "id": "sculpture",
+  "i": "🗿",
+  "t": "Sculpture",
+  "x": "A sculpture is art you can walk around. Sculptors carve stone or wood, mould clay, or join metal and other materials. The giant moai of Easter Island were carved from volcanic [[rock]], and Michelangelo carved his famous statue David from one block of marble. Like [[painting]], sculpture lets artists show people, animals and ideas."
+ },
+ {
+  "id": "dance",
+  "i": "💃",
+  "t": "Dance",
+  "x": "Dance is moving your body to [[music]], and people have danced since long before history was written down. Every culture has its own dances: ballet tells stories with graceful steps, Irish dancers tap fast with their feet, and many dances are done in a circle with the whole village. Dancing is great exercise and fun with friends."
+ },
+ {
+  "id": "book",
+  "i": "📚",
+  "t": "Books and Stories",
+  "x": "People have told stories for as long as there has been language, first by talking and later by [[writing]]. Long ago every book had to be copied by hand. Then, around 1450, Johannes Gutenberg built a printing press that could make many copies quickly, so many more people could read. Today stories come as books, comics, films and games.",
+  "w": "Book"
+ },
+ {
+  "id": "number",
+  "i": "🔢",
+  "t": "Numbers",
+  "x": "Numbers let us count, measure and share fairly. People first counted with fingers, pebbles and notches cut in sticks. The numerals we use, 0 to 9, came from India and were spread by Arab mathematicians. The idea of zero as a number was a big step: Roman numerals had no zero at all. Numbers never end: you can always add one more."
+ },
+ {
+  "id": "shape",
+  "i": "🔷",
+  "t": "Shapes",
+  "x": "Shapes are all around us. Triangles are very strong, so builders use them in bridges and roofs. [[bee|Bees]] build honeycomb from hexagons, which fit together with no gaps. Circles roll, which is why every [[wheel]] is round. A sphere, like a ball or a [[planet]], is the same shape from every side."
+ },
+ {
+  "id": "time",
+  "i": "⏰",
+  "t": "Time and Clocks",
+  "x": "A day is the time [[earth|Earth]] takes to spin once, and a year is the time it takes to go around the [[sun|Sun]]. Long ago people told the time with sundials, which use the Sun's shadow, and with candles and sand timers. Mechanical clocks came later, and today the most accurate clocks count the shaking of [[atom|atoms]]."
+ }
+]

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Science Lab · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #eef3ff; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs button { border: 0; border-radius: 14px; padding: 10px 14px; font-weight: 800; background: #fff; }
+  .tabs button.cur { background: #5a6cff; color: #fff; }
+  .exp { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+  canvas { width: 100%; background: #fff; border-radius: 18px; }
+  .ctl label { display: block; font-weight: 800; margin: 12px 0 4px; }
+  .ctl input[type=range] { width: 100%; }
+  .note { background: #fff; border-radius: 14px; padding: 12px; margin-top: 12px; font-size: 17px; }
+  @media (max-width: 700px) { .exp { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="lab">
+<div class="wrap">
+  <h1>🧪 Science Lab</h1>
+  <div class="tabs"><button data-t="light" class="cur">🌈 Light Mixer</button><button data-t="plant">🌱 Grow a Plant</button><button data-t="season">🌍 Seasons Machine</button></div>
+  <div id="exp"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+let stop = () => {};
+const EXP = {
+  light(box) {
+    box.innerHTML = `<div class="exp"><canvas id="cv" width="520" height="420"></canvas><div class="ctl">
+      <label>Mixing <select id="mode"><option value="light">Light (flashlights in the dark)</option><option value="paint">Paint (colours on paper)</option></select></label>
+      <label id="l1">Red light</label><input type="range" id="a" min="0" max="255" value="255">
+      <label id="l2">Green light</label><input type="range" id="b" min="0" max="255" value="255">
+      <label id="l3">Blue light</label><input type="range" id="c" min="0" max="255" value="255">
+      <div class="note" id="note"></div></div></div>`;
+    const cv = box.querySelector('#cv'), x = cv.getContext('2d');
+    const draw = () => {
+      const paint = box.querySelector('#mode').value === 'paint';
+      const v = ['a', 'b', 'c'].map((k) => +box.querySelector('#' + k).value);
+      ['Red', 'Green', 'Blue'].forEach((n, i) => (box.querySelector('#l' + (i + 1)).textContent = paint ? ['Cyan', 'Magenta', 'Yellow'][i] + ' paint' : n + ' light'));
+      x.globalCompositeOperation = 'source-over';
+      x.fillStyle = paint ? '#fff' : '#000'; x.fillRect(0, 0, 520, 420);
+      x.globalCompositeOperation = paint ? 'multiply' : 'lighter';
+      const spots = [[200, 160], [320, 160], [260, 265]];
+      const cols = paint
+        ? [`rgb(${255 - v[0]},255,255)`, `rgb(255,${255 - v[1]},255)`, `rgb(255,255,${255 - v[2]})`]
+        : [`rgb(${v[0]},0,0)`, `rgb(0,${v[1]},0)`, `rgb(0,0,${v[2]})`];
+      spots.forEach(([sx, sy], i) => { x.fillStyle = cols[i]; x.beginPath(); x.arc(sx, sy, 110, 0, 7); x.fill(); });
+      box.querySelector('#note').innerHTML = paint
+        ? 'Paint <b>takes away</b> colours: each paint soaks up some light. Mix cyan, magenta and yellow and you get nearly black. That is how printers work!'
+        : 'Light <b>adds up</b>: red + green makes yellow, and all three together make white. Your screen makes every colour from tiny red, green and blue dots.';
+    };
+    box.querySelectorAll('input,select').forEach((i) => (i.oninput = draw));
+    draw();
+  },
+  plant(box) {
+    box.innerHTML = `<div class="exp"><canvas id="cv" width="520" height="420"></canvas><div class="ctl">
+      <label>☀️ Sunlight</label><input type="range" id="sun" min="0" max="100" value="60">
+      <label>💧 Water</label><input type="range" id="water" min="0" max="100" value="50">
+      <label>Speed <select id="sp"><option value="1">1 day per second</option><option value="3">3 days per second</option></select></label>
+      <p><button class="btn mint" id="go">🌱 Plant a new seed</button></p>
+      <div class="note" id="note"></div></div></div>`;
+    const cv = box.querySelector('#cv'), x = cv.getContext('2d');
+    let day = 0, height = 0, health = 1, lastT = performance.now(), raf;
+    box.querySelector('#go').onclick = () => { day = 0; height = 0; health = 1; };
+    const frame = (t) => {
+      const dt = (t - lastT) / 1000 * +box.querySelector('#sp').value; lastT = t;
+      const sun = +box.querySelector('#sun').value / 100, water = +box.querySelector('#water').value / 100;
+      // Best growth near 70% sun and 50% water; too little or too much hurts.
+      const good = Math.max(0, 1 - Math.abs(sun - .7) * 1.6) * Math.max(0, 1 - Math.abs(water - .5) * 2);
+      day += dt;
+      health += ((good > .35 ? 1 : 0.2 + good) - health) * dt * .15;
+      height = Math.min(260, height + good * health * dt * 9);
+      x.fillStyle = `rgb(${150 + sun * 100},${200 + sun * 50},255)`; x.fillRect(0, 0, 520, 420);
+      x.fillStyle = `rgba(255,220,60,${.2 + sun * .8})`; x.beginPath(); x.arc(450, 60, 30 + sun * 20, 0, 7); x.fill();
+      x.fillStyle = '#c66a3a'; x.beginPath(); x.moveTo(190, 340); x.lineTo(330, 340); x.lineTo(315, 410); x.lineTo(205, 410); x.fill();
+      x.fillStyle = water > .8 ? '#3b2a20' : water < .2 ? '#b08a60' : '#5a3e2b'; x.fillRect(195, 335, 130, 12);
+      const droop = Math.max(0, 1 - health) * 60;
+      const col = `rgb(${60 + (1 - health) * 140},${160 - (1 - health) * 60},60)`;
+      x.strokeStyle = col; x.lineWidth = 7; x.lineCap = 'round';
+      const topX = 260 + droop, topY = 335 - height;
+      x.beginPath(); x.moveTo(260, 335); x.quadraticCurveTo(260, 335 - height * .6, topX, topY); x.stroke();
+      x.fillStyle = col;
+      for (let i = 1; i <= Math.floor(height / 40); i++) {
+        const ly = 335 - i * 40, side = i % 2 ? 1 : -1;
+        x.beginPath(); x.ellipse(260 + side * 22 + droop * (i * 40 / Math.max(1, height)), ly + droop * .2, 22, 9, side * (0.5 + droop / 80), 0, 7); x.fill();
+      }
+      if (height > 200 && health > .7) { x.font = '44px serif'; x.textAlign = 'center'; x.fillText('🌼', topX, topY + 14); }
+      x.fillStyle = '#23304a'; x.font = 'bold 18px sans-serif'; x.textAlign = 'left';
+      x.fillText(`Day ${Math.floor(day)}  ·  ${Math.round(height / 10)} cm tall`, 14, 28);
+      const tips = [];
+      if (sun < .35) tips.push('It needs more sunlight to make food.');
+      if (sun > .92) tips.push('So much sun! The leaves are getting scorched.');
+      if (water < .2) tips.push('The soil is dry. Thirsty plant!');
+      if (water > .85) tips.push('Too much water! Roots need air too.');
+      box.querySelector('#note').innerHTML = tips.length ? '⚠️ ' + tips.join(' ') : '😊 Your plant is happy! Plants turn sunlight, water and air into food. This is called <b>photosynthesis</b>.';
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    stop = () => cancelAnimationFrame(raf);
+  },
+  season(box) {
+    box.innerHTML = `<div class="exp"><canvas id="cv" width="520" height="420"></canvas><div class="ctl">
+      <label>I live in the <select id="hemi"><option value="n">Northern half of Earth</option><option value="s">Southern half of Earth</option></select></label>
+      <label>Month</label><input type="range" id="m" min="0" max="11.99" step="0.01" value="${new Date().getMonth() + new Date().getDate() / 31}">
+      <label><input type="checkbox" id="play"> Play the year</label>
+      <div class="note" id="note"></div></div></div>`;
+    const cv = box.querySelector('#cv'), x = cv.getContext('2d');
+    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    let raf;
+    const frame = () => {
+      const mi = box.querySelector('#m');
+      if (box.querySelector('#play').checked) mi.value = (+mi.value + 0.02) % 12;
+      const m = +mi.value, north = box.querySelector('#hemi').value === 'n';
+      x.fillStyle = '#0a0f2a'; x.fillRect(0, 0, 520, 420);
+      x.strokeStyle = 'rgba(255,255,255,.2)'; x.beginPath(); x.ellipse(260, 210, 200, 120, 0, 0, 7); x.stroke();
+      const sg = x.createRadialGradient(260, 210, 5, 260, 210, 50); sg.addColorStop(0, '#fff6b0'); sg.addColorStop(1, 'rgba(255,170,0,0)');
+      x.fillStyle = sg; x.beginPath(); x.arc(260, 210, 50, 0, 7); x.fill();
+      // June solstice puts Earth on the far left with the north pole tilted toward the Sun.
+      const a = Math.PI + ((m - 5.7) / 12) * 2 * Math.PI;
+      const ex = 260 + 200 * Math.cos(a), ey = 210 + 120 * Math.sin(a);
+      x.save(); x.translate(ex, ey);
+      const toward = Math.cos(a) < 0 ? 1 : -1;
+      x.fillStyle = '#2f7de0'; x.beginPath(); x.arc(0, 0, 22, 0, 7); x.fill();
+      x.fillStyle = 'rgba(0,0,0,.45)'; x.beginPath(); x.arc(0, 0, 22, Math.atan2(210 - ey, 260 - ex) + Math.PI / 2, Math.atan2(210 - ey, 260 - ex) - Math.PI / 2); x.fill();
+      x.rotate(-0.41); x.strokeStyle = '#fff'; x.lineWidth = 2; x.beginPath(); x.moveTo(0, -32); x.lineTo(0, 32); x.stroke();
+      x.fillStyle = '#fff'; x.font = '12px sans-serif'; x.fillText('N', -4, -36);
+      x.restore();
+      // Day length (roughly, for 45 degrees from the equator).
+      const decl = 23.44 * Math.sin(((m - 2.7) / 12) * 2 * Math.PI) * (north ? 1 : -1);
+      const lat = 45 * Math.PI / 180, d = decl * Math.PI / 180;
+      const hours = (24 / Math.PI) * Math.acos(Math.max(-1, Math.min(1, -Math.tan(lat) * Math.tan(d))));
+      const season = decl > 12 ? 'Summer ☀️' : decl < -12 ? 'Winter ❄️' : (m < 6) === north ? 'Spring 🌷' : 'Autumn 🍂';
+      x.fillStyle = '#fff'; x.font = 'bold 20px sans-serif'; x.fillText(months[Math.floor(m)], 14, 30);
+      x.fillText(season, 14, 58);
+      box.querySelector('#note').innerHTML = `<b>${hours.toFixed(1)} hours</b> of daylight today (about halfway between the equator and the pole).<br><br>
+        Earth is tilted. When your half leans <b>toward</b> the Sun, sunlight hits it more directly and days are long: summer. When it leans <b>away</b>, it is winter. That's why it can be summer in Australia while it's winter in Canada!`;
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    stop = () => cancelAnimationFrame(raf);
+  },
+};
+function open(t) {
+  stop(); stop = () => {};
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('cur', b.dataset.t === t));
+  EXP[t](document.getElementById('exp'));
+}
+document.querySelector('.tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) open(b.dataset.t); };
+open('light');
+</script>
+</body>
+</html>

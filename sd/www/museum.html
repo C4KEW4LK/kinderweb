@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museum</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: var(--m-bg, #fff6e6); color: var(--m-ink, #23304a); }
+  .hero { text-align: center; padding: 34px 16px 18px; }
+  .hero .ic { font-size: 80px; line-height: 1; }
+  .hero h1 { font-size: 40px; margin: 10px 0 4px; color: var(--m-accent); }
+  .hero p { font-size: 19px; opacity: .85; margin: 0; }
+  .halls { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .ex {
+    border: 0; text-align: left; border-radius: 20px; padding: 18px; background: var(--m-card, #fff); color: inherit;
+    box-shadow: 0 4px 0 rgba(0,0,0,.12); display: flex; flex-direction: column; gap: 6px; transition: transform .15s;
+  }
+  @media (hover: hover) { .ex:hover { transform: translateY(-3px); } }
+  .ex .ic { font-size: 50px; line-height: 1.1; }
+  .ex b { font-size: 18px; }
+  .ex small { opacity: .7; }
+  .ex.seen { outline: 3px solid var(--m-accent); }
+  /* An exhibit is a page of its own (museum.html?m=caves#3); the halls hide while it shows. */
+  .panel { padding: 16px; }
+  body.in-exhibit #hero, body.in-exhibit .wrap { display: none; }
+  .panel .inner {
+    background: var(--m-card, #fff); color: var(--m-ink); border-radius: 26px; max-width: 720px; margin: 0 auto;
+    padding: 26px; animation: pop .25s ease-out; position: relative;
+  }
+  .panel .ic { font-size: 96px; text-align: center; line-height: 1.1; }
+  .panel .inner.has-img .ic { font-size: 44px; }
+  .panel .photo { margin: 4px 0 14px; }
+  .panel .txt { display: flex; flex-direction: column; }
+  /* An exhibit with a photo fits the window: no page scrolling. Wide screens put the photo on the left and
+     the words on the right; tall ones stack them, and the photo takes whatever height the words leave. */
+  body.in-exhibit.ex-img { height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+  body.in-exhibit.ex-img .panel { flex: 1; min-height: 0; padding: 10px; }
+  .panel .inner.has-img {
+    max-width: 1700px; height: 100%; box-sizing: border-box; padding: 14px 16px;
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(auto, 1fr) minmax(70px, auto) auto;
+    grid-template-areas: "hd" "photo" "txt" "nav"; row-gap: 8px;
+  }
+  .inner.has-img .hd { grid-area: hd; padding-right: 44px; display: flex; align-items: center; gap: 10px; }
+  .inner.has-img .hd .ic { font-size: 34px; }
+  .inner.has-img .hd .ic, .inner.has-img .hd h2, .inner.has-img .hd .sub { text-align: left; margin: 0; }
+  .inner.has-img .photo { grid-area: photo; margin: 0; }
+  .inner.has-img .pv { height: 100%; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 6px; }
+  .inner.has-img .pv-frame { position: relative; min-height: clamp(120px, 30vh, 320px); justify-self: stretch; }
+  .inner.no-photo .big-ic { min-height: clamp(90px, 22vh, 260px); }
+  @media (max-width: 600px) { .inner.has-img .pv-tip { display: none; } .inner.has-img .pv-frame { min-height: clamp(110px, 26vh, 320px); } .inner.has-img .pv-cap { font-size: 12px; } }
+  .inner.has-img .pv-frame canvas { position: absolute; inset: 0; margin: auto; }
+  .inner.no-photo .hd .ic { display: none; }
+  /* no photo: the exhibit's emoji, as big as its space allows */
+  .inner.no-photo .big-ic span { font-size: clamp(64px, 30vmin, 420px); font-size: 72cqmin; }
+  .inner.no-photo .big-ic { container-type: size; display: grid; place-items: center; line-height: 1; overflow: hidden;
+    background: color-mix(in srgb, var(--m-accent) 12%, transparent); border-radius: 20px; }
+  .inner.has-img .txt { grid-area: txt; min-height: 0; overflow: auto; }
+  .inner.has-img h2 { font-size: clamp(20px, 3.4vh, 30px); }
+  .inner.has-img p { font-size: clamp(14px, 2.2vh, 18px); line-height: 1.4; margin: .45em 0; }
+  .inner.has-img .fact { padding: 8px 12px; }
+  .inner.has-img .nav { grid-area: nav; margin-top: 0; }
+  @media (min-width: 820px) and (min-aspect-ratio: 1/1) {
+    body.in-exhibit.ex-img .panel { padding: 12px 16px; }
+    .panel .inner.has-img {
+      padding: 18px 24px; grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-areas: "photo hd" "photo txt" "photo nav"; column-gap: 28px;
+    }
+    .inner.has-img .hd { display: block; }
+    .inner.has-img .photo, .inner.has-img .pv-frame, .inner.no-photo .big-ic { min-height: 0; }
+    .inner.has-img .hd .ic { font-size: 40px; }
+    .inner.has-img .sub { margin-top: 2px; }
+  }
+  .panel h2 { font-size: 30px; text-align: center; color: var(--m-accent); }
+  .panel .sub { text-align: center; opacity: .7; margin-bottom: 12px; }
+  .panel p { font-size: 18px; line-height: 1.55; }
+  .fact { background: var(--m-accent); color: var(--m-on-accent, #fff); border-radius: 16px; padding: 12px 16px; font-weight: 700; }
+  .fact::before { content: "Wow fact: "; font-weight: 900; }
+  .nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; }
+  .close { position: absolute; top: 12px; right: 12px; }
+  .progress { text-align: center; margin: 22px 0 6px; opacity: .75; }
+  /* neon theme (video game history) */
+  body.neon .hero h1 { text-shadow: 0 0 8px var(--m-accent), 0 0 22px var(--m-accent); font-family: "Courier New", monospace; letter-spacing: 2px; }
+  body.neon .ex { border: 2px solid var(--m-accent); box-shadow: 0 0 14px color-mix(in srgb, var(--m-accent) 50%, transparent); }
+  body.neon .panel h2 { text-shadow: 0 0 10px var(--m-accent); font-family: "Courier New", monospace; }
+  body.deep { background: linear-gradient(#0e3b5c, #04111f); }
+  body.paper .ex { box-shadow: 0 3px 8px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<div class="hero" id="hero"></div>
+<div class="wrap"><div class="halls" id="halls"></div><div class="progress" id="progress"></div></div>
+<script src="assets/catalog.js"></script>
+<script>
+  const mKey = (new URLSearchParams(location.search).get('m') || 'dinosaurs').replace(/[^a-z]/g, '');
+  document.body.dataset.page = 'museum-' + mKey;
+</script>
+<script src="assets/kn.js"></script>
+<script src="assets/photoview.js"></script>
+<script>
+(async () => {
+  const m = await fetch('data/museums/' + mKey + '.json').then((r) => r.json());
+  document.title = m.title + ' · kinderweb';
+  const st = document.body.style;
+  st.setProperty('--m-bg', m.theme.bg);
+  st.setProperty('--m-card', m.theme.card);
+  st.setProperty('--m-ink', m.theme.ink);
+  st.setProperty('--m-accent', m.theme.accent);
+  if (m.theme.onAccent) st.setProperty('--m-on-accent', m.theme.onAccent);
+  if (m.theme.style) document.body.classList.add(m.theme.style);
+
+  const eggHtml = (i) => (m.egg != null && m.eggAt === i ? ` <span class="egg" data-egg="${m.egg}">${KN_CATALOG.treasures[m.egg].e}</span>` : '');
+  document.getElementById('hero').innerHTML = `<div class="ic">${m.icon}</div><h1>${KN.esc(m.title)}</h1><p>${KN.esc(m.tagline)}</p>`;
+  const seenKey = 'kn-seen-' + mKey;
+  const seen = new Set(JSON.parse(localStorage.getItem(seenKey) || '[]'));
+  const halls = document.getElementById('halls');
+  function drawHalls() {
+    halls.innerHTML = m.exhibits.map((e, i) => `<button class="ex ${seen.has(i) ? 'seen' : ''}" data-i="${i}">
+      <span class="ic">${e.i}</span><b>${KN.esc(e.t)}</b><small>${KN.esc(e.s || '')}</small></button>`).join('');
+    document.getElementById('progress').textContent = `You've visited ${seen.size} of ${m.exhibits.length} exhibits` + (seen.size === m.exhibits.length ? ' 🏅 Museum explorer!' : '');
+  }
+  drawHalls();
+  // Each exhibit has its own address, so the browser's back button returns to the halls.
+  let fromHalls = false, hallsY = 0;
+  halls.onclick = (e) => {
+    const b = e.target.closest('.ex');
+    if (!b) return;
+    fromHalls = true; hallsY = scrollY;
+    location.hash = b.dataset.i;
+  };
+  const go = (i) => location.replace('#' + i);  // next/previous exhibit: no extra history step
+  function leave() {
+    if (fromHalls) history.back();
+    else location.replace('#');
+  }
+  function route() {
+    const i = /^#\d+$/.test(location.hash) ? +location.hash.slice(1) : -1;
+    const old = document.querySelector('.panel');
+    if (old) old.remove();
+    if (i >= 0 && i < m.exhibits.length) { open(i); return; }
+    fromHalls = false;
+    document.body.classList.remove('in-exhibit', 'ex-img');
+    drawHalls();
+    scrollTo(0, hallsY);
+  }
+  addEventListener('hashchange', route);
+  KN.onBack = () => { if (!document.body.classList.contains('in-exhibit')) return false; leave(); return true; };  // the bar's Back: to the halls
+
+  function open(i) {
+    const e = m.exhibits[i];
+    seen.add(i);
+    localStorage.setItem(seenKey, JSON.stringify([...seen]));
+    const p = KN.el(`<div class="panel"><div class="inner has-img${e.img ? '' : ' no-photo'}">
+      <button class="btn alt close">✕</button>
+      <div class="hd"><div class="ic">${e.i}</div><div><h2>${KN.esc(e.t)}${eggHtml(i)}</h2><div class="sub">${KN.esc(e.s || '')}</div></div></div>
+      ${e.img ? '<div class="photo"></div>' : `<div class="photo big-ic"><span>${e.i}</span></div>`}
+      <div class="txt">${e.x.split('\n').map((para) => `<p>${KN.esc(para)}</p>`).join('')}
+      ${e.f ? `<p class="fact">${KN.esc(e.f)}</p>` : ''}
+      ${e.scope ? `<p><a class="btn" href="microscope.html#${e.scope}">🔬 Look at it under the microscope</a></p>` : ''}
+      ${e.go ? `<p><a class="btn" href="${KN.esc(e.go.u)}">${KN.esc(e.go.t)}</a></p>` : ''}
+      ${e.see ? `<p><a href="encyclopedia.html#${encodeURIComponent(e.see)}">📖 Read more in the Encyclopedia</a></p>` : ''}
+      </div><div class="nav"><button class="btn alt prev" ${i ? '' : 'disabled'}>← Previous</button><button class="btn next">${i < m.exhibits.length - 1 ? 'Next exhibit →' : 'Done!'}</button></div>
+    </div></div>`);
+    p.querySelector('.close').onclick = leave;
+    p.querySelector('.prev').onclick = () => go(i - 1);
+    p.querySelector('.next').onclick = () => (i < m.exhibits.length - 1 ? go(i + 1) : leave());
+    p.tabIndex = -1;
+    p.onkeydown = (ev) => {
+      if (ev.target.closest('select')) return;  // arrows there change the photo's zoom
+      if (ev.key === 'ArrowRight' && i < m.exhibits.length - 1) go(i + 1);
+      if (ev.key === 'ArrowLeft' && i) go(i - 1);
+      if (ev.key === 'Escape') leave();
+    };
+    // Swipe left/right on tablets and phones.
+    let sx = null;
+    p.addEventListener('touchstart', (ev) => (sx = ev.target.closest('.pv-frame') ? null : ev.touches[0].clientX), { passive: true });  // not while dragging the photo
+    p.addEventListener('touchend', (ev) => {
+      if (sx === null) return;
+      const dx = ev.changedTouches[0].clientX - sx; sx = null;
+      if (dx < -60 && i < m.exhibits.length - 1) go(i + 1);
+      if (dx > 60 && i) go(i - 1);
+    });
+    document.body.classList.add('in-exhibit');
+    document.body.classList.add('ex-img');
+    document.body.appendChild(p);
+    scrollTo(0, 0);
+    if (e.img) KN_PHOTO.mount(p.querySelector('.photo'), { src: e.img.u, caption: e.img.t, spots: e.img.spots, fill: true });
+    p.focus({ preventScroll: true });
+    KN.wireEggs(p);
+  }
+  route();
+})();
+</script>
+</body>
+</html>

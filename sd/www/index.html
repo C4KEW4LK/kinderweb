@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff8a3d">
+<title>kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  .hello { display: flex; align-items: center; gap: 14px; margin: 8px 0 18px; }
+  .hello h1 { font-size: 30px; margin: 0; }
+  .moon { position: fixed; top: 70px; right: 14px; font-size: 30px; cursor: pointer; opacity: .75; user-select: none; z-index: 5; transition: transform .2s; }
+  .moon:active { transform: scale(.9) rotate(-20deg); }
+
+  .well {
+    position: relative; overflow: hidden; border-radius: 26px; padding: 20px;
+    background: radial-gradient(circle at 20% 20%, #9b6bff 0, #4c2bb8 45%, #1d1250 100%); color: #fff;
+  }
+  .well::before {
+    content: ""; position: absolute; inset: -50%;
+    background: conic-gradient(from 0deg, transparent, rgba(255,255,255,.12), transparent 30%, rgba(255,255,255,.1), transparent 60%);
+    animation: spin 18s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .well > * { position: relative; }
+  .well h2 { font-size: 24px; }
+  .well .picks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+  .well a {
+    background: rgba(255,255,255,.14); border: 2px solid rgba(255,255,255,.3); border-radius: 18px; padding: 14px 10px;
+    text-decoration: none; text-align: center; display: flex; flex-direction: column; gap: 4px; align-items: center;
+    animation: float 5s ease-in-out infinite;
+  }
+  .well a:nth-child(2) { animation-delay: -1.6s; }
+  .well a:nth-child(3) { animation-delay: -3.2s; }
+  @keyframes float { 50% { transform: translateY(-6px); } }
+  .well a .ic { font-size: 40px; }
+  .well a small { opacity: .8; }
+
+  .owlcard { display: block; background: #fbf8ef; color: #222; text-decoration: none; border-radius: 18px; padding: 14px 20px 16px; margin-bottom: 14px;
+    box-shadow: 0 3px 0 var(--line); font-family: Georgia, "Times New Roman", serif; border-top: 6px double #222; transition: transform .15s; }
+  .owlcard:hover { transform: translateY(-2px); }
+  .owlcard .om { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid #222; padding-bottom: 4px; }
+  .owlcard .on { font-size: 24px; font-weight: 900; }
+  .owlcard .ot { font-style: italic; color: #555; }
+  .owlcard .oh { font-size: clamp(20px, 3vw, 28px); font-weight: 900; line-height: 1.15; margin-top: 8px; }
+  .owlcard .od { font-style: italic; color: #555; margin-top: 2px; }
+  .owlcard .or { display: inline-block; margin-top: 8px; color: #a3471b; font-weight: 800; font-family: var(--font); }
+  .wings { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 18px 0; }
+  .door {
+    position: relative; border-radius: 26px 26px 18px 18px; padding: 22px 16px 18px; text-decoration: none; color: #fff;
+    background: var(--wing); box-shadow: inset 0 -8px 0 rgba(0,0,0,.12), 0 4px 0 var(--line);
+    min-height: 150px; display: flex; flex-direction: column; justify-content: flex-end; transition: transform .15s;
+  }
+  @media (hover: hover) { .door:hover { transform: translateY(-4px); } }
+  .door .ic { font-size: 52px; position: absolute; top: 14px; right: 16px; filter: drop-shadow(0 3px 0 rgba(0,0,0,.15)); }
+  .door b { font-size: 26px; }
+  .door.locked { filter: grayscale(1); opacity: .45; pointer-events: none; }
+
+  .quick { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+  .quick a { background: #fff; border-radius: 16px; padding: 12px; text-decoration: none; font-weight: 800; display: flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 var(--line); position: relative; }
+  .quick a span.ic { font-size: 26px; }
+
+  .widgets { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin: 18px 0; }
+  .widget { background: #fff; border-radius: 18px; padding: 14px; box-shadow: 0 3px 0 var(--line); }
+  .w-pin .peek:not(:empty) { margin-top: 10px; background: #fff59d; border-radius: 4px; padding: 8px 10px; color: var(--ink, #222); box-shadow: 0 2px 4px rgba(0,0,0,.12); transform: rotate(-1deg); word-wrap: break-word; }
+  .w-pin .peek .by { font-size: 12px; font-weight: 800; opacity: .7; margin-bottom: 2px; }
+  .widget h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .06em; color: var(--soft); }
+  .w-clock .t { font-size: 44px; font-weight: 800; }
+  .w-note textarea { border: 0; background: #fff7a8; min-height: 90px; font-size: 17px; transform: rotate(-1deg); box-shadow: 0 3px 6px rgba(0,0,0,.1); }
+  .bar { height: 10px; background: #f1e8d8; border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--mint); }
+
+  .here { display: flex; gap: 8px; flex-wrap: wrap; }
+  .here span { background: #fff; border-radius: 20px; padding: 4px 10px 4px 4px; display: flex; gap: 6px; align-items: center; font-weight: 700; }
+  .here i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; }
+
+  /* login */
+  .login { max-width: 720px; margin: 0 auto; padding: 30px 16px; text-align: center; }
+  .login h1 { font-size: 44px; }
+  .kids { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 14px; margin: 26px 0; }
+  .kid { border: 0; background: #fff; border-radius: 22px; padding: 18px 10px; box-shadow: 0 4px 0 var(--line); display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 800; font-size: 18px; }
+  .kid i { width: 74px; height: 74px; border-radius: 50%; display: grid; place-items: center; font-size: 42px; font-style: normal; }
+  .pin-dots { display: flex; gap: 14px; justify-content: center; margin: 16px 0; }
+  .pin-dots i { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--ink); }
+  .pin-dots i.on { background: var(--ink); }
+  .pad { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px; justify-content: center; }
+  .pad button { height: 64px; border-radius: 18px; border: 0; background: #f6efe2; font-size: 26px; font-weight: 800; }
+  .shake { animation: shake .4s; }
+  @keyframes shake { 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+  .big-logo { font-size: 64px; font-weight: 900; letter-spacing: -1px; }
+  @media (max-width: 520px) { .well .picks { grid-template-columns: 1fr; } .big-logo { font-size: 48px; } }
+</style>
+</head>
+<body data-page="home" data-public="1" data-bar="none">
+<div id="app"></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/owlnews.js"></script>
+<script>
+const C = KN_CATALOG;
+const app = document.getElementById('app');
+const logo = (t) => '<span class="kn-logo">' + t.split('').map((c) => '<span>' + c + '</span>').join('') + '</span>';
+const next = new URLSearchParams(location.search).get('next');
+
+KN.ready.then((me) => (me ? home(me) : login()));
+
+// ---------- login ----------
+async function login() {
+  const kids = await KN.api('/api/profiles').catch(() => []);
+  app.innerHTML = `<div class="login">
+    <div class="big-logo">${logo('kinderweb')}</div>
+    ${kids.length ? '<h2>Who is exploring?</h2>' : ''}
+    <div class="kids"></div>
+    ${kids.length ? '' : `<div class="card"><div style="font-size:54px">🛠️</div><h2>Nobody lives here yet</h2>
+      <p>A grown-up needs to set up kinderweb first.</p><a class="btn" href="parent.html" style="display:inline-block;text-decoration:none">Grown-up setup</a></div>`}
+    <p style="margin-top:30px"><a class="muted" href="parent.html">Grown-ups</a></p></div>`;
+  const box = app.querySelector('.kids');
+  kids.forEach((k) => {
+    const b = KN.el(`<button class="kid"><i style="background:${KN.esc(k.color)}">${KN.esc(k.avatar || '🙂')}</i>${KN.esc(k.name)}</button>`);
+    b.onclick = () => pinPad(k);
+    box.appendChild(b);
+  });
+}
+
+function pinPad(k) {
+  let pin = '';
+  const o = KN.el(`<div class="kn-overlay"><div class="kn-dialog">
+    <div style="width:80px;height:80px;border-radius:50%;margin:0 auto;display:grid;place-items:center;font-size:44px;background:${KN.esc(k.color)}">${KN.esc(k.avatar || '🙂')}</div>
+    <h2 style="margin-top:10px">Hi ${KN.esc(k.name)}! Type your secret code</h2>
+    <div class="pin-dots"><i></i><i></i><i></i><i></i></div>
+    <p class="msg muted" style="min-height:1.4em"></p>
+    <div class="pad"></div>
+    <p><button class="btn alt cancel" style="margin-top:14px">Back</button></p></div></div>`);
+  const pad = o.querySelector('.pad');
+  const dots = o.querySelectorAll('.pin-dots i');
+  const msg = o.querySelector('.msg');
+  const draw = () => dots.forEach((d, i) => d.classList.toggle('on', i < pin.length));
+  ['1', '2', '3', '4', '5', '6', '7', '8', '9', '⌫', '0', ''].forEach((n) => {
+    const b = KN.el(`<button ${n ? '' : 'style="visibility:hidden"'}>${n}</button>`);
+    b.onclick = async () => {
+      if (n === '⌫') pin = pin.slice(0, -1);
+      else if (pin.length < 4) pin += n;
+      draw();
+      if (pin.length === 4) {
+        try {
+          await KN.api('/api/login', { id: k.id, pin, t: Date.now(), tz: new Date().getTimezoneOffset() });
+          location.href = next ? '/' + next.replace(/^\/+/, '') : '/';
+        } catch (e) {
+          msg.textContent = e.status === 429 ? 'Too many tries. Wait a little bit.' : 'Hmm, that is not it. Try again!';
+          o.querySelector('.kn-dialog').classList.add('shake');
+          setTimeout(() => o.querySelector('.kn-dialog').classList.remove('shake'), 450);
+          pin = '';
+          draw();
+        }
+      }
+    };
+    pad.appendChild(b);
+  });
+  const keys = (e) => {
+    if (!document.body.contains(o)) return document.removeEventListener('keydown', keys);
+    const b = [...pad.children].find((x) => x.textContent === (e.key === 'Backspace' ? '⌫' : e.key));
+    if (b && e.key.trim()) { e.preventDefault(); b.click(); }
+    if (e.key === 'Escape') o.remove();
+  };
+  document.addEventListener('keydown', keys);
+  o.querySelector('.cancel').onclick = () => o.remove();
+  document.body.appendChild(o);
+}
+
+// ---------- home ----------
+function greeting() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Good morning' : h < 17 ? 'Good afternoon' : 'Good evening';
+}
+
+function home(me) {
+  KN.showBar();
+  setInterval(KN.refresh, 20000);
+  const has = (bit) => (me.wings & bit) !== 0;
+  const picks = KN.well(me.day || KN.today());
+  app.innerHTML = `
+  <div class="wrap">
+    <span class="moon" title="The moon">🌙</span>
+    <div class="hello">
+      <div class="kn-avatar" style="width:64px;height:64px;font-size:36px;background:${KN.esc(me.color)}">${KN.esc(me.avatar || '🙂')}</div>
+      <div><h1>${greeting()}, ${KN.esc(me.name)}!</h1><div class="muted">Where to today?</div></div>
+    </div>
+    ${has(2) ? `<a class="owlcard" href="owl.html"><div class="om"><span class="on">🦉 The Morning Owl</span><span class="ot">Always a hoot!</span></div>
+      <div class="oh" id="owlHead">&nbsp;</div><div class="od" id="owlDeck"></div><span class="or">Read today's paper →</span></a>` : ''}
+    ${me.widgets & 16 ? `<section class="well">
+      <h2>🪙 The Wishing Well</h2><div style="opacity:.85">Three corners of kinderweb, just for today. Tomorrow it opens somewhere new!</div>
+      <div class="picks">${picks.map((s) => `<a href="${s.u}"><span class="ic">${s.i}</span><b>${KN.esc(s.t)}</b><small>${KN.esc(s.d)}</small></a>`).join('')}</div>
+    </section>` : ''}
+    <div class="wings">
+      ${Object.entries(C.wings).map(([k, w]) => `<a class="door w-${k} ${has(w.bit) ? '' : 'locked'}" href="wing.html?w=${k}">
+        <span class="ic">${w.i}</span><b>${w.t}</b><span>${w.sub}</span></a>`).join('')}
+    </div>
+    <div class="quick">
+      ${has(16) ? `<a href="pinboard.html"><span class="ic">📌</span>The Pinboard${me.unread ? `<span class="kn-badge">${me.unread}</span>` : ''}</a>` : ''}
+      ${has(64) ? '<a href="pets.html"><span class="ic">🐾</span>My Pets</a>' : ''}
+      <a href="satchel.html"><span class="ic">👜</span>Satchel</a>
+      <a href="passport.html"><span class="ic">🛂</span>Passport</a>
+      ${has(32) ? '<a href="gallery.html"><span class="ic">🖼️</span>Gallery</a>' : ''}
+      <a href="album.html"><span class="ic">📸</span>Family Album</a>
+    </div>
+    <div class="widgets" id="widgets"></div>
+    <h3 class="muted">Who's on kinderweb right now</h3>
+    <div class="here" id="here"></div>
+  </div>`;
+  drawWidgets(me);
+  drawHere(me);
+  if (has(2)) KN.api('/api/stats').then(async (st) => {
+    const day = me.day || KN.today();
+    let h = KN_OWL.headline(st, day);
+    if (!h[0]) { await KN_OWL.load(); h = KN_OWL.headline(st, day); }  // a quiet day: the headline is a fact
+    document.getElementById('owlHead').textContent = h[1];
+    document.getElementById('owlDeck').textContent = h[2];
+  }).catch(() => { document.getElementById('owlHead').textContent = "Today's news from around kinderweb"; });
+  KN.onMe((m) => { drawHere(m); updateClock(); });
+
+  // The secret path: knock on the moon five times.
+  let knocks = 0, knockTimer;
+  document.querySelector('.moon').onclick = (e) => {
+    knocks++;
+    e.target.style.transform = `rotate(${knocks * 25}deg) scale(${1 + knocks * 0.1})`;
+    clearTimeout(knockTimer);
+    knockTimer = setTimeout(() => { knocks = 0; e.target.style.transform = ''; }, 1500);
+    if (knocks >= 5) location.href = 'secret.html';
+  };
+}
+
+function drawHere(me) {
+  const on = me.kids.filter((k) => k.online);
+  document.getElementById('here').innerHTML = on.length
+    ? on.map((k) => `<span><i style="background:${KN.esc(k.color)}">${KN.esc(k.avatar || '🙂')}</i>${KN.esc(k.name)}</span>`).join('')
+    : '<span class="muted">Just you!</span>';
+}
+
+function updateClock() {
+  const t = document.querySelector('.w-clock .t');
+  if (!t) return;
+  const d = new Date();
+  t.textContent = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  document.querySelector('.w-clock .d').textContent = d.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric' });
+}
+
+// The newest note someone else left where this kid can see it, without marking it read.
+async function peekNote(me) {
+  const d = await KN.api('/api/notes?peek=1').catch(() => null);
+  const box = document.getElementById('notePeek');
+  const m = d && d.msgs.filter((n) => n.from !== me.id).pop();
+  if (!box || !m) return;
+  const k = KN.kidById(m.from);
+  const text = m.text.length > 90 ? m.text.slice(0, 88) + '…' : m.text;
+  const site = m.link && m.link[0] === 's' && KN_CATALOG.sites.find((x) => x.id === m.link.slice(2));
+  const shared = m.link ? `<div class="muted">🔗 ${site ? `${site.i} ${KN.esc(site.t)}` : 'Some art'}</div>` : '';
+  box.innerHTML = `<div class="by">${k ? KN.esc(k.avatar + ' ' + k.name) : 'Someone'}${m.to ? ' · just for you' : ''}</div>
+    ${m.sticker ? `<span style="font-size:24px">${KN.esc(m.sticker)}</span> ` : ''}${KN.esc(text)}${shared}`;
+}
+
+function drawWidgets(me) {
+  const box = document.getElementById('widgets');
+  const w = me.widgets;
+  let html = '';
+  if (w & 1) html += `<div class="widget w-clock"><h3>⏰ Clock</h3><div class="t"></div><div class="d muted"></div>
+    ${me.left >= 0 ? `<div class="muted" style="margin-top:6px">kinderweb time left today: <b>${KN.minutesText(me.left)}</b></div>` : ''}</div>`;
+  if (w & 2 && me.wings & 64) {
+    const p = me.pets[0];
+    if (p) {
+      const info = C.pets[p.kind];
+      const mood = KN.petMood(p, me.now || undefined);
+      html += `<a class="widget" href="pets.html" style="text-decoration:none"><h3>🐾 ${KN.esc(p.name || info.n)}</h3>
+        <div style="font-size:54px;text-align:center">${info.e}</div>
+        <div class="muted">Food</div><div class="bar"><i style="width:${mood.food}%"></i></div>
+        <div class="muted">Fun</div><div class="bar"><i style="width:${mood.fun}%;background:var(--sky)"></i></div></a>`;
+    } else {
+      html += `<div class="widget"><h3>🐾 Pocket Critters</h3><div style="font-size:40px">🥚❓</div><p class="muted">Pets hide all over kinderweb. Keep your eyes open, and tap one when it peeks out!</p></div>`;
+    }
+  }
+  if (w & 4) html += `<div class="widget w-note"><h3>📝 Sticky note</h3><textarea maxlength="200" placeholder="Write yourself a note...">${KN.esc(me.note)}</textarea></div>`;
+  if (w & 8 && me.wings & 16) html += `<a class="widget w-pin" href="pinboard.html" style="text-decoration:none"><h3>📌 The Pinboard</h3>
+    <div style="font-size:40px">${me.unread ? '📬' : '📭'}</div><div>${me.unread ? `<b>${me.unread} new note${me.unread > 1 ? 's' : ''}</b> for you!` : 'No new notes.'}</div>
+    <div class="peek" id="notePeek"></div></a>`;
+  if (w & 32) {
+    const found = C.treasures.filter((t, i) => me.eggs & (1 << i));
+    html += `<a class="widget" href="satchel.html" style="text-decoration:none"><h3>💎 Treasures</h3>
+      <div style="font-size:28px;letter-spacing:2px">${found.map((t) => t.e).join('') || '🧰'}</div>
+      <div class="muted">${found.length} of ${C.treasures.length} found. Look for tiny sparkly things!</div></a>`;
+  }
+  box.innerHTML = html;
+  updateClock();
+  setInterval(updateClock, 15000);
+  if (box.querySelector('#notePeek')) peekNote(me);
+  const note = box.querySelector('.w-note textarea');
+  if (note) {
+    let t;
+    note.oninput = () => { clearTimeout(t); t = setTimeout(() => KN.api('/api/widgets', { note: note.value }), 800); };
+  }
+}
+</script>
+</body>
+</html>

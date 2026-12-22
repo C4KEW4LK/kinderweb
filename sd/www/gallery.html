@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gallery · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #f3efe9; }
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filters button { border: 0; border-radius: 14px; padding: 8px 12px; font-weight: 800; background: #fff; }
+  .filters button.cur { background: var(--create); color: #fff; }
+  .wall { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .item { background: #fff; border-radius: 6px; padding: 10px 10px 8px; box-shadow: 0 6px 14px rgba(0,0,0,.12); text-decoration: none; display: flex; flex-direction: column; gap: 6px; border: 0; text-align: left; }
+  .item:nth-child(3n) { transform: rotate(-1deg); }
+  .item:nth-child(4n) { transform: rotate(1deg); }
+  .thumb { aspect-ratio: 4/3; background: #f5f5f5 center/contain no-repeat; display: grid; place-items: center; font-size: 60px; border-radius: 4px; }
+  .item b { font-size: 16px; }
+  .by { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--soft); }
+  .by i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 13px; }
+  .viewer img { max-width: 100%; max-height: 70vh; border-radius: 8px; }
+</style>
+</head>
+<body data-page="gallery">
+<div class="wrap">
+  <h1>🖼️ Gallery</h1>
+  <div class="filters" id="filters"></div>
+  <div class="wall" id="wall"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const KINDS = { all: ['✨', 'Everything'], paint: ['🖌️', 'Paintings'], comic: ['💬', 'Comics'], song: ['🎵', 'Songs'], flip: ['🎞️', 'Flipbooks'], story: ['📚', 'Stories'], mine: ['⭐', 'Mine'] };
+let items = [], filter = 'all';
+function draw() {
+  const me = KN.me;
+  document.getElementById('filters').innerHTML = Object.entries(KINDS).map(([k, [i, t]]) => `<button data-k="${k}" class="${k === filter ? 'cur' : ''}">${i} ${t}</button>`).join('');
+  const list = items.filter((g) => filter === 'all' || (filter === 'mine' ? g.owner === me.id : g.kind === filter));
+  document.getElementById('wall').innerHTML = list.length ? list.map((g) => {
+    const kid = KN.kidById(g.owner);
+    const thumb = g.ext === 'png' ? `style="background-image:url('gallery/${g.id}.png')"` : '';
+    return `<button class="item" data-id="${g.id}"><div class="thumb" ${thumb}>${g.ext === 'png' ? '' : (KINDS[g.kind] || ['📄'])[0]}</div>
+      <b>${KN.esc(g.title)}</b><span class="by"><i style="background:${kid ? KN.esc(kid.color) : '#ccc'}">${kid ? KN.esc(kid.avatar) : '?'}</i>${kid ? KN.esc(kid.name) : 'Someone'}</span></button>`;
+  }).join('') : '<div class="card center" style="grid-column:1/-1"><div style="font-size:50px">🎨</div><h2>Nothing here yet</h2><p><a href="wing.html?w=create">Go make something!</a></p></div>';
+}
+document.getElementById('filters').onclick = (e) => { const b = e.target.closest('button'); if (b) { filter = b.dataset.k; draw(); } };
+document.getElementById('wall').onclick = (e) => {
+  const b = e.target.closest('.item'); if (!b) return;
+  open(items.find((i) => i.id === +b.dataset.id));
+};
+async function open(g) {
+  if (g.kind === 'song') return (location.href = 'music.html?song=' + g.id);
+  if (g.kind === 'flip') return (location.href = 'flipbook.html?view=' + g.id);
+  if (g.kind === 'story') return (location.href = 'stories.html');
+  const mine = g.owner === KN.me.id;
+  const share = KN.me.wings & 16 ? [{ t: '📌 Share on the Pinboard', cls: 'alt', v: 'share' }] : [];
+  const v = await KN.dialog(`<div class="viewer"><img src="gallery/${g.id}.png" alt=""><h2>${KN.esc(g.title)}</h2></div>`,
+    [...(mine ? [{ t: '🗑️ Delete', cls: 'alt', v: 'del' }] : []), ...share, { t: 'Close', v: null }]);
+  if (v === 'share') location.href = 'pinboard.html?link=g:' + g.id;
+  if (v === 'del' && await KN.dialog('<h2>Delete this forever?</h2>', [{ t: 'Keep', cls: 'alt', v: false }, { t: 'Delete', cls: 'pink', v: true }])) {
+    await KN.api('/api/gallery/del', { id: g.id }); load();
+  }
+}
+async function load() { items = await KN.api('/api/gallery').catch(() => []); draw(); }
+KN.ready.then(async () => {
+  await load();
+  const want = items.find((g) => g.id === +new URLSearchParams(location.search).get('id'));
+  if (want) open(want);
+});
+</script>
+</body>
+</html>

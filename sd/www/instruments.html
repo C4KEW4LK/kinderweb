@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instrument Hall · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fbf3e6; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
+  .app { flex: 1; min-height: 0; display: grid; gap: 10px; padding: 10px 14px 12px;
+    grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) clamp(110px, 24vh, 210px);
+    grid-template-areas: "pick pick" "photo info" "keys keys"; }
+  .pick { grid-area: pick; display: flex; flex-wrap: wrap; gap: 6px; }
+  .pick button { flex: 1 1 auto; border: 0; background: #fff; border-radius: 14px; padding: 4px 10px 4px 4px; display: flex; align-items: center; gap: 6px;
+    font-weight: 800; font-size: 15px; color: var(--ink); box-shadow: 0 2px 0 #ead9bd; cursor: pointer; }
+  .pick button img { width: 38px; height: 38px; object-fit: contain; border-radius: 10px; background: #fff; }
+  .pick button.cur { background: var(--fam); color: #fff; box-shadow: 0 2px 0 rgba(0,0,0,.2); }
+  .photo { grid-area: photo; min-height: 0; background: #fff; border-radius: 22px; box-shadow: 0 4px 0 #ead9bd; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
+  .photo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+  .info { grid-area: info; min-height: 0; overflow-y: auto; background: #fff; border-radius: 22px; box-shadow: 0 4px 0 #ead9bd; padding: 14px 18px; }
+  .info h2 { margin: 0 0 6px; font-size: clamp(22px, 3.2vw, 34px); }
+  .fam { display: inline-block; background: var(--fam); color: #fff; font-weight: 800; border-radius: 999px; padding: 3px 12px; font-size: 14px; margin-bottom: 8px; }
+  .info p { font-size: clamp(16px, 1.6vw, 20px); line-height: 1.45; margin: 6px 0; }
+  .info .fact { background: #fff4d6; border-radius: 14px; padding: 10px 14px; }
+  .keys { grid-area: keys; display: flex; gap: 6px; min-height: 0; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .keys button { flex: 1; min-width: 0; border: 0; border-radius: 16px; background: var(--c); color: #fff; font-weight: 900;
+    font-size: clamp(16px, 2.4vw, 26px); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 8px 2px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.25); transition: transform .05s; cursor: pointer; text-shadow: 0 1px 2px rgba(0,0,0,.3); }
+  .keys button small { font-size: 12px; opacity: .8; font-weight: 700; }
+  .keys button.on { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,.25); filter: brightness(1.15); }
+  .keys button .em { font-size: clamp(22px, 4vw, 40px); margin-bottom: auto; padding-top: 4px; }
+  @media (max-width: 819px), (orientation: portrait) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(90px, 1fr) minmax(0, auto) clamp(96px, 20vh, 170px);
+      grid-template-areas: "pick" "photo" "info" "keys"; padding: 8px 10px 10px; gap: 8px; }
+    .info { max-height: 32vh; padding: 10px 14px; }
+    .pick { display: grid; grid-template-columns: repeat(6, 1fr); }
+    .pick button { padding: 3px; justify-content: center; }
+    .pick button span { display: none; }
+    .pick button img { width: 100%; height: 40px; }
+    .keys button small { display: none; }
+  }
+</style>
+</head>
+<body data-page="instruments">
+<div class="app">
+  <div class="pick" id="pick"></div>
+  <div class="photo"><img id="ph" alt=""></div>
+  <div class="info" id="info"></div>
+  <div class="keys" id="keys"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/synth.js"></script>
+<script>
+const FAM = { Keyboard: '#7a5cd6', Strings: '#c8612e', Woodwind: '#2f8f6b', Brass: '#d49a12', Percussion: '#d6455b' };
+const INS = [
+  { id: 'piano', n: 'Piano', fam: 'Keyboard', oct: 4,
+    p: 'When you press a key, a felt hammer inside hits steel strings and makes them ring.',
+    f: 'A piano has 88 keys: 52 white and 36 black. Its full name, pianoforte, means "soft-loud" in Italian, because it can play both.' },
+  { id: 'guitar', n: 'Guitar', fam: 'Strings', oct: 3,
+    p: 'You pluck or strum six strings. The sound bounces around inside the hollow body and comes out of the round hole.',
+    f: 'Pressing a string down against a fret makes the part that shakes shorter, and a shorter string plays a higher note.' },
+  { id: 'violin', n: 'Violin', fam: 'Strings', oct: 4,
+    p: 'A bow strung with horsehair is pulled across four strings to make them shake.',
+    f: 'The violin is the smallest and highest member of the violin family. It is made from about 70 pieces of wood.' },
+  { id: 'cello', n: 'Cello', fam: 'Strings', oct: 3,
+    p: 'Cello players sit down and hold it between their knees, with its spike resting on the floor. It plays low, warm notes.',
+    f: 'A cello is about twice as long as a violin, and its notes are about as low as a man singing.' },
+  { id: 'harp', n: 'Harp', fam: 'Strings', oct: 4,
+    p: 'You pluck the strings with your fingers. Long strings play low notes and short strings play high notes.',
+    f: 'This is a Paraguayan harp, with between 32 and 40 strings. A big orchestra harp has 47.' },
+  { id: 'flute', n: 'Flute', fam: 'Woodwind', oct: 5,
+    p: 'You blow across a hole, like blowing over the top of a bottle. The air inside the tube wobbles and makes the note.',
+    f: 'Flutes carved from bird bones and mammoth ivory more than 40,000 years old have been found in caves in Germany.' },
+  { id: 'clarinet', n: 'Clarinet', fam: 'Woodwind', oct: 4,
+    p: 'A thin reed on the mouthpiece buzzes against it when you blow, and the tube turns the buzz into a smooth note.',
+    f: 'Most clarinets are made of a very hard, dark wood called African blackwood.' },
+  { id: 'saxophone', n: 'Saxophone', fam: 'Woodwind', oct: 4,
+    p: 'It is made of brass, but it is a woodwind, because the sound comes from a buzzing reed like a clarinet\'s.',
+    f: 'A man called Adolphe Sax invented it in the 1840s, and named it after himself.' },
+  { id: 'trumpet', n: 'Trumpet', fam: 'Brass', oct: 4,
+    p: 'You buzz your lips into the mouthpiece. Pressing the three valves sends the air round longer or shorter tubes to change the note.',
+    f: 'Uncoiled, a trumpet\'s tube would be about 1.5 metres long.' },
+  { id: 'tuba', n: 'Tuba', fam: 'Brass', oct: 2,
+    p: 'The biggest and lowest brass instrument. Players buzz their lips into a large mouthpiece.',
+    f: 'Stretched out straight, a tuba\'s tubing would be about 5.5 metres long.' },
+  { id: 'balafon', n: 'Balafon', photo: 'xylophone', fam: 'Percussion', oct: 5,
+    p: 'A West African xylophone. Wooden bars are hit with mallets, and gourds hanging underneath make the sound louder.',
+    f: 'Each gourd has a small hole covered with a thin film, traditionally made from spider egg cases. It buzzes when a bar is hit.' },
+  { id: 'drums', n: 'Drum kit', fam: 'Percussion', drums: true,
+    p: 'One drummer plays lots of drums and cymbals at once, using sticks and a foot pedal for the big bass drum.',
+    f: 'Drum kits were invented about 100 years ago, so one person could do the job of several drummers.' },
+];
+const SCALE = [['C', 0], ['D', 2], ['E', 4], ['F', 5], ['G', 7], ['A', 9], ['B', 11], ['C', 12]];
+const COLORS = ['#e8453c', '#f08a24', '#e9b80f', '#4caf50', '#1fa3a8', '#3b7dd8', '#7a5cd6', '#c84d9c'];
+const PADS = [['kick', 'Bass drum', '🦶'], ['snare', 'Snare', '🥁'], ['hihat', 'Hi-hat', '🔔'], ['tom1', 'Tom 1', '🔴'], ['tom2', 'Tom 2', '🟠'], ['floor', 'Floor tom', '🟤'], ['crash', 'Crash', '💥']];
+const KEYS = 'asdfghjk';
+const freq = (oct, semi) => 261.63 * Math.pow(2, oct - 4 + semi / 12);
+
+let cur = INS[0], ctx = null, master = null;
+function audio() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
+    master = ctx.createGain(); master.gain.value = 0.9;
+    master.connect(comp).connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') ctx.resume();
+  return ctx;
+}
+const photo = (i) => `data/photos/ins-${i.photo || i.id}.webp`;
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+document.getElementById('pick').innerHTML = INS.map((i) =>
+  `<button data-id="${i.id}" style="--fam:${FAM[i.fam]}" title="${esc(i.n)}"><img src="${photo(i)}" alt=""><span>${esc(i.n)}</span></button>`).join('');
+document.getElementById('pick').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); };
+
+function show(id) {
+  stopAll();
+  cur = INS.find((i) => i.id === id) || INS[0];
+  document.querySelectorAll('#pick button').forEach((b) => b.classList.toggle('cur', b.dataset.id === cur.id));
+  document.getElementById('ph').src = photo(cur);
+  document.getElementById('ph').alt = cur.n;
+  document.getElementById('info').innerHTML = `<h2>${esc(cur.n)}</h2><span class="fam" style="--fam:${FAM[cur.fam]}">${cur.fam}</span>
+    <p>${esc(cur.p)}</p><p class="fact">⭐ ${esc(cur.f)}</p>`;
+  const keys = document.getElementById('keys');
+  keys.innerHTML = cur.drums
+    ? PADS.map(([d, n, em], k) => `<button data-k="${k}" style="--c:${COLORS[k]}"><span class="em">${em}</span>${n}<small>${KEYS[k].toUpperCase()}</small></button>`).join('')
+    : SCALE.map(([n], k) => `<button data-k="${k}" style="--c:${COLORS[k]}">${n}<small>${KEYS[k].toUpperCase()}</small></button>`).join('');
+  history.replaceState(null, '', '#' + cur.id);
+}
+
+// Playing: hold a key to hold the note (wind, brass and bowed strings keep sounding);
+// slide a finger across the keys to run up and down them.
+const held = new Map(); // pointer id or key letter -> { k, h }
+function press(src, k) {
+  const ac = audio(), t = ac.currentTime + 0.005;
+  const btn = document.querySelector(`#keys button[data-k="${k}"]`);
+  if (!btn) return;
+  btn.classList.add('on');
+  let h = null;
+  if (cur.drums) KN_SYNTH.drum(PADS[k][0], ac, master, t);
+  else h = KN_SYNTH.note(cur.id, ac, master, freq(cur.oct, SCALE[k][1]), t);
+  held.set(src, { k, h });
+}
+function release(src) {
+  const v = held.get(src); if (!v) return;
+  held.delete(src);
+  if (v.h) v.h.stop(ctx.currentTime);
+  if (![...held.values()].some((o) => o.k === v.k)) document.querySelector(`#keys button[data-k="${v.k}"]`)?.classList.remove('on');
+}
+function stopAll() { [...held.keys()].forEach(release); }
+const keysEl = document.getElementById('keys');
+const keyAt = (x, y) => { const b = document.elementFromPoint(x, y)?.closest('#keys button'); return b ? +b.dataset.k : null; };
+keysEl.addEventListener('pointerdown', (e) => {
+  const k = keyAt(e.clientX, e.clientY); if (k == null) return;
+  e.preventDefault(); keysEl.setPointerCapture(e.pointerId); press(e.pointerId, k);
+});
+keysEl.addEventListener('pointermove', (e) => {
+  const v = held.get(e.pointerId); if (!v) return;
+  const k = keyAt(e.clientX, e.clientY);
+  if (k != null && k !== v.k) { release(e.pointerId); press(e.pointerId, k); }
+});
+['pointerup', 'pointercancel'].forEach((ev) => keysEl.addEventListener(ev, (e) => release(e.pointerId)));
+document.addEventListener('keydown', (e) => {
+  if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = KEYS.indexOf(e.key.toLowerCase());
+  if (k < 0 || k >= document.querySelectorAll('#keys button').length) return;
+  press('key' + k, k);
+});
+document.addEventListener('keyup', (e) => { const k = KEYS.indexOf(e.key.toLowerCase()); if (k >= 0) release('key' + k); });
+window.addEventListener('blur', stopAll);
+
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

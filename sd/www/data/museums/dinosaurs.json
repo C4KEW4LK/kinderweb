@@ -1,0 +1,244 @@
+{
+ "title": "Dinosaur Museum",
+ "icon": "🦕",
+ "tagline": "Brush off the dust and unearth giants.",
+ "theme": {
+  "bg": "#f4e3c3",
+  "card": "#fffaf0",
+  "ink": "#3b2a1a",
+  "accent": "#c8642b"
+ },
+ "egg": 2,
+ "eggAt": 6,
+ "exhibits": [
+  {
+   "i": "🦴",
+   "t": "The Dig Site",
+   "s": "How fossils are found",
+   "x": "Palaeontologists are scientists who study ancient life. They dig very slowly with small picks, brushes and even toothbrushes, so they do not crack the old bones.\nEvery bone is photographed and mapped before it is lifted, so scientists can remember exactly where it lay.",
+   "f": "Big bones are wrapped in plaster jackets, just like a cast for a broken arm, before they travel to the museum.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/dino-dig.webp",
+    "t": "A Camarasaurus skull, still in the rock at Dinosaur National Monument, USA",
+    "spots": [
+     [
+      "Skull",
+      0.45,
+      0.4,
+      "The skull of a long-necked dinosaur, left in the rock where it was found."
+     ],
+     [
+      "Teeth",
+      0.55,
+      0.72,
+      "Its teeth were shaped like spoons, for stripping leaves off branches."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦖",
+   "t": "Tyrannosaurus rex",
+   "s": "King of the tyrant lizards",
+   "x": "T. rex lived about 68 to 66 million years ago in what is now North America. It was around 12 metres long and had teeth as long as bananas.\nIts tiny arms were still strong: each one could probably lift more than a grown-up person.",
+   "f": "T. rex had one of the strongest bites of any land animal ever.",
+   "see": "dinosaur",
+   "img": {
+    "u": "data/photos/dino-trex.webp",
+    "t": "A Tyrannosaurus rex skeleton in a museum",
+    "spots": [
+     [
+      "Teeth",
+      0.15,
+      0.33,
+      "T. rex teeth were as long as bananas, with jagged edges like a steak knife."
+     ],
+     [
+      "Ribs",
+      0.6,
+      0.35,
+      "A huge rib cage held its big heart and lungs."
+     ],
+     [
+      "Strong legs",
+      0.56,
+      0.74,
+      "Big, strong back legs carried all that weight. It walked on its toes, like a bird."
+     ],
+     [
+      "Long tail",
+      0.86,
+      0.2,
+      "The heavy tail balanced the big head, like a seesaw."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦕",
+   "t": "The Long-Necks",
+   "s": "Sauropods",
+   "x": "Sauropods like Brachiosaurus and Argentinosaurus were the biggest animals ever to walk on land. They had long necks to reach leaves high in trees and long tails for balance.\nThey swallowed leaves without much chewing and laid eggs about the size of a football.",
+   "f": "Argentinosaurus may have weighed as much as 10 elephants.",
+   "see": "dinosaur",
+   "img": {
+    "u": "data/photos/dino-sauropods.webp",
+    "t": "A Giraffatitan skeleton, once called Brachiosaurus, in Berlin, Germany",
+    "spots": [
+     [
+      "Long neck",
+      0.62,
+      0.3,
+      "Its neck was so long it could reach leaves as high as a four-storey building."
+     ],
+     [
+      "Legs",
+      0.55,
+      0.75,
+      "Legs like tree trunks held up its huge weight."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🛡️",
+   "t": "Armour and Horns",
+   "s": "Triceratops and Ankylosaurus",
+   "x": "Triceratops had three horns and a big bony frill. Ankylosaurus was covered in bony plates and had a heavy club on the end of its tail.\nThese plant-eaters needed protection from hungry meat-eaters.",
+   "f": "Triceratops had one of the largest skulls of any land animal.",
+   "img": {
+    "u": "data/photos/dino-armour.webp",
+    "t": "A herd of Triceratops skeletons in a museum",
+    "spots": [
+     [
+      "Frill",
+      0.27,
+      0.28,
+      "The bony frill may have protected its neck, and helped Triceratops show off to each other."
+     ],
+     [
+      "Horns",
+      0.12,
+      0.45,
+      "Two long horns above the eyes, and a short one on the nose."
+     ],
+     [
+      "Beak",
+      0.2,
+      0.78,
+      "A sharp beak, like a parrot's, snipped tough plants."
+     ],
+     [
+      "Another one",
+      0.85,
+      0.25,
+      "Triceratops probably lived in groups, like these skeletons."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🪶",
+   "t": "Feathers!",
+   "s": "Dinosaurs that look like birds",
+   "x": "Many dinosaurs had feathers. Fossils from China show small dinosaurs covered in fluffy down and long feathers.\nBirds are living dinosaurs: a pigeon is related to T. rex!",
+   "f": "Velociraptor was about the size of a turkey and had feathers.",
+   "see": "bird",
+   "img": {
+    "u": "data/photos/dino-feathers.webp",
+    "t": "Archaeopteryx in stone: the Berlin specimen",
+    "spots": [
+     [
+      "Wing feathers",
+      0.25,
+      0.12,
+      "Look for the outline of long feathers pressed into the stone around the wings."
+     ],
+     [
+      "Legs",
+      0.65,
+      0.65,
+      "It had legs and toes like a small dinosaur."
+     ],
+     [
+      "Bony tail",
+      0.3,
+      0.82,
+      "Unlike birds today, it had a long bony tail with feathers along both sides."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "☄️",
+   "t": "The Big Goodbye",
+   "s": "66 million years ago",
+   "x": "A space rock about 10 kilometres wide crashed into the sea near what is now Mexico. It threw up dust and smoke that blocked the Sun, and the world became cold and dark.\nAll the big dinosaurs died out, but small birds, mammals, crocodiles and turtles survived.",
+   "f": "The crater from the impact, called Chicxulub, is about 180 kilometres wide.",
+   "img": {
+    "u": "data/photos/dino-goodbye.webp",
+    "t": "Layers of rock in Alberta, Canada, from around the time the dinosaurs died out",
+    "spots": [
+     [
+      "Layers of rock",
+      0.25,
+      0.3,
+      "Each stripe is mud and sand laid down long ago. Dinosaur fossils are found in the lower layers, but not in the ones above."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🐚",
+   "t": "Sea Monsters",
+   "s": "Not dinosaurs, but just as cool",
+   "x": "While dinosaurs walked on land, other giant reptiles swam in the sea. Plesiosaurs had long necks and flippers. Mosasaurs were huge sea lizards with sharp teeth.\nAmmonites were shelled sea creatures with coiled shells. Their fossils are found all over the world.",
+   "f": "Mary Anning found some of the first ichthyosaur and plesiosaur fossils on an English beach in the early 1800s.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/dino-sea.webp",
+    "t": "A plesiosaur skeleton in a museum",
+    "spots": [
+     [
+      "Flippers",
+      0.3,
+      0.3,
+      "Four big flippers rowed it through the water."
+     ],
+     [
+      "Long neck",
+      0.75,
+      0.78,
+      "A long neck to snap up fish."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🥚",
+   "t": "Dinosaur Babies",
+   "s": "Nests and eggs",
+   "x": "Dinosaurs hatched from eggs. Maiasaura, whose name means \"good mother lizard\", made nests in big groups and fed its babies.\nSome dinosaur eggs have been found with tiny skeletons still curled up inside.",
+   "f": "The biggest dinosaur eggs were only about the size of a melon, so the babies started small and grew very fast.",
+   "img": {
+    "u": "data/photos/dino-babies.webp",
+    "t": "A nest of fossil dinosaur eggs at Indroda, India",
+    "spots": [
+     [
+      "Egg",
+      0.53,
+      0.47,
+      "Each round shape is a dinosaur egg, turned to stone."
+     ],
+     [
+      "Broken shell",
+      0.33,
+      0.78,
+      "You can see the inside where the shell has broken open."
+     ]
+    ]
+   }
+  }
+ ]
+}

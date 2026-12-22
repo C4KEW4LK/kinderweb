@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Starshot · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #000; color: #eee; }
+  .frame { max-width: 900px; margin: 0 auto; padding: 14px; }
+  .pic { width: min(100%, (100vh - 210px) * 1.5); width: min(100%, (100dvh - 210px) * 1.5); margin: 0 auto; aspect-ratio: 3/2; border-radius: 18px; overflow: hidden; background: #000; display: grid; place-items: center; box-shadow: 0 0 40px rgba(120,140,255,.25); }
+  .pic.pv-host { width: auto; aspect-ratio: auto; overflow: visible; box-shadow: none; display: block; }
+  .pic img, .pic > canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .date { color: #ffd86b; font-weight: 800; margin: 14px 0 4px; }
+  h1 { font-size: 32px; }
+  p { font-size: 19px; line-height: 1.55; }
+  .nav { display: flex; justify-content: space-between; margin: 10px 0 30px; }
+</style>
+</head>
+<body data-page="sky">
+<div class="frame">
+  <div class="date" id="date"></div>
+  <div class="pic" id="pic"></div>
+  <h1 id="title"></h1>
+  <p id="text"></p>
+  <div class="nav"><button class="btn alt" id="prev">← Yesterday's</button><button class="btn alt" id="next">Next →</button></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/photoview.js"></script>
+<script>
+// Space things for the painted picture of the day.
+const OBJ = [
+ ['nebula', 'The Orion Nebula', 'A nebula is a giant cloud of gas and dust where new stars are born. The glowing colours come from gases lit up by young, hot stars.'],
+ ['galaxy', 'A Spiral Galaxy', 'Our home, the Milky Way, is a spiral galaxy with hundreds of billions of stars. From far away it would look like this swirling pinwheel.'],
+ ['cluster', 'A Star Cluster', 'Star clusters are families of stars born from the same cloud. The Pleiades, or Seven Sisters, is one you can see without a telescope.'],
+ ['planet', 'A Ringed Giant', 'Saturn\'s rings are made of billions of pieces of ice, some as small as a grain of sand and some as big as a house.'],
+ ['comet', 'A Comet', 'Comets are dirty snowballs from the edge of the solar system. When they come near the Sun, they grow glowing tails millions of kilometres long. <span class="egg" data-egg="3" style="font-size:22px">☄️</span>'],
+ ['aurora', 'The Northern Lights', 'Auroras happen when particles from the Sun hit the air high above the poles and make it glow green, pink and purple.'],
+ ['moon', 'The Moon Up Close', 'The dark patches on the Moon are old lava plains. Early astronomers thought they were seas, so they are still called "maria", Latin for seas.'],
+ ['nebula', 'A Planetary Nebula', 'When a star like our Sun gets old, it puffs off its outer layers into a glowing bubble. Despite the name, it has nothing to do with planets!'],
+ ['galaxy', 'The Andromeda Galaxy', 'Andromeda is the closest big galaxy to ours. Its light takes about 2.5 million years to reach us.'],
+ ['cluster', 'A Globular Cluster', 'Globular clusters are balls of hundreds of thousands of very old stars, packed tightly together.'],
+];
+let offset = 0, skyFiles = [];
+function dayInfo(day) {
+  const r = KN.rng(day * 131 + 7);
+  return { r, obj: OBJ[Math.floor(r() * OBJ.length)] };
+}
+function paint(cv, kind, r) {
+  const w = cv.width = 900, h = cv.height = 600, c = cv.getContext('2d');
+  c.fillStyle = '#000'; c.fillRect(0, 0, w, h);
+  const hue = r() * 360;
+  for (let i = 0; i < 900; i++) { const b = r(); c.fillStyle = `rgba(255,255,255,${b * b})`; c.fillRect(r() * w, r() * h, b > .97 ? 2 : 1, b > .97 ? 2 : 1); }
+  const blob = (x, y, rad, col, a) => { const g = c.createRadialGradient(x, y, 0, x, y, rad); g.addColorStop(0, `hsla(${col},90%,60%,${a})`); g.addColorStop(1, `hsla(${col},90%,40%,0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, rad, 0, 7); c.fill(); };
+  c.globalCompositeOperation = 'lighter';
+  if (kind === 'nebula') {
+    for (let i = 0; i < 70; i++) blob(w / 2 + (r() - .5) * 500, h / 2 + (r() - .5) * 330, 40 + r() * 140, hue + (r() - .5) * 120, 0.12);
+    for (let i = 0; i < 12; i++) blob(w / 2 + (r() - .5) * 300, h / 2 + (r() - .5) * 200, 6 + r() * 10, 200, 0.9);
+  } else if (kind === 'galaxy') {
+    const tilt = 0.35 + r() * 0.4, rot = r() * Math.PI;
+    for (let i = 0; i < 2600; i++) {
+      const arm = i % 2, t = r() * 4.5, ang = t * 1.6 + arm * Math.PI + (r() - .5) * .5, rad = t * 55 + (r() - .5) * 18;
+      let x = Math.cos(ang) * rad, y = Math.sin(ang) * rad * tilt;
+      const xr = x * Math.cos(rot) - y * Math.sin(rot), yr = x * Math.sin(rot) + y * Math.cos(rot);
+      c.fillStyle = `hsla(${t < 1 ? 45 : hue},80%,${60 + r() * 30}%,${0.5 - t * 0.08})`;
+      c.fillRect(w / 2 + xr, h / 2 + yr, 1.5, 1.5);
+    }
+    blob(w / 2, h / 2, 70, 45, 0.8);
+  } else if (kind === 'cluster') {
+    for (let i = 0; i < 400; i++) { const a = r() * 7, d = Math.pow(r(), 2.2) * 260; blob(w / 2 + Math.cos(a) * d, h / 2 + Math.sin(a) * d, 2 + r() * 5, 200 + r() * 40, 0.9); }
+    blob(w / 2, h / 2, 160, 210, 0.2);
+  } else if (kind === 'planet') {
+    c.globalCompositeOperation = 'source-over';
+    const g = c.createLinearGradient(0, 180, 0, 420);
+    g.addColorStop(0, '#f2dc9c'); g.addColorStop(0.5, '#c9a35e'); g.addColorStop(1, '#8a6a36');
+    c.fillStyle = g; c.beginPath(); c.arc(w / 2, h / 2, 130, 0, 7); c.fill();
+    c.strokeStyle = 'rgba(230,210,160,.8)'; c.lineWidth = 16; c.beginPath(); c.ellipse(w / 2, h / 2, 260, 60, -0.25, 0, 7); c.stroke();
+    c.strokeStyle = 'rgba(180,160,120,.6)'; c.lineWidth = 8; c.beginPath(); c.ellipse(w / 2, h / 2, 300, 72, -0.25, 0, 7); c.stroke();
+  } else if (kind === 'comet') {
+    const x = w * .7, y = h * .35;
+    for (let i = 0; i < 120; i++) blob(x - i * 4 - r() * 6, y + i * 2.2 + (r() - .5) * 10, 10 + i * .5, 190, 0.05);
+    blob(x, y, 18, 180, 1);
+  } else if (kind === 'aurora') {
+    c.globalCompositeOperation = 'source-over';
+    for (let i = 0; i < 60; i++) { const x = i * 16; const g = c.createLinearGradient(0, 100, 0, 450); g.addColorStop(0, 'rgba(180,80,255,0)'); g.addColorStop(.5, `rgba(80,255,160,${0.15 + r() * .2})`); g.addColorStop(1, 'rgba(80,255,160,0)'); c.fillStyle = g; c.fillRect(x, 100 + Math.sin(i / 6) * 60, 18, 340); }
+    c.fillStyle = '#05080a'; c.beginPath(); c.moveTo(0, h);
+    for (let x = 0; x <= w; x += 30) c.lineTo(x, h - 60 - r() * 50 - (x % 90 === 0 ? 40 : 0));
+    c.lineTo(w, h); c.fill();
+  } else if (kind === 'moon') {
+    c.globalCompositeOperation = 'source-over';
+    c.fillStyle = '#d9d6cc'; c.beginPath(); c.arc(w / 2, h / 2, 220, 0, 7); c.fill();
+    for (let i = 0; i < 9; i++) { c.fillStyle = 'rgba(120,118,110,.5)'; c.beginPath(); c.arc(w / 2 + (r() - .5) * 280, h / 2 + (r() - .5) * 280, 30 + r() * 50, 0, 7); c.fill(); }
+    for (let i = 0; i < 60; i++) { c.strokeStyle = 'rgba(90,90,85,.4)'; c.lineWidth = 2; c.beginPath(); c.arc(w / 2 + (r() - .5) * 360, h / 2 + (r() - .5) * 360, 3 + r() * 12, 0, 7); c.stroke(); }
+  }
+  c.globalCompositeOperation = 'source-over';
+}
+function show() {
+  const day = KN.today() + offset;
+  const d = new Date((day * 1440 + new Date().getTimezoneOffset()) * 60000 + 43200000);
+  document.getElementById('date').textContent = d.toLocaleDateString([], { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+  const pic = document.getElementById('pic');
+  const photos = skyFiles.filter((f) => /\.(jpe?g|png|webp|gif)$/i.test(f.name));
+  if (photos.length) {
+    const f = photos[((day % photos.length) + photos.length) % photos.length];
+    const base = f.name.replace(/\.[^.]+$/, '');
+    pic.className = 'pic pv-host';
+    KN_PHOTO.mount(pic, { src: 'media/sky/' + encodeURIComponent(f.name) });
+    document.getElementById('title').textContent = base.replace(/[_-]+/g, ' ');
+    const txt = skyFiles.find((t) => t.name === base + '.txt');
+    document.getElementById('text').textContent = '';
+    if (txt) fetch('media/sky/' + encodeURIComponent(txt.name)).then((r) => r.text()).then((t) => (document.getElementById('text').textContent = t));
+  } else {
+    const { r, obj } = dayInfo(day);
+    const painted = () => { const cv = document.createElement('canvas'); paint(cv, obj[0], r); pic.className = 'pic'; pic.innerHTML = ''; pic.appendChild(cv); };
+    pic.className = 'pic pv-host';   // a real photo, with the painting if it is missing
+    KN_PHOTO.mount(pic, { src: `data/photos/sky-${OBJ.indexOf(obj)}.webp`, onerror: painted });
+    document.getElementById('title').textContent = obj[1];
+    document.getElementById('text').innerHTML = obj[2];
+    KN.wireEggs(document.getElementById('text'));
+  }
+  document.getElementById('next').disabled = offset >= 0;
+}
+document.getElementById('prev').onclick = () => { offset--; show(); };
+document.getElementById('next').onclick = () => { if (offset < 0) { offset++; show(); } };
+KN.api('/api/ls?d=sky').then((f) => { skyFiles = f || []; show(); }).catch(show);
+</script>
+</body>
+</html>

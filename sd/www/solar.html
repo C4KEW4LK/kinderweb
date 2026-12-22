@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet Parade · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #05030f; color: #eee; }
+  .ctrl { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: center; margin: 8px; }
+  .ctrl select { background: #1a1533; color: #fff; border-color: #352c66; }
+  .date { font-weight: 800; color: #ffd86b; font-size: 18px; }
+  .stage { display: grid; place-items: center; }
+  canvas { max-width: 100%; touch-action: none; cursor: grab; }
+  canvas.drag { cursor: grabbing; }
+  .info { max-width: 600px; margin: 8px auto 10px; background: #1a1533; border-radius: 18px; padding: 12px 16px; height: 128px; overflow: auto; box-sizing: border-box; display: flex; gap: 14px; align-items: flex-start; }
+  .info .photo { flex: none; width: 96px; height: 96px; border-radius: 12px; object-fit: cover; background: #000; }
+  .feats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 760px; margin: 6px auto 0; }
+  @media (max-width: 600px) { .feats { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 8px 4px; } .feats .pv-feat { flex: none; } }
+  .info b { font-size: 21px; color: #ffd86b; }
+</style>
+</head>
+<body data-page="solar">
+<div class="ctrl">
+  <label>Speed <select id="speed">
+    <option value="1">Real time</option>
+    <option value="86400">1 day every second</option>
+    <option value="604800" selected>1 week every second</option>
+    <option value="2592000">1 month every second</option>
+    <option value="31557600">1 year every second</option>
+  </select></label>
+  <label>Zoom <select id="zoom"><option value="1">Whole solar system</option><option value="3">Inner planets</option><option value="8">Close up</option></select></label>
+  <button class="btn alt" id="now">Back to today</button>
+  <span class="date" id="date"></span>
+</div>
+<div class="stage"><canvas id="c"></canvas></div>
+<div class="feats" id="feats"></div>
+<div class="info" id="info"><div><b>🪐 The planets are where they really are today.</b><div>Distances are squashed so everything fits. Drag to look around, and tap a planet!</div></div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+// [name, colour, size px, mean longitude at J2000 (deg), orbital period (days), distance (AU), fact]
+const P = [
+ ['Mercury', '#b5a79a', 4, 252.25, 87.969, 0.387, 'The smallest planet and closest to the Sun. A year there is only 88 days, but one day (sunrise to sunrise) lasts 176 Earth days!'],
+ ['Venus', '#f2c46b', 7, 181.98, 224.701, 0.723, 'The hottest planet, hotter than an oven, because its thick clouds trap heat. It spins backwards.'],
+ ['Earth', '#4aa3ff', 7, 100.46, 365.256, 1.0, 'Home! The only planet known to have life, oceans of liquid water and air we can breathe.'],
+ ['Mars', '#e2603b', 5, 355.45, 686.98, 1.524, 'The Red Planet, with the tallest volcano in the solar system. Robot rovers explore it right now.'],
+ ['Jupiter', '#d9a46b', 15, 34.40, 4332.59, 5.203, 'The biggest planet: over 1,300 Earths could fit inside. Its Great Red Spot is a storm bigger than Earth.'],
+ ['Saturn', '#e8d28c', 13, 49.94, 10759.22, 9.537, 'Famous for its beautiful rings, made of chunks of ice and rock. It is so light it would float in a giant bathtub.'],
+ ['Uranus', '#8fe0e8', 10, 313.23, 30688.5, 19.19, 'An ice giant that spins on its side, like a ball rolling around the Sun.'],
+ ['Neptune', '#4f6ff0', 10, 304.88, 60182, 30.07, 'The windiest planet, with storms faster than the speed of sound on Earth. One year there lasts 165 Earth years.'],
+];
+const SUN = ['The Sun', '', 0, 0, 0, 0, 'Our star! A giant ball of glowing gas so big that about a million Earths could fit inside. Its light takes about 8 minutes to reach us.'];
+const ALL = [SUN, ...P];
+// Numbered labels, like the microscope's (made before sizing the canvas, so the page still fits the screen).
+const feats = document.getElementById('feats');
+feats.innerHTML = ALL.map((p, i) => `<button type="button" class="pv-feat" data-i="${i}"><b>${i + 1}</b>${p[0]}</button>`).join('');
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+cv.style.width = cv.style.height = '200px';
+const size = Math.max(220, Math.min(680, innerWidth - 12, KN.roomFor(cv) - 4)), dpr = devicePixelRatio || 1;
+cv.style.width = cv.style.height = size + 'px'; cv.width = cv.height = size * dpr; ctx.scale(dpr, dpr);
+const CX = size / 2, CY = size / 2, MAXR = size / 2 - 18;
+const orbitR = (au) => 28 + (MAXR - 28) * Math.sqrt(au / 30.07);
+const J2000 = Date.UTC(2000, 0, 1, 12);
+let sim = Date.now(), last = performance.now(), pos = [];
+let zoom = 1, vx = CX, vy = CY, picked = null, follow = false;   // the view: zoom, and the point in the middle
+const zoomSel = document.getElementById('zoom');
+function clampView() { const m = MAXR * (1 - 1 / zoom) + 10; vx = Math.max(CX - m, Math.min(CX + m, vx)); vy = Math.max(CY - m, Math.min(CY + m, vy)); if (zoom === 1) { vx = CX; vy = CY; } }
+const r0 = KN.rng(7);
+const BG = Array.from({ length: 220 }, () => [r0() * size, r0() * size, r0()]);
+function frame() {
+  const now = performance.now();
+  sim += (now - last) * +document.getElementById('speed').value;
+  last = now;
+  const days = (sim - J2000) / 86400000;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, size, size);
+  BG.forEach(([x, y, b]) => { ctx.fillStyle = `rgba(255,255,255,${b * 0.6})`; ctx.fillRect(x, y, 1, 1); });
+  // Where everything is, then glide the view after the chosen planet.
+  const where = (p) => { if (p === SUN) return [CX, CY]; const r = orbitR(p[5]), a = ((p[3] + 360 * days / p[4]) % 360) * Math.PI / 180; return [CX + r * Math.cos(a), CY - r * Math.sin(a)]; };
+  if (picked && follow) { const [tx, ty] = where(picked); vx += (tx - vx) * 0.12; vy += (ty - vy) * 0.12; clampView(); }
+  const z = zoom;
+  ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (CX - vx * z), dpr * (CY - vy * z));
+  const sg = ctx.createRadialGradient(CX, CY, 2, CX, CY, 26);
+  sg.addColorStop(0, '#fff7c2'); sg.addColorStop(0.5, '#ffb627'); sg.addColorStop(1, 'rgba(255,120,0,0)');
+  ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(CX, CY, 26, 0, 7); ctx.fill();
+  pos = [];
+  P.forEach((p) => {
+    const r = orbitR(p[5]);
+    ctx.strokeStyle = p === picked ? 'rgba(255,216,107,.45)' : 'rgba(255,255,255,.12)'; ctx.lineWidth = 1 / z;
+    ctx.beginPath(); ctx.arc(CX, CY, r, 0, 7); ctx.stroke();
+    const [x, y] = where(p);
+    if (p[0] === 'Saturn') { ctx.strokeStyle = '#cdb877'; ctx.lineWidth = 2 / Math.sqrt(z); ctx.beginPath(); ctx.ellipse(x, y, p[2] * 1.8, p[2] * 0.6, -0.4, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = p[1]; ctx.beginPath(); ctx.arc(x, y, p[2] / 2 + 2, 0, 7); ctx.fill();
+    if (p[0] === 'Earth') { // the Moon
+      const ma = (days / 27.32) * 2 * Math.PI;
+      ctx.fillStyle = '#ccc'; ctx.beginPath(); ctx.arc(x + 9 * Math.cos(ma), y - 9 * Math.sin(ma), 1.6, 0, 7); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.font = `${12 / z}px sans-serif`; ctx.textAlign = 'center';
+    ctx.fillText(p[0], x, y + p[2] / 2 + 14 / z);
+    pos.push([x, y, p]);
+  });
+  if (picked) {   // a glowing ring round the chosen one
+    const [x, y] = where(picked), rr = (picked === SUN ? 30 : picked[2] / 2 + 9) + 3 * Math.sin(now / 250) / z;
+    ctx.lineWidth = 5 / z; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.stroke();
+    ctx.lineWidth = 2.5 / z; ctx.strokeStyle = '#ffd84a'; ctx.stroke();
+  }
+  document.getElementById('date').textContent = new Date(sim).toLocaleDateString([], { year: 'numeric', month: 'long', day: 'numeric' });
+  requestAnimationFrame(frame);
+}
+function pick(best) {
+  picked = best; follow = true;
+  const ph = 'data/photos/sol-' + (best === SUN ? 'sun' : best[0].toLowerCase()) + '.webp';
+  document.getElementById('info').innerHTML = `<img class="photo" src="${ph}" alt="" onerror="this.remove()"><div><b>${KN.esc(best[0])}</b><div style="font-size:17px">${best[6]}${best[4] ? `<br><span class="muted" style="color:#aab">One trip around the Sun: ${best[4] < 1000 ? Math.round(best[4]) + ' days' : (best[4] / 365.25).toFixed(1) + ' Earth years'}</span>` : ''}</div></div>`;
+  feats.querySelectorAll('.pv-feat').forEach((b) => b.classList.toggle('on', ALL[+b.dataset.i] === best));
+}
+feats.onclick = (e) => { const b = e.target.closest('.pv-feat'); if (b) pick(ALL[+b.dataset.i]); };
+zoomSel.onchange = () => { zoom = +zoomSel.value; if (picked) follow = true; clampView(); };
+// Drag to move the view; a tap without dragging picks a planet.
+let drag = null;
+cv.onpointerdown = (e) => { drag = [e.clientX, e.clientY, vx, vy, false]; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = (e) => {
+  if (!drag) return;
+  const dx = e.clientX - drag[0], dy = e.clientY - drag[1];
+  if (!drag[4] && Math.hypot(dx, dy) < 6) return;
+  drag[4] = true; follow = false; cv.classList.add('drag');
+  vx = drag[2] - dx / zoom; vy = drag[3] - dy / zoom; clampView();
+};
+cv.onpointerup = cv.onpointercancel = (e) => {
+  const tap = drag && !drag[4] && e.type === 'pointerup';
+  drag = null; cv.classList.remove('drag');
+  if (!tap) return;
+  const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left - CX) / zoom + vx, my = (e.clientY - b.top - CY) / zoom + vy;
+  let best = null, bd = 26 / zoom;
+  pos.forEach(([x, y, p]) => { const d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = p; } });
+  if (!best && Math.hypot(mx - CX, my - CY) < 22) best = SUN;
+  if (best) pick(best);
+};
+document.getElementById('now').onclick = () => { sim = Date.now(); document.getElementById('speed').value = '1'; };
+frame();
+</script>
+</body>
+</html>

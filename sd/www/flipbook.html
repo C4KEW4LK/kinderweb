@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flipbook · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fff3e0; }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .stage { position: relative; max-width: 720px; margin: 0 auto; }
+  canvas { width: 100%; display: block; border-radius: 14px; touch-action: none; }
+  #onion { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 14px; opacity: .25; pointer-events: none; background: #fff; }
+  #cv { position: relative; background: transparent; box-shadow: 0 6px 0 #f0d9b5; }
+  .bg { position: absolute; inset: 0; background: #fff; border-radius: 14px; }
+  .frames { display: flex; gap: 6px; overflow-x: auto; padding: 10px 0; }
+  .frames button { flex: 0 0 auto; width: 84px; height: 63px; border-radius: 10px; border: 3px solid transparent; background: #fff center/cover no-repeat; position: relative; }
+  .frames button.cur { border-color: var(--orange); }
+  .frames button span { position: absolute; left: 3px; top: 1px; font-size: 11px; font-weight: 800; }
+  .colors button { width: 32px; height: 32px; border-radius: 50%; border: 3px solid #fff; }
+  .colors button.on { border-color: var(--ink); }
+</style>
+</head>
+<body data-page="flipbook">
+<div class="wrap">
+  <div class="ctrl" id="edit">
+    <span class="colors" id="colors"></span>
+    <label>Pen <select id="size"><option value="3">Thin</option><option value="7" selected>Medium</option><option value="16">Thick</option></select></label>
+    <button class="btn alt" id="eraser">🧽 Eraser</button>
+    <label><input type="checkbox" id="onionOn" checked> See last frame</label>
+  </div>
+  <div class="stage"><div class="bg"></div><img id="onion" alt=""><canvas id="cv" width="480" height="360"></canvas></div>
+  <div class="frames" id="frames"></div>
+  <div class="ctrl">
+    <button class="btn sky" id="add">➕ New frame</button>
+    <button class="btn alt" id="dup">📄 Copy frame</button>
+    <button class="btn alt" id="del">🗑️ Delete frame</button>
+    <span style="flex:1"></span>
+    <label>Speed <select id="fps"><option value="4">Slow</option><option value="8" selected>Medium</option><option value="12">Fast</option></select></label>
+    <button class="btn mint" id="play">▶ Play</button>
+    <button class="btn" id="save">💾 Save</button>
+  </div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const cv = document.getElementById('cv'), x = cv.getContext('2d');
+const COLORS = ['#222', '#ff3b30', '#ff9500', '#ffcc00', '#34c759', '#0a84ff', '#bf5af2', '#ff2d92', '#8a5a2b'];
+let color = "#222", erasing = false, frames = [""], cur = 0, playing = null;
+document.getElementById('colors').innerHTML = COLORS.map((c) => `<button style="background:${c}" data-c="${c}" class="${c === color ? 'on' : ''}"></button>`).join('');
+document.getElementById('colors').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; color = b.dataset.c; erasing = false; document.querySelectorAll('#colors button').forEach((q) => q.classList.toggle('on', q === b)); };
+document.getElementById('eraser').onclick = () => { erasing = true; document.querySelectorAll('#colors button').forEach((q) => q.classList.remove('on')); };
+let shown = 0;  // the frame whose drawing is fully on the canvas (-1 while one is loading)
+function store() { if (shown === cur) frames[cur] = cv.toDataURL('image/png'); }
+function load(i) {
+  x.clearRect(0, 0, cv.width, cv.height);
+  shown = -1;
+  if (frames[i]) { const im = new Image(); im.onload = () => { x.drawImage(im, 0, 0); shown = i; }; im.src = frames[i]; } else shown = i;
+  const on = document.getElementById('onion');
+  on.style.display = document.getElementById('onionOn').checked && i > 0 && frames[i - 1] && !playing ? '' : 'none';
+  if (i > 0) on.src = frames[i - 1] || '';
+}
+function strip() {
+  document.getElementById('frames').innerHTML = frames.map((f, i) => `<button class="${i === cur ? 'cur' : ''}" data-i="${i}" style="background-image:url('${f}')"><span>${i + 1}</span></button>`).join('');
+}
+function go(i) { store(); cur = i; load(i); strip(); }
+document.getElementById('frames').onclick = (e) => { const b = e.target.closest('button'); if (b) { stopPlay(); go(+b.dataset.i); } };
+document.getElementById('onionOn').onchange = () => load(cur);
+// Pressing any other button (or drawing) stops the animation first.
+for (const id of ['add', 'dup', 'del', 'save', 'eraser', 'colors', 'onionOn']) document.getElementById(id).addEventListener('click', stopPlay, true);
+document.getElementById('add').onclick = () => { if (frames.length >= 30) return KN.toast('30 frames is the most!'); store(); frames.splice(cur + 1, 0, ''); go(cur + 1); };
+document.getElementById('dup').onclick = () => { if (frames.length >= 30) return KN.toast('30 frames is the most!'); store(); frames.splice(cur + 1, 0, frames[cur]); go(cur + 1); };
+document.getElementById('del').onclick = () => { if (frames.length === 1) { frames = ['']; cur = 0; load(0); strip(); return; } frames.splice(cur, 1); cur = Math.max(0, cur - 1); load(cur); strip(); };
+let down = false, last;
+const stageEl = document.querySelector('.stage');
+function fitStage() {
+  stageEl.style.maxWidth = '';
+  const room = KN.roomFor(stageEl);
+  stageEl.style.maxWidth = Math.max(240, Math.min(720, room * 4 / 3)) + 'px';
+}
+fitStage();
+addEventListener('resize', fitStage);
+KN.ready.then(() => setTimeout(fitStage, 50));
+const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+cv.onpointerdown = (e) => { stopPlay(); down = true; last = pos(e); cv.setPointerCapture(e.pointerId); line(last, last); };
+cv.onpointermove = (e) => { if (!down) return; const p = pos(e); line(last, p); last = p; };
+cv.onpointerup = () => { if (down) { down = false; store(); strip(); } };
+function line(a, b) {
+  x.globalCompositeOperation = erasing ? 'destination-out' : 'source-over';
+  x.strokeStyle = color; x.lineWidth = +document.getElementById('size').value * (erasing ? 3 : 1); x.lineCap = 'round';
+  x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+}
+function stopPlay() {
+  if (!playing) return;
+  clearInterval(playing); playing = null;
+  document.getElementById('play').textContent = '▶ Play';
+  load(cur);
+}
+document.getElementById('play').onclick = (e) => {
+  if (playing) { stopPlay(); return; }
+  let i = 0;
+  e.target.textContent = '⏹ Stop';
+  playing = setInterval(() => { load(i); i = (i + 1) % frames.length; }, 1000 / +document.getElementById('fps').value);
+  document.getElementById('onion').style.display = 'none';
+};
+document.getElementById('save').onclick = async () => {
+  store();
+  const title = await KN.dialog('<div class="big">🎞️</div><h2>Name your flipbook</h2><input type="text" maxlength="32" placeholder="My flipbook" style="width:100%">', [{ t: 'Cancel', cls: 'alt', v: null }, { t: 'Save', cls: 'mint', v: 'input' }]);
+  if (title === null) return;
+  try { await KN.saveCreation('flip', title || 'My flipbook', JSON.stringify({ v: 1, fps: +document.getElementById('fps').value, frames }), 'json'); KN.toast('🎞️ Saved to the gallery!'); } catch (err) { KN.toast('Could not save: ' + err.message); }
+};
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') stopPlay();
+  if (e.key === 'ArrowRight' && cur < frames.length - 1) go(cur + 1);
+  if (e.key === 'ArrowLeft' && cur > 0) go(cur - 1);
+  if (e.key === ' ') { e.preventDefault(); document.getElementById('play').click(); }
+});
+strip();
+// Watch one from the gallery: flipbook.html?view=<id>
+const viewId = new URLSearchParams(location.search).get('view');
+if (viewId) fetch(`gallery/${encodeURIComponent(viewId)}.json`).then((r) => r.json()).then((f) => {
+  frames = f.frames; cur = 0; document.getElementById('fps').value = f.fps; load(0); strip();
+  document.getElementById('play').click();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Album · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fdf3f7; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .ph { border: 0; padding: 8px 8px 26px; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.12); position: relative; }
+  .ph .t { aspect-ratio: 1; background: #eee center/cover no-repeat; display: grid; place-items: center; font-size: 48px; }
+  .ph small { position: absolute; left: 0; right: 0; bottom: 6px; font-size: 12px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+  .view { position: fixed; inset: 0; background: rgba(0,0,0,.9); z-index: 150; display: grid; place-items: center; padding: 14px; }
+  .view img, .view video { max-width: 100%; max-height: 82vh; border-radius: 8px; }
+  .view .nav { position: fixed; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+</style>
+</head>
+<body data-page="album">
+<div class="wrap"><h1>📸 Family Album</h1><div class="photos" id="photos"></div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const IMG = /\.(jpe?g|png|gif|webp)$/i, VID = /\.(mp4|m4v|mov|webm)$/i, AUD = /\.(mp3|m4a|ogg|wav)$/i;
+let media = [];
+const url = (f) => 'media/family/' + encodeURIComponent(f.name);
+const label = (f) => f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
+function open(i) {
+  const f = media[i];
+  const old = document.querySelector('.view'); if (old) old.remove();
+  const body = IMG.test(f.name) ? `<img src="${url(f)}" alt="">` : VID.test(f.name) ? `<video src="${url(f)}" controls autoplay playsinline></video>` : `<div style="color:#fff;text-align:center"><div style="font-size:80px">🎵</div><audio src="${url(f)}" controls autoplay></audio></div>`;
+  const v = KN.el(`<div class="view">${body}<div class="nav"><button class="btn alt p">←</button><button class="btn alt c">✕ Close</button><button class="btn alt n">→</button></div></div>`);
+  v.querySelector('.c').onclick = () => v.remove();
+  v.querySelector('.p').onclick = () => open((i + media.length - 1) % media.length);
+  v.querySelector('.n').onclick = () => open((i + 1) % media.length);
+  document.body.appendChild(v);
+}
+KN.ready.then(async () => {
+  media = (await KN.api('/api/ls?d=family').catch(() => [])).filter((f) => !f.dir && (IMG.test(f.name) || VID.test(f.name) || AUD.test(f.name)));
+  media.sort((a, b) => a.name.localeCompare(b.name));
+  document.getElementById('photos').innerHTML = media.length ? media.map((f, i) => `<button class="ph" data-i="${i}">
+      <div class="t" ${IMG.test(f.name) ? `style="background-image:url('${url(f)}')"` : ''}>${IMG.test(f.name) ? '' : VID.test(f.name) ? '🎬' : '🎵'}</div><small>${KN.esc(label(f))}</small></button>`).join('')
+    : '<div class="card center" style="grid-column:1/-1"><div style="font-size:50px">🖼️</div><h2>The album is empty</h2></div>';
+  document.getElementById('photos').onclick = (e) => { const b = e.target.closest('.ph'); if (b) open(+b.dataset.i); };
+});
+</script>
+</body>
+</html>

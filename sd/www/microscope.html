@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microscope · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: linear-gradient(#e8eef2, #cfd9e0); }
+  h1 { text-align: center; margin: 6px 0 2px; font-size: 24px; }
+  .bench { display: grid; justify-items: center; gap: 8px; padding: 0 8px; }
+  .scope { display: grid; justify-items: center; gap: 8px; }
+  .eye { border-radius: 50%; padding: 12px; background: radial-gradient(circle, #333 60%, #111 100%); box-shadow: 0 10px 26px rgba(0,0,0,.35), inset 0 0 0 3px #555; }
+  .eye canvas { display: block; border-radius: 50%; touch-action: none; cursor: grab; }
+  .scope-ctrl { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; align-items: center; font-weight: 700; }
+  .scope-ctrl input[type=range] { width: 150px; vertical-align: middle; }
+  .scope-tip { font-size: 14px; opacity: .8; text-align: center; }
+  .scope-tip:empty { display: none; }
+  .scope-desc { max-width: 680px; background: rgba(255,255,255,.7); border-radius: 14px; padding: 8px 12px; text-align: center; }
+  .scope-desc .say { margin: 0 0 6px; font-size: 15px; line-height: 1.35; }
+  .feats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .feat { display: inline-flex; align-items: center; gap: 5px; border: 2px solid #e2c766; background: #fff8dc; border-radius: 99px; padding: 2px 10px 2px 3px; font: inherit; font-size: 13px; font-weight: 700; color: #3b3210; cursor: pointer; }
+  .feat b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #ffd84a; font-size: 11px; }
+  .feat.on { background: #ffd84a; border-color: #b8901a; }
+  .feat.on b { background: #fff; }
+  .feat.off { opacity: .45; }
+  .scope-desc .hist { margin-top: 6px; font-size: 13px; }
+  .scope-desc .hist summary { cursor: pointer; opacity: .75; font-weight: 700; }
+  .scope-desc .hist p { margin: 4px 0 0; }
+  .scope-desc .about { text-align: left; }
+  .scope-desc .about .ab { max-height: 24vh; overflow: auto; }
+  @media (max-width: 560px) { .scope-desc.reading > .say, .scope-desc.reading > .feats { display: none; } .scope-desc .about .ab { max-height: 18vh; } }
+  .scope-desc .about .fact { background: #13a37a; color: #fff; border-radius: 10px; padding: 6px 10px; font-weight: 700; }
+  .scope-desc .about .fact::before { content: "Wow fact: "; font-weight: 900; }
+  .tray { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: min(100%, 760px); padding: 8px 0 4px; }
+  @media (min-width: 900px) { .tray { grid-template-columns: repeat(8, minmax(0, 1fr)); width: min(100%, 1180px); } }
+  /* each button is a glass slide with a paper label on one end */
+  .slide { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 8px 4px 4px; border: 1px solid #9fb3c0; border-radius: 4px;
+           background: linear-gradient(135deg, rgba(255,255,255,.85), rgba(210,230,240,.6) 60%, rgba(255,255,255,.8)); box-shadow: 0 2px 4px rgba(0,0,0,.15);
+           font: inherit; font-weight: 700; font-size: 13px; color: #223; cursor: pointer; text-align: left; transition: transform .12s; }
+  .slide .lbl { flex: none; display: grid; place-items: center; width: 30px; height: 34px; background: #fffbe8; border: 1px solid #d9cfa6; border-radius: 2px; font-size: 18px; }
+  .slide span:last-child { line-height: 1.15; }
+  @media (max-width: 560px) {
+    h1 { font-size: 20px; margin: 4px 0 0; }
+    .tray { display: flex; overflow-x: auto; padding-bottom: 6px; }
+    .slide { flex: 0 0 76px; flex-direction: column; justify-content: center; gap: 2px; padding: 4px 2px; text-align: center; font-size: 12px; }
+    .slide .lbl { width: 30px; height: 24px; font-size: 16px; }
+  }
+  .slide:hover { transform: translateY(-2px); }
+  .slide.on { border-color: #2f7dd1; box-shadow: 0 0 0 3px rgba(47,125,209,.35); transform: translateY(-2px); }
+</style>
+</head>
+<body data-page="microscope">
+<h1 id="name">🔬 Microscope</h1>
+<div class="bench">
+  <div id="scope"></div>
+  <div class="tray" id="tray"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/microscope.js"></script>
+<script>
+const SLIDES = [
+  ['pond', '💧', 'Pond water'], ['cells', '🧅', 'Onion skin'], ['bacteria', '🦠', 'Bacteria'], ['tardigrade', '🐻', 'Water bear'],
+  ['snowflake', '❄️', 'Snowflake'], ['pollen', '🌼', 'Pollen'], ['dna', '🧬', 'DNA (root tip)'], ['diatoms', '🟢', 'Diatoms'],
+];
+const host = document.getElementById('scope'), tray = document.getElementById('tray');
+tray.innerHTML = SLIDES.map(([k, i, t]) => `<button class="slide" data-k="${k}"><span class="lbl">${i}</span><span>${t}</span></button>`).join('');
+let viewer = null, size = 300;
+
+function measure() {   // the biggest eyepiece that still lets the whole page fit on screen
+  const eye = host.querySelector('.eye canvas');
+  const room = KN.roomFor(eye) - 24;           // 24: the eyepiece rim
+  size = Math.max(180, Math.min(innerWidth - 40, room, 640));
+  return size;
+}
+function load(key) {
+  const n = SLIDES.findIndex((s) => s[0] === key);
+  if (n < 0) return load('pond');
+  const lens = viewer && viewer.lens();
+  if (viewer) viewer.stop();
+  viewer = KN_SCOPE.mount(host, key, n + 1, { size: () => size, lens, onchange: () => { if (viewer) { measure(); viewer.fit(); } } });
+  addAbout(key);
+  measure(); viewer.fit();
+  document.getElementById('name').textContent = `🔬 ${SLIDES[n][1]} ${SLIDES[n][2]}`;
+  tray.querySelectorAll('.slide').forEach((b) => b.classList.toggle('on', b.dataset.k === key));
+  if (location.hash.slice(1) !== key) history.replaceState(null, '', '#' + key);
+}
+// What each slide is, from the Micro World exhibits (data/museums/micro.json), folded away under the guide.
+let about = {}, aboutOpen = false;
+function addAbout(key) {
+  const e = about[key], desc = host.querySelector('.scope-desc');
+  if (!e || !desc || desc.querySelector('.about')) return;
+  const d = KN.el(`<details class="hist about"${aboutOpen ? ' open' : ''}><summary>📖 About ${KN.esc(e.t)}</summary>
+    <div class="ab">${e.x.split('\n').map((p) => `<p>${KN.esc(p)}</p>`).join('')}${e.f ? `<p class="fact">${KN.esc(e.f)}</p>` : ''}</div></details>`);
+  desc.insertBefore(d, desc.querySelector('details'));
+  desc.classList.toggle('reading', aboutOpen);
+  d.ontoggle = () => { aboutOpen = d.open; desc.classList.toggle('reading', d.open); if (viewer) { measure(); viewer.fit(); } };   // the eyepiece makes room
+}
+fetch('data/museums/micro.json').then((r) => r.json()).then((m) => {
+  for (const e of m.exhibits) if (e.scope) about[e.scope] = e;
+  const k = location.hash.slice(1) || 'pond';
+  addAbout(k); if (viewer) { measure(); viewer.fit(); }
+}).catch(() => {});
+tray.onclick = (e) => { const b = e.target.closest('.slide'); if (b) load(b.dataset.k); };
+addEventListener('hashchange', () => load(location.hash.slice(1)));
+addEventListener('resize', () => { if (viewer) { measure(); viewer.fit(); } });
+load(location.hash.slice(1) || 'pond');
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planetarium · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #03040c; color: #e8ecff; }
+  .stage { display: grid; place-items: center; padding: 8px; }
+  canvas { max-width: 100%; touch-action: none; cursor: grab; }
+  canvas.drag { cursor: grabbing; }
+  .ctrl { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; margin: 6px; }
+  .ctrl select { background: #161a33; color: #fff; border-color: #2c335e; }
+  .info { max-width: 560px; margin: 8px auto 10px; background: #161a33; border-radius: 18px; padding: 12px 16px; height: 112px; overflow: auto; box-sizing: border-box; }
+  .info b { font-size: 20px; color: #ffe27a; }
+  .feats { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-width: 760px; margin: 0 auto 10px; }
+  @media (max-width: 600px) { .feats { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; padding: 0 8px 4px; } .feats .pv-feat { flex: none; } }
+  .pv-feat.off { opacity: .4; }
+</style>
+</head>
+<body data-page="planetarium">
+<div class="ctrl">
+  <label>Where are you? <select id="lat">
+    <option value="60">Far north (Norway, Alaska)</option>
+    <option value="45" selected>North (Canada, Europe, Japan)</option>
+    <option value="25">Warm north (Mexico, India, Egypt)</option>
+    <option value="0">On the equator</option>
+    <option value="-35">South (Australia, Argentina, South Africa)</option>
+  </select></label>
+  <label>Speed <select id="speed"><option value="1">Real time</option><option value="60">1 minute per second</option><option value="600">10 minutes per second</option><option value="3600">1 hour per second</option></select></label>
+  <label><input type="checkbox" id="lines" checked> Constellation lines</label>
+</div>
+<div class="stage"><canvas id="c"></canvas></div>
+<div class="feats" id="feats"></div>
+<div class="info" id="info"><b>🔭 You are lying on your back, looking straight up.</b><div>The edge of the circle is the horizon. Drag to turn around, and tap a star to learn its name.</div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+// [name, RA hours, Dec degrees, magnitude, note]
+const STARS = [
+ ['Sirius', 6.75, -16.7, -1.46, 'The brightest star in the night sky, in Canis Major, the Great Dog.'],
+ ['Canopus', 6.40, -52.7, -0.74, 'The second-brightest star, best seen from the southern half of the world.'],
+ ['Arcturus', 14.26, 19.2, -0.05, 'An orange giant. Follow the arc of the Big Dipper\'s handle to "arc to Arcturus".'],
+ ['Vega', 18.62, 38.8, 0.03, 'A bright blue-white star in Lyra, the harp. Part of the Summer Triangle.'],
+ ['Capella', 5.28, 46.0, 0.08, 'Actually four stars close together, in Auriga, the charioteer.'],
+ ['Rigel', 5.24, -8.2, 0.13, 'Orion\'s bright blue foot.'],
+ ['Procyon', 7.66, 5.2, 0.34, 'The Little Dog\'s star. Its name means "before the dog" because it rises before Sirius.'],
+ ['Betelgeuse', 5.92, 7.4, 0.5, 'Orion\'s red shoulder: a giant star so big it would swallow Mars\'s orbit if it sat where the Sun is.'],
+ ['Altair', 19.85, 8.9, 0.77, 'A fast-spinning star in Aquila, the eagle. Part of the Summer Triangle.'],
+ ['Aldebaran', 4.60, 16.5, 0.85, 'The red eye of Taurus, the bull.'],
+ ['Antares', 16.49, -26.4, 1.0, 'The red heart of Scorpius. Its name means "rival of Mars" because of its colour.'],
+ ['Spica', 13.42, -11.2, 1.0, 'The brightest star in Virgo.'],
+ ['Pollux', 7.76, 28.0, 1.14, 'One of the Gemini twins.'],
+ ['Fomalhaut', 22.96, -29.6, 1.16, 'A lonely bright star in the autumn sky, called the "mouth of the fish".'],
+ ['Deneb', 20.69, 45.3, 1.25, 'The tail of Cygnus, the swan. It is very far away and incredibly bright.'],
+ ['Regulus', 10.14, 12.0, 1.35, 'The heart of Leo, the lion.'],
+ ['Castor', 7.58, 31.9, 1.6, 'The other Gemini twin. It is really six stars!'],
+ ['Bellatrix', 5.42, 6.35, 1.64, 'Orion\'s other shoulder.'],
+ ['Polaris', 2.53, 89.26, 1.98, 'The North Star. It barely moves while every other star circles around it.'],
+ ['Alnitak', 5.68, -1.94, 1.7, 'One of the three stars of Orion\'s Belt.'],
+ ['Alnilam', 5.60, -1.20, 1.7, 'The middle star of Orion\'s Belt.'],
+ ['Mintaka', 5.53, -0.30, 2.2, 'One of the three stars of Orion\'s Belt.'],
+ ['Saiph', 5.80, -9.67, 2.1, 'Orion\'s other foot.'],
+ ['Dubhe', 11.06, 61.75, 1.8, 'A pointer star in the Big Dipper. Follow the pointers to find Polaris.'],
+ ['Merak', 11.03, 56.38, 2.4, 'The other pointer star in the Big Dipper.'],
+ ['Phecda', 11.90, 53.69, 2.4, 'A corner of the Big Dipper\'s bowl.'],
+ ['Megrez', 12.26, 57.03, 3.3, 'Where the Big Dipper\'s handle meets the bowl.'],
+ ['Alioth', 12.90, 55.96, 1.8, 'The brightest star in the Big Dipper.'],
+ ['Mizar', 13.40, 54.93, 2.2, 'In the Dipper\'s handle. Sharp eyes can see a faint partner star, Alcor, next to it.'],
+ ['Alkaid', 13.79, 49.31, 1.9, 'The end of the Big Dipper\'s handle.'],
+ ['Caph', 0.15, 59.15, 2.3, 'Part of the W shape of Cassiopeia, the queen.'],
+ ['Schedar', 0.68, 56.54, 2.2, 'Part of Cassiopeia\'s W.'],
+ ['Navi', 0.95, 60.72, 2.2, 'The middle of Cassiopeia\'s W. Astronauts named it after a friend.'],
+ ['Ruchbah', 1.43, 60.24, 2.7, 'Part of Cassiopeia\'s W.'],
+ ['Segin', 1.91, 63.67, 3.4, 'The end of Cassiopeia\'s W.'],
+ ['Acrux', 12.44, -63.1, 0.8, 'The foot of the Southern Cross. The Southern Cross is on the flags of Australia and New Zealand.'],
+ ['Mimosa', 12.80, -59.7, 1.25, 'An arm of the Southern Cross.'],
+ ['Gacrux', 12.52, -57.1, 1.6, 'The top of the Southern Cross, a red giant.'],
+ ['Imai', 12.25, -58.7, 2.8, 'The faintest arm of the Southern Cross.'],
+ ['Denebola', 11.82, 14.57, 2.1, 'The lion\'s tail.'],
+ ['Algieba', 10.33, 19.84, 2.0, 'In the lion\'s mane.'],
+ ['Zosma', 11.24, 20.52, 2.6, 'On the lion\'s back.'],
+ ['Adhafera', 10.28, 23.42, 3.4, 'In the lion\'s mane.'],
+ ['Ras Elased', 9.76, 23.77, 3.0, 'The lion\'s head.'],
+ ['Dschubba', 16.01, -22.6, 2.3, 'The forehead of the scorpion.'],
+ ['Graffias', 16.09, -19.8, 2.6, 'A claw of the scorpion.'],
+ ['Epsilon Scorpii', 16.84, -34.3, 2.3, 'In the scorpion\'s body.'],
+ ['Mu Scorpii', 16.86, -38.0, 3.0, 'In the scorpion\'s body.'],
+ ['Sargas', 17.62, -43.0, 1.9, 'In the scorpion\'s curling tail.'],
+ ['Kappa Scorpii', 17.71, -39.0, 2.4, 'Near the scorpion\'s stinger.'],
+ ['Shaula', 17.56, -37.1, 1.6, 'The stinger of the scorpion.'],
+ ['Sadr', 20.37, 40.26, 2.2, 'The middle of the swan, where the wings cross.'],
+ ['Albireo', 19.51, 27.96, 3.1, 'The swan\'s head. In a telescope it is a gold and blue pair of stars.'],
+ ['Gienah', 20.77, 33.97, 2.5, 'A wing of the swan.'],
+ ['Fawaris', 19.75, 45.13, 2.9, 'The other wing of the swan.'],
+];
+const LINES = [
+ ['Orion', [['Betelgeuse', 'Bellatrix'], ['Betelgeuse', 'Alnitak'], ['Bellatrix', 'Mintaka'], ['Alnitak', 'Alnilam'], ['Alnilam', 'Mintaka'], ['Alnitak', 'Saiph'], ['Mintaka', 'Rigel']]],
+ ['Big Dipper', [['Dubhe', 'Merak'], ['Merak', 'Phecda'], ['Phecda', 'Megrez'], ['Megrez', 'Dubhe'], ['Megrez', 'Alioth'], ['Alioth', 'Mizar'], ['Mizar', 'Alkaid']]],
+ ['Cassiopeia', [['Caph', 'Schedar'], ['Schedar', 'Navi'], ['Navi', 'Ruchbah'], ['Ruchbah', 'Segin']]],
+ ['Southern Cross', [['Acrux', 'Gacrux'], ['Mimosa', 'Imai']]],
+ ['Leo', [['Regulus', 'Algieba'], ['Algieba', 'Adhafera'], ['Adhafera', 'Ras Elased'], ['Algieba', 'Zosma'], ['Zosma', 'Denebola'], ['Regulus', 'Denebola']]],
+ ['Scorpius', [['Graffias', 'Dschubba'], ['Dschubba', 'Antares'], ['Antares', 'Epsilon Scorpii'], ['Epsilon Scorpii', 'Mu Scorpii'], ['Mu Scorpii', 'Sargas'], ['Sargas', 'Kappa Scorpii'], ['Kappa Scorpii', 'Shaula']]],
+ ['Cygnus', [['Deneb', 'Sadr'], ['Sadr', 'Albireo'], ['Gienah', 'Sadr'], ['Sadr', 'Fawaris']]],
+ ['Summer Triangle', [['Vega', 'Deneb'], ['Deneb', 'Altair'], ['Altair', 'Vega']]],
+ ['Gemini', [['Castor', 'Pollux']]],
+];
+const byName = Object.fromEntries(STARS.map((s) => [s[0], s]));
+// A sprinkle of faint background stars (fixed positions on the sky).
+const r0 = KN.rng(42);
+const FAINT = Array.from({ length: 500 }, () => [r0() * 24, Math.asin(r0() * 2 - 1) * 180 / Math.PI, 3.5 + r0() * 2.5]);
+// Numbered labels for the famous bright stars, like the microscope's (made before sizing the sky, so it all fits).
+// Stars below the horizon are greyed out.
+const NAMED = STARS.slice(0, STARS.findIndex((s) => s[0] === 'Polaris') + 1), feats = document.getElementById('feats');
+feats.innerHTML = NAMED.map((s, i) => `<button type="button" class="pv-feat" data-i="${i}"><b>${i + 1}</b>${s[0]}</button>`).join('');
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+cv.style.width = cv.style.height = '200px';
+const size = Math.max(220, Math.min(620, innerWidth - 16, KN.roomFor(cv) - 4)), dpr = devicePixelRatio || 1;
+cv.style.width = cv.style.height = size + 'px'; cv.width = cv.height = size * dpr; ctx.scale(dpr, dpr);
+const R = size / 2 - 22, CX = size / 2, CY = size / 2;
+const latSel = document.getElementById('lat');
+latSel.value = localStorage.getItem('kn-lat') || '45';
+latSel.onchange = () => localStorage.setItem('kn-lat', latSel.value);
+const lon = -new Date().getTimezoneOffset() / 60 * 15; // best guess from the time zone
+let simTime = Date.now(), last = performance.now();
+const rad = Math.PI / 180;
+function lst(ms) {
+  const d = ms / 86400000 + 2440587.5 - 2451545.0;
+  return ((18.697374558 + 24.06570982441908 * d + lon / 15) % 24 + 24) % 24;
+}
+function altaz(ra, dec, L, phi) {
+  const H = (L - ra) * 15 * rad, d = dec * rad, p = phi * rad;
+  const alt = Math.asin(Math.sin(p) * Math.sin(d) + Math.cos(p) * Math.cos(d) * Math.cos(H));
+  const az = Math.atan2(-Math.sin(H) * Math.cos(d), Math.cos(p) * Math.sin(d) - Math.sin(p) * Math.cos(d) * Math.cos(H));
+  return [alt / rad, az];
+}
+let rot = 0;        // how far the view has been turned by dragging (radians)
+let picked = null;  // the star that was tapped
+function xy(alt, az) { const r = R * (90 - alt) / 90; return [CX - r * Math.sin(az + rot), CY - r * Math.cos(az + rot)]; }
+let shown = [];
+function draw() {
+  const now = performance.now();
+  simTime += (now - last) * +document.getElementById('speed').value;
+  last = now;
+  const L = lst(simTime), phi = +latSel.value;
+  ctx.clearRect(0, 0, size, size);
+  const g = ctx.createRadialGradient(CX, CY, 0, CX, CY, R);
+  g.addColorStop(0, '#0b1030'); g.addColorStop(1, '#1a2350');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#3a4580'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#9fb0ff'; ctx.font = 'bold 16px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  [['N', 0], ['E', 90], ['S', 180], ['W', 270]].forEach(([t, a]) => { const [x, y] = xy(-12, a * rad); ctx.fillText(t, x, y); });
+  FAINT.forEach(([ra, dec, mag]) => {
+    const [alt, az] = altaz(ra, dec, L, phi);
+    if (alt < 0) return;
+    const [x, y] = xy(alt, az);
+    ctx.fillStyle = `rgba(255,255,255,${0.15 + (6 - mag) * 0.12})`;
+    ctx.fillRect(x, y, 1.2, 1.2);
+  });
+  if (document.getElementById('lines').checked) {
+    LINES.forEach(([name, segs]) => {
+      const hot = picked && segs.some((seg) => seg.includes(picked[0]));
+      ctx.strokeStyle = hot ? 'rgba(255,226,122,.9)' : 'rgba(120,170,255,.45)'; ctx.lineWidth = hot ? 2.5 : 1.5;
+      let lx = 0, ly = 0, n = 0;
+      segs.forEach(([a, b]) => {
+        const A = altaz(byName[a][1], byName[a][2], L, phi), B = altaz(byName[b][1], byName[b][2], L, phi);
+        if (A[0] < 0 || B[0] < 0) return;
+        const [x1, y1] = xy(...A), [x2, y2] = xy(...B);
+        ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+        lx += x1; ly += y1; n++;
+      });
+      if (n) { ctx.fillStyle = hot ? '#ffe27a' : 'rgba(160,190,255,.7)'; ctx.font = hot ? 'bold 14px sans-serif' : '13px sans-serif'; ctx.fillText(name, lx / n, ly / n + 16); }
+    });
+  }
+  shown = [];
+  STARS.forEach((s) => {
+    const [alt, az] = altaz(s[1], s[2], L, phi);
+    if (alt < 0) return;
+    const [x, y] = xy(alt, az);
+    const r = Math.max(1.3, 4.2 - s[3] * 1.1);
+    const tw = 0.85 + 0.15 * Math.sin(now / 300 + s[1] * 9);
+    ctx.fillStyle = `rgba(255,250,235,${tw})`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    shown.push([x, y, s]);
+    if (s === picked) {  // a glowing ring and the star's name
+      const pulse = 11 + 2 * Math.sin(now / 250);
+      ctx.strokeStyle = '#ffe27a'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.arc(x, y, pulse, 0, 7); ctx.stroke();
+      ctx.font = 'bold 15px sans-serif'; ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(3,4,12,.85)';
+      const ty = y < CY - R + 40 ? y + 26 : y - 24;
+      ctx.strokeText(s[0], x, ty); ctx.fillStyle = '#ffe27a'; ctx.fillText(s[0], x, ty);
+    }
+  });
+  requestAnimationFrame(draw);
+}
+// Drag to turn the sky around the point overhead; a tap without dragging picks a star.
+const at = (e) => { const b = cv.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const angle = ([x, y]) => Math.atan2(-(x - CX), -(y - CY));
+let drag = null;
+cv.onpointerdown = (e) => { const p = at(e); drag = { start: p, a: angle(p), moved: false }; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = (e) => {
+  if (!drag) return;
+  const p = at(e);
+  if (!drag.moved && Math.hypot(p[0] - drag.start[0], p[1] - drag.start[1]) < 6) return;
+  drag.moved = true; cv.classList.add('drag');
+  const a = angle(p);
+  rot += Math.atan2(Math.sin(a - drag.a), Math.cos(a - drag.a)); drag.a = a;  // the change, kept within ±180°
+};
+cv.onpointerup = cv.onpointercancel = (e) => {
+  if (!drag) return;
+  const tap = !drag.moved && e.type === 'pointerup';
+  drag = null; cv.classList.remove('drag');
+  if (!tap) return;
+  const [mx, my] = at(e);
+  let best = null, bd = 24;
+  shown.forEach(([x, y, s]) => { const d = Math.hypot(x - mx, y - my); if (d < bd) { bd = d; best = s; } });
+  if (best) pick(best);
+};
+function pick(star) {
+  picked = star;
+  const up = shown.some((v) => v[2] === star);
+  document.getElementById('info').innerHTML = `<b>⭐ ${star[0]}</b><div style="font-size:17px">${star[4]}</div>` +
+    (up ? '' : '<div style="opacity:.75;margin-top:4px">It is below the horizon right now, so you can\'t see it from here. Try another place or a faster speed.</div>');
+  feats.querySelectorAll('.pv-feat').forEach((b) => b.classList.toggle('on', NAMED[+b.dataset.i] === star));
+}
+feats.onclick = (e) => { const b = e.target.closest('.pv-feat'); if (b) pick(NAMED[+b.dataset.i]); };
+setInterval(() => feats.querySelectorAll('.pv-feat').forEach((b) => b.classList.toggle('off', !shown.some((v) => v[2] === NAMED[+b.dataset.i]))), 500);
+draw();
+</script>
+</body>
+</html>

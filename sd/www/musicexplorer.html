@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Explorer · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #17142b; color: #fff; height: 100vh; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; margin: 0; }
+  .app { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  .genres { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); grid-auto-rows: 1fr; gap: 8px; min-height: 0; overflow-y: auto; align-content: start; }
+  .genres button { border: 0; border-radius: 18px; background: var(--c); color: #fff; font-weight: 900; font-size: 17px; padding: 10px 6px; min-height: 76px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; box-shadow: 0 4px 0 rgba(0,0,0,.3); text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+  .genres button .em { font-size: 30px; line-height: 1.1; }
+  .genres button.cur { outline: 4px solid #fff; outline-offset: -4px; }
+  .genres button.playing .em { animation: bop .5s ease-in-out infinite alternate; }
+  @keyframes bop { to { transform: translateY(-4px) rotate(-6deg); } }
+  .panel { min-height: 0; overflow-y: auto; background: #241f42; border-radius: 22px; padding: 16px 20px; border-top: 8px solid var(--c); }
+  .panel h2 { margin: 0; font-size: clamp(26px, 3.4vw, 40px); display: flex; align-items: center; gap: 10px; }
+  .where { display: inline-block; margin: 8px 0 4px; background: var(--c); border-radius: 999px; padding: 3px 12px; font-weight: 800; font-size: 14px; }
+  .panel p { font-size: clamp(16px, 1.6vw, 20px); line-height: 1.5; margin: 8px 0 14px; }
+  .track { display: flex; align-items: center; gap: 12px; background: #312a59; border-radius: 16px; padding: 10px 12px; margin-bottom: 10px; }
+  .track button { flex: none; width: 56px; height: 56px; border-radius: 50%; border: 0; background: var(--c); color: #fff; font-size: 24px; cursor: pointer; box-shadow: 0 3px 0 rgba(0,0,0,.3); }
+  .track .t { flex: 1; min-width: 0; }
+  .track b { display: block; font-size: 18px; }
+  .track span { display: block; font-size: 14px; opacity: .75; }
+  .bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.15); margin-top: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--c); }
+  @media (max-width: 819px), (orientation: portrait) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); padding: 8px 10px; gap: 8px; }
+    .genres { grid-template-columns: repeat(7, 1fr); grid-auto-rows: auto; overflow: visible; }
+    .genres button { min-height: 0; padding: 6px 2px; font-size: 0; border-radius: 12px; }
+    .genres button .em { font-size: 24px; }
+    .panel { padding: 12px 14px; }
+    .track button { width: 48px; height: 48px; font-size: 20px; }
+  }
+</style>
+</head>
+<body data-page="musicexplorer">
+<div class="app">
+  <div class="genres" id="genres"></div>
+  <div class="panel" id="panel"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const G = [
+  { id: 'classical', n: 'Classical', em: '🎻', c: '#7a5cd6', w: 'Europe, from about 1600',
+    p: 'Music written down by composers and played by orchestras, pianists and singers. Some of it is hundreds of years old and is still played all over the world.',
+    t: [['cl-mendelssohn', 'Dance of the Clowns', 'Felix Mendelssohn, 1843'], ['cl-bach', 'Jesu, Joy of Man\'s Desiring', 'Johann Sebastian Bach, 1723']] },
+  { id: 'march', n: 'Marches', em: '🥁', c: '#c0392b', w: 'Military bands, worldwide',
+    p: 'Strong, steady music for marching in step, played by bands of brass, woodwind and drums. John Philip Sousa wrote so many that he was called the March King.',
+    t: [['mar-sousa', 'The Stars and Stripes Forever', 'John Philip Sousa, 1896 · US Marine Band']] },
+  { id: 'ragtime', n: 'Ragtime', em: '🎹', c: '#d4880f', w: 'USA, around 1900',
+    p: 'Bouncy piano music. The left hand keeps a steady oom-pah beat while the right hand plays a "ragged" tune that lands between the beats.',
+    t: [['rag-turpin', 'A Ragtime Nightmare', 'Tom Turpin, 1900'], ['rag-kelley', 'A Certain Party', 'Tom Kelley, 1910']] },
+  { id: 'jazz', n: 'Jazz', em: '🎺', c: '#2a7fd4', w: 'New Orleans, USA, about 1900',
+    p: 'Jazz began in New Orleans more than 100 years ago. Players often make up their tunes as they go, which is called improvising.',
+    t: [['jazz-coastguard', 'After You\'ve Gone', 'US Coast Guard Band'], ['jazz-sandman', 'The Japanese Sandman', 'Paul Whiteman and his orchestra, 1920']] },
+  { id: 'blues', n: 'Blues', em: '🎸', c: '#2c4fa8', w: 'Southern USA, about 1900',
+    p: 'The blues grew from the songs of African American people in the southern United States. Many blues songs follow a 12-bar pattern that goes round and round.',
+    t: [['blues-handy', 'Aunt Hagar\'s Children Blues', 'W. C. Handy, "the Father of the Blues", 1920'], ['blues-huber', 'Blues No. 1', 'Michael Huber']] },
+  { id: 'choro', n: 'Choro', em: '🪕', c: '#1e9e5a', w: 'Rio de Janeiro, Brazil, 1870s',
+    p: 'Fast, cheerful music from Brazil, played on flute, guitar and a small four-string guitar called a cavaquinho. Its name means "cry", but it sounds happy!',
+    t: [['choro-cortajaca', 'Corta-Jaca', 'Chiquinha Gonzaga, recorded 1912'], ['choro-pixinguinha', 'Sofres Porque Queres', 'Pixinguinha, 1919']] },
+  { id: 'country', n: 'Country', em: '🤠', c: '#a0612b', w: 'Southern USA, 1920s to today',
+    p: 'Music from the farms and mountains of the southern United States, with fiddles, banjos and guitars. Fast bluegrass is one kind of it.',
+    t: [['country-robertson', 'Sallie Johnson and Billy in the Lowground', 'Eck Robertson, 1922: one of the first country records ever made'], ['country-bluegrass', 'Cherokee Shuffle', 'The Rogue Bluegrass Band'], ['country-free', 'Free Man', 'Wild Blue Country, the US Air Force Academy Band: modern country']] },
+  { id: 'folk', n: 'Folk', em: '🪗', c: '#5d8a2e', w: 'Everywhere, for centuries',
+    p: 'Old tunes and songs passed from person to person, often for dancing. Nobody knows who made up many of them.',
+    t: [['folk-arkansas', 'The Arkansas Traveler', 'Traditional'], ['folk-fiddles', 'Fiddles McGinty', 'Kevin MacLeod, in the style of an Irish reel']] },
+  { id: 'flamenco', n: 'Flamenco', em: '💃', c: '#c2185b', w: 'Andalusia, Spain',
+    p: 'Flamenco comes from southern Spain. It mixes fast guitar, hand clapping, singing and dancers who stamp out the rhythm with their heels.',
+    t: [['flam-guitar', 'Flamenco', 'Flamenco guitar'], ['flam-alegrias', 'Alegrías', 'Flamenco guitar']] },
+  { id: 'rock', n: 'Rock', em: '🤘', c: '#e04b2a', w: 'USA and UK, 1950s',
+    p: 'Loud electric guitars, a bass guitar and a big drum kit. Rock began in the 1950s and grew into lots of different kinds.',
+    t: [['rock-big', 'Big Rock', 'Kevin MacLeod'], ['rock-cool', 'Cool Rock', 'Kevin MacLeod']] },
+  { id: 'reggae', n: 'Reggae', em: '🌴', c: '#2e9e3e', w: 'Jamaica, 1960s',
+    p: 'Reggae comes from Jamaica. Listen for the guitar going "chk, chk" on the off-beats, and the deep, rolling bass.',
+    t: [['reggae-tea', 'Tea Roots', 'Kevin MacLeod']] },
+  { id: 'funk', n: 'Funk', em: '🕺', c: '#d4458a', w: 'USA, 1960s',
+    p: 'Groovy dance music where the bass guitar and drums lock together into a tight, bouncy beat that makes you want to move.',
+    t: [['funk-sax', 'Sax Beat', 'Infraction']] },
+  { id: 'electronic', n: 'Electronic', em: '🎛️', c: '#0fa3b1', w: 'Studios everywhere, 1970s on',
+    p: 'Music made with synthesizers and computers. Chiptune copies the beeps of the sound chips inside old video games.',
+    t: [['elec-8bit', 'Slay the Evil (chiptune)', 'HydroGene'], ['elec-eighties', 'Eighties Action', 'Kevin MacLeod']] },
+  { id: 'hiphop', n: 'Hip hop', em: '🎧', c: '#6c4fd0', w: 'New York, USA, 1970s',
+    p: 'Hip hop began at parties in New York, where DJs looped the drum breaks of records for people to dance and rap over. These are calm "lo-fi" hip hop beats.',
+    t: [['hiphop-happy', 'Happy', 'Purrple Cat'], ['hiphop-ballerina', 'Tiny Ballerina', 'Purrple Cat']] },
+];
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let cur = G[0], playing = null; // playing: { id, g }
+const audio = new Audio();
+const blobs = new Map();
+
+document.getElementById('genres').innerHTML = G.map((g) =>
+  `<button data-id="${g.id}" style="--c:${g.c}" title="${g.n}"><span class="em">${g.em}</span>${g.n}</button>`).join('');
+document.getElementById('genres').onclick = (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.id); };
+
+function show(id) {
+  cur = G.find((g) => g.id === id) || G[0];
+  document.querySelectorAll('#genres button').forEach((b) => b.classList.toggle('cur', b.dataset.id === cur.id));
+  const p = document.getElementById('panel');
+  p.style.setProperty('--c', cur.c);
+  p.innerHTML = `<h2>${cur.em} ${cur.n}</h2><span class="where">📍 ${esc(cur.w)}</span><p>${esc(cur.p)}</p>` +
+    cur.t.map(([tid, title, by]) => `<div class="track" data-t="${tid}"><button aria-label="Play">▶</button><div class="t"><b>${esc(title)}</b><span>${esc(by)}</span><div class="bar"><i></i></div></div></div>`).join('');
+  p.scrollTop = 0;
+  history.replaceState(null, '', '#' + cur.id);
+  paint();
+}
+document.getElementById('panel').onclick = (e) => {
+  const b = e.target.closest('.track button'); if (!b) return;
+  toggle(b.closest('.track').dataset.t);
+};
+
+// The clips are small, so each is fetched whole and played from memory: phones then never need
+// the server to send parts of a file.
+async function toggle(tid) {
+  if (playing && playing.id === tid) {
+    if (audio.paused) audio.play(); else audio.pause();
+    return paint();
+  }
+  audio.pause();
+  playing = { id: tid, g: cur.id, loading: true };
+  paint();
+  try {
+    if (!blobs.has(tid)) {
+      const r = await fetch(`data/music/${tid}.mp3`);
+      if (!r.ok) throw new Error(r.status);
+      blobs.set(tid, URL.createObjectURL(await r.blob()));
+    }
+    if (!playing || playing.id !== tid) return;
+    playing.loading = false;
+    audio.src = blobs.get(tid);
+    await audio.play();
+  } catch (err) {
+    playing = null;
+    KN.toast('Could not play that one');
+  }
+  paint();
+}
+function paint() {
+  document.querySelectorAll('.track').forEach((t) => {
+    const me = playing && playing.id === t.dataset.t;
+    t.querySelector('button').textContent = me ? (playing.loading ? '⏳' : audio.paused ? '▶' : '⏸') : '▶';
+    if (!me) t.querySelector('.bar i').style.width = '0';
+  });
+  document.querySelectorAll('#genres button').forEach((b) => b.classList.toggle('playing', !!playing && !playing.loading && !audio.paused && playing.g === b.dataset.id));
+}
+audio.addEventListener('timeupdate', () => {
+  if (!playing) return;
+  const i = document.querySelector(`.track[data-t="${playing.id}"] .bar i`);
+  if (i && audio.duration) i.style.width = (100 * audio.currentTime / audio.duration) + '%';
+});
+audio.addEventListener('ended', () => { playing = null; paint(); });
+audio.addEventListener('pause', paint);
+audio.addEventListener('play', paint);
+
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

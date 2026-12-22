@@ -1,0 +1,233 @@
+{
+ "title": "Fossil Hunters",
+ "icon": "🐚",
+ "tagline": "Clues in stone from life long, long ago.",
+ "theme": {
+  "bg": "#f1e7d6",
+  "card": "#fffaf1",
+  "ink": "#3a2c1c",
+  "accent": "#9a6a2f"
+ },
+ "exhibits": [
+  {
+   "i": "🪨",
+   "t": "How Fossils Form",
+   "s": "Turned to stone",
+   "x": "When a plant or animal dies and is quickly buried in mud or sand, its hard parts can last. Over millions of years, minerals from water seep in and slowly turn them to stone.\nMost living things never become fossils, so every fossil is lucky to exist.",
+   "f": "The oldest fossils are about 3.5 billion years old: mats left by tiny microbes.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/fos-form.webp",
+    "t": "A fossil fish, about 50 million years old",
+    "spots": [
+     [
+      "Fish",
+      0.4,
+      0.45,
+      "This fish was buried in mud at the bottom of a lake, which turned to stone."
+     ],
+     [
+      "Fins",
+      0.85,
+      0.35,
+      "You can still see its tail and fins."
+     ],
+     [
+      "Ruler",
+      0.6,
+      0.85,
+      "The ruler shows it is about 10 centimetres long."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🐚",
+   "t": "Ammonites",
+   "s": "Spiral shells",
+   "x": "Ammonites were sea animals related to squid and octopuses. They lived inside coiled shells and swam in the seas for over 300 million years, then died out with the dinosaurs.",
+   "f": "Some ammonite shells were as wide as a car tyre is tall.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/fos-ammonite.webp",
+    "t": "A fossil ammonite shell",
+    "spots": [
+     [
+      "Spiral",
+      0.5,
+      0.45,
+      "The animal lived in the newest, biggest part of the shell, at the open end."
+     ],
+     [
+      "Ribs",
+      0.75,
+      0.3,
+      "Ribs made the shell stronger."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦐",
+   "t": "Trilobites",
+   "s": "Old bugs of the sea",
+   "x": "Trilobites crawled on the sea floor long before the dinosaurs. They had hard shells in three parts and some of the first really good eyes, made of crystal.\nThey could roll up into a ball, like a woodlouse.",
+   "f": "There were more than 20,000 kinds of trilobite.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/fos-trilobite.webp",
+    "t": "A fossil trilobite, about 500 million years old",
+    "spots": [
+     [
+      "Head",
+      0.5,
+      0.15,
+      "The head shield. Trilobites had eyes made of crystal."
+     ],
+     [
+      "Three lobes",
+      0.25,
+      0.55,
+      "Trilobite means \"three lobes\": a middle part and two sides."
+     ],
+     [
+      "Segments",
+      0.5,
+      0.6,
+      "Lots of segments let it bend, and roll up into a ball."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦶",
+   "t": "Footprints",
+   "s": "Fossils of what animals did",
+   "x": "Some fossils are not bodies at all, but tracks, burrows and even droppings. Dinosaur footprints show how they walked, how fast they went, and whether they travelled in groups.",
+   "f": "Fossil dung has a name: coprolite.",
+   "see": "dinosaur",
+   "img": {
+    "u": "data/photos/fos-tracks.webp",
+    "t": "Dinosaur footprints in stone",
+    "spots": [
+     [
+      "Footprint",
+      0.4,
+      0.67,
+      "A three-toed footprint, left by a meat-eating dinosaur walking on soft mud."
+     ],
+     [
+      "More prints",
+      0.55,
+      0.35,
+      "Another print: the dinosaurs kept walking."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🟠",
+   "t": "Amber",
+   "s": "Trapped in sticky resin",
+   "x": "Amber is tree resin that hardened over millions of years. Insects, spiders, feathers and even tiny lizards got stuck in the sticky resin and were kept perfectly, right down to the hairs on their legs.",
+   "f": "Some amber is about 100 million years old, from the time of the dinosaurs.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/fos-amber.webp",
+    "t": "A spider trapped in amber",
+    "spots": [
+     [
+      "Spider",
+      0.45,
+      0.4,
+      "A spider caught in sticky resin, millions of years ago."
+     ],
+     [
+      "Amber",
+      0.3,
+      0.75,
+      "Hardened tree resin: golden and see-through."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌲",
+   "t": "Stone Trees",
+   "s": "Petrified wood",
+   "x": "When fallen trees were buried, minerals slowly replaced the wood, cell by cell. The result is wood made of stone, often in bright colours, still showing its rings and bark.",
+   "f": "Petrified Forest National Park in the USA is full of stone logs 225 million years old.",
+   "see": "tree",
+   "img": {
+    "u": "data/photos/fos-wood.webp",
+    "t": "A slice of petrified wood",
+    "spots": [
+     [
+      "Rings",
+      0.5,
+      0.3,
+      "The tree rings are still there, now made of stone."
+     ],
+     [
+      "Colours",
+      0.6,
+      0.75,
+      "Minerals such as iron give the bright reds and yellows."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦈",
+   "t": "Megalodon",
+   "s": "Teeth as big as your hand",
+   "x": "Megalodon was a giant shark that lived until about 3 million years ago. Its skeleton was soft cartilage, which rarely fossilises, so we know it mostly from its huge teeth.",
+   "f": "Sharks grow new teeth all their lives, so one shark could leave thousands of fossil teeth.",
+   "see": "shark",
+   "img": {
+    "u": "data/photos/fos-megalodon.webp",
+    "t": "A model of megalodon jaws, with real fossil teeth",
+    "spots": [
+     [
+      "Teeth",
+      0.45,
+      0.12,
+      "Each tooth could be as big as your hand."
+     ],
+     [
+      "Jaws",
+      0.1,
+      0.6,
+      "The jaws were big enough for a grown-up to stand inside."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "👩‍🔬",
+   "t": "Mary Anning",
+   "s": "A famous fossil hunter",
+   "x": "Mary Anning searched the crumbling cliffs of Lyme Regis in England 200 years ago. As a girl she helped find the first complete ichthyosaur skeleton, a sea reptile, and later found many more.\nScientists of her time often didn't let women join in, but they came to her to learn.",
+   "f": "The tongue-twister \"She sells seashells on the seashore\" may be about Mary Anning.",
+   "see": "fossil",
+   "img": {
+    "u": "data/photos/fos-anning.webp",
+    "t": "Mary Anning, painted about 1842",
+    "spots": [
+     [
+      "Mary",
+      0.27,
+      0.2,
+      "Mary Anning, with her fossil-hunting basket."
+     ],
+     [
+      "Dog",
+      0.75,
+      0.9,
+      "Her dog, Tray, came with her on her fossil hunts."
+     ]
+    ]
+   }
+  }
+ ]
+}

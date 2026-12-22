@@ -1,0 +1,221 @@
+{
+ "title": "Biomes of the World",
+ "icon": "🌍",
+ "tagline": "Hot, cold, wet or dry: every kind of home on Earth.",
+ "theme": {
+  "bg": "#e2f2f1",
+  "card": "#ffffff",
+  "ink": "#14302e",
+  "accent": "#24807a"
+ },
+ "exhibits": [
+  {
+   "i": "🌴",
+   "t": "Rainforest",
+   "s": "Hot, wet and packed with life",
+   "x": "Tropical rainforests grow near the equator, where it is warm all year and rains almost every day. More kinds of plants and animals live here than anywhere else on land.\nThe tall treetops make a roof called the canopy, full of monkeys, birds and frogs.",
+   "f": "The Amazon rainforest is about as big as Australia.",
+   "see": "rainforest",
+   "img": {
+    "u": "data/photos/bio-rainforest.webp",
+    "t": "The Amazon rainforest from above",
+    "spots": [
+     [
+      "Canopy",
+      0.5,
+      0.8,
+      "The treetops make a thick green roof called the canopy."
+     ],
+     [
+      "River",
+      0.6,
+      0.62,
+      "Rivers wind through the forest. The Amazon carries more water than any other river."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🏜️",
+   "t": "Desert",
+   "s": "Very little rain",
+   "x": "A desert is a place that gets very little rain. Many are hot in the day and cold at night. Plants and animals there are experts at saving water: camels, for example, can go days without drinking.",
+   "f": "Antarctica is a desert too: it hardly ever snows there.",
+   "see": "desert",
+   "img": {
+    "u": "data/photos/bio-desert.webp",
+    "t": "Sand dunes in a desert",
+    "spots": [
+     [
+      "Dunes",
+      0.4,
+      0.6,
+      "Wind piles sand into hills called dunes, which slowly move."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🧊",
+   "t": "Tundra",
+   "s": "Frozen ground",
+   "x": "Tundra is cold, flat land in the far north. Just under the surface the ground stays frozen all year, so trees can't grow. In the short summer, mosses and tiny flowers cover it, and caribou come to eat.",
+   "f": "In the tundra summer, the Sun doesn't set for weeks.",
+   "see": "snow",
+   "img": {
+    "u": "data/photos/bio-tundra.webp",
+    "t": "Tundra in autumn, in Greenland",
+    "spots": [
+     [
+      "Low plants",
+      0.3,
+      0.6,
+      "Only low bushes and mosses grow here. In autumn they turn red."
+     ],
+     [
+      "Icebergs",
+      0.4,
+      0.25,
+      "Icebergs float in the cold sea nearby."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌲",
+   "t": "Taiga",
+   "s": "The great northern forest",
+   "x": "The taiga is a huge forest of pine, spruce and fir trees that circles the top of the world, across Canada, Scandinavia and Russia. Winters are long and snowy. Moose, wolves, bears and lynx live here.",
+   "f": "The taiga is the biggest forest on land.",
+   "see": "tree",
+   "img": {
+    "u": "data/photos/bio-taiga.webp",
+    "t": "Taiga forest by a lake",
+    "spots": [
+     [
+      "Conifers",
+      0.6,
+      0.85,
+      "Pines and spruces keep their needles all winter."
+     ],
+     [
+      "Lake",
+      0.4,
+      0.45,
+      "Many lakes were left behind by old glaciers."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦓",
+   "t": "Savanna",
+   "s": "Grass with a few trees",
+   "x": "Savannas are warm grasslands dotted with trees, with a wet season and a dry season. In Africa they are home to zebras, elephants, giraffes and lions.\nHerds travel long distances to follow the rain and fresh grass.",
+   "f": "Over a million wildebeest walk in a giant loop across the Serengeti every year.",
+   "see": "giraffe",
+   "img": {
+    "u": "data/photos/bio-savanna.webp",
+    "t": "Savanna in Tanzania",
+    "spots": [
+     [
+      "Acacia trees",
+      0.15,
+      0.68,
+      "Flat-topped acacia trees give shade."
+     ],
+     [
+      "Elephants",
+      0.45,
+      0.63,
+      "A family of elephants walking by."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🍂",
+   "t": "Temperate Forest",
+   "s": "Four seasons",
+   "x": "Temperate forests have warm summers and cold winters. Trees like oak, maple and beech drop their leaves in autumn and grow new ones in spring. Deer, foxes, owls and squirrels live here.",
+   "f": "Leaves change colour in autumn because the green chlorophyll breaks down, showing the yellows and reds underneath.",
+   "see": "tree",
+   "img": {
+    "u": "data/photos/bio-temperate.webp",
+    "t": "A temperate forest in summer",
+    "spots": [
+     [
+      "Tall trees",
+      0.45,
+      0.4,
+      "Broad-leaved trees, which drop their leaves in autumn."
+     ],
+     [
+      "Fallen log",
+      0.55,
+      0.85,
+      "Fallen logs rot and feed the soil, and are homes for beetles and fungi."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌾",
+   "t": "Grassland",
+   "s": "Seas of grass",
+   "x": "Grasslands are wide, open lands where grasses grow but few trees do. They are called prairies in North America and steppes in Asia. Bison, prairie dogs and hawks live on them.\nMuch of the world's wheat now grows on old grasslands.",
+   "f": "Grass grows from the bottom, not the tip, so it keeps growing when animals nibble it.",
+   "see": "plant",
+   "img": {
+    "u": "data/photos/bio-grassland.webp",
+    "t": "Tall-grass prairie in summer",
+    "spots": [
+     [
+      "Grasses",
+      0.5,
+      0.75,
+      "Grasses with deep roots survive fires and dry summers."
+     ],
+     [
+      "Wildflowers",
+      0.72,
+      0.5,
+      "Wildflowers grow among the grasses."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🐠",
+   "t": "Coral Reef",
+   "s": "Rainforests of the sea",
+   "x": "Coral reefs grow in warm, clear, shallow seas. Each coral is made of tiny animals that build a stony skeleton. Reefs cover a tiny part of the ocean but are home to about a quarter of all sea creatures.",
+   "f": "The Great Barrier Reef in Australia can be seen from space.",
+   "see": "coral-reef",
+   "img": {
+    "u": "data/photos/dd-coral-reef.webp",
+    "t": "A coral reef",
+    "spots": [
+     [
+      "Starfish",
+      0.33,
+      0.7,
+      "A sea star, moving slowly over the reef."
+     ],
+     [
+      "Coral",
+      0.6,
+      0.4,
+      "Coral is made of tiny animals that build stony homes."
+     ],
+     [
+      "Fish",
+      0.6,
+      0.1,
+      "Bright fish hide among the corals."
+     ]
+    ]
+   }
+  }
+ ]
+}

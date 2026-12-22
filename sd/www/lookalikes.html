@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lookalikes · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #e9f6ec; }
+  .vs { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; margin: 16px 0; }
+  .side { background: #fff; border-radius: 24px; padding: 20px; text-align: center; box-shadow: 0 4px 0 #cfe6d4; }
+  .side .ic { font-size: 90px; }
+  .side .ph { width: 100%; height: clamp(140px, 34vh, 380px); object-fit: cover; border-radius: 16px; display: block; margin-bottom: 8px; background: #eef3ee; }
+  .side b { font-size: 24px; display: block; }
+  .vsb { font-size: 30px; font-weight: 900; color: #2f8f4e; }
+  .tell { background: #2f8f4e; color: #fff; border-radius: 22px; padding: 20px; font-size: 21px; line-height: 1.5; animation: pop .3s; }
+  .tell h3 { color: #ffe16b; }
+  .more li { font-size: 18px; margin: 6px 0; }
+  .pick { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 20px; }
+  .pick button { border: 0; background: #fff; border-radius: 14px; padding: 8px 12px; font-weight: 700; }
+  .pick button.cur { background: #2f8f4e; color: #fff; }
+  .flip { transform: scaleX(-1); display: inline-block; }
+  .hue { filter: hue-rotate(60deg) saturate(.7); display: inline-block; }
+</style>
+</head>
+<body data-page="lookalikes">
+<div class="wrap">
+  <h1>🤔 Lookalikes?</h1>
+  <div class="pick" id="pick"></div>
+  <div id="card"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+let pairs = [], cur = 0;
+function draw() {
+  const p = pairs[cur];
+  const same = p.a[0] === p.b[0];
+  // A real photo of each (data/photos/lk-<name>.webp); the emoji if the photo is missing.
+  const pic = ([ic, name], cls) => `<img class="ph" alt="${KN.esc(name)}" src="data/photos/lk-${name.toLowerCase().replace(/ /g, '-')}.webp"
+    onerror="this.outerHTML='<div class=&quot;ic&quot;><span class=&quot;${cls}&quot;>${ic}</span></div>'">`;
+  document.getElementById('pick').innerHTML = pairs.map((q, i) => `<button class="${i === cur ? 'cur' : ''}" data-i="${i}">${q.a[1]} / ${q.b[1]}</button>`).join('');
+  document.getElementById('card').innerHTML = `<div class="vs">
+      <div class="side">${pic(p.a, '')}<b>${KN.esc(p.a[1])}</b></div>
+      <div class="vsb">VS</div>
+      <div class="side">${pic(p.b, same ? 'flip hue' : '')}<b>${KN.esc(p.b[1])}</b></div></div>
+    <p class="center"><button class="btn" id="reveal" style="font-size:20px">🔍 Show me the clue</button></p>
+    <div id="ans"></div>
+    <p class="row" style="justify-content:space-between"><button class="btn alt" id="prev">← Previous</button><button class="btn alt" id="next">Next pair →</button></p>`;
+  document.getElementById('reveal').onclick = () => {
+    document.getElementById('reveal').remove();
+    document.getElementById('ans').innerHTML = `<div class="tell"><h3>The clue</h3>${KN.esc(p.tell)}</div>
+      <h3 style="margin-top:18px">More differences</h3><ul class="more">${p.more.map((m) => `<li>${KN.esc(m)}</li>`).join('')}</ul>`;
+  };
+  document.getElementById('prev').onclick = () => { cur = (cur + pairs.length - 1) % pairs.length; draw(); };
+  document.getElementById('next').onclick = () => { cur = (cur + 1) % pairs.length; draw(); };
+}
+document.getElementById('pick').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; draw(); } };
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight') document.getElementById('next').click();
+  if (e.key === 'ArrowLeft') document.getElementById('prev').click();
+  if (e.key === ' ' && document.getElementById('reveal')) { e.preventDefault(); document.getElementById('reveal').click(); }
+});
+fetch('data/lookalikes.json').then((r) => r.json()).then((d) => { pairs = d; cur = Math.floor(Math.random() * d.length); draw(); });
+</script>
+</body>
+</html>

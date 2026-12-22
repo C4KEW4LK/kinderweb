@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kinderweb flasher</title>
+<style>
+  :root { --ink: #23304a; --soft: #6b7590; --line: #f0e2c8; --orange: #ff8a3d; }
+  body { margin: 0; background: #fff6e6; color: var(--ink); font: 17px/1.5 ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 38px; margin: 0; }
+  h1 span:nth-child(6n+1) { color: #ff8a3d; } h1 span:nth-child(6n+2) { color: #f2b600; } h1 span:nth-child(6n+3) { color: #3ddc97; }
+  h1 span:nth-child(6n+4) { color: #4cc3ff; } h1 span:nth-child(6n+5) { color: #ff6fae; } h1 span:nth-child(6n+6) { color: #9b6bff; }
+  .sub { color: var(--soft); margin: 2px 0 22px; }
+  .card { background: #fff; border-radius: 20px; padding: 18px 22px; box-shadow: 0 4px 0 var(--line); margin-bottom: 18px; }
+  h2 { margin: 0 0 8px; font-size: 24px; }
+  ol { padding-left: 22px; margin: 8px 0; } li { margin: 6px 0; }
+  .btn { display: inline-block; background: var(--orange); color: #fff; border: 0; border-radius: 14px; padding: 12px 20px; font: inherit; font-weight: 800; font-size: 19px; cursor: pointer; text-decoration: none; box-shadow: 0 4px 0 #d96a20; }
+  .btn.alt { background: #4cc3ff; box-shadow: 0 4px 0 #2a96cf; }
+  .btn:disabled { background: #d8d2c4; box-shadow: 0 4px 0 #bdb6a6; cursor: default; }
+  .steps { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 12px 0 6px; }
+  .ok { background: #dff7ea; border-radius: 14px; padding: 10px 14px; margin: 10px 0; font-weight: 700; }
+  dialog { border: 0; border-radius: 20px; padding: 20px 24px; max-width: 420px; color: var(--ink); font: inherit; box-shadow: 0 10px 40px #0004; }
+  dialog::backdrop { background: #23304a66; }
+  dialog h3 { margin: 0 0 8px; font-size: 22px; }
+  .warn { background: #fff1cc; border-radius: 14px; padding: 10px 14px; margin: 10px 0; }
+  .bad { background: #ffe0e0; border-radius: 14px; padding: 10px 14px; margin: 10px 0; font-weight: 700; }
+  code { background: #f6ead0; border-radius: 6px; padding: 1px 6px; }
+  .small { font-size: 14px; color: var(--soft); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1><span>k</span><span>i</span><span>n</span><span>d</span><span>e</span><span>r</span><span>w</span><span>e</span><span>b</span> flasher</h1>
+  <p class="sub">Firmware built {{VERSION}} · {{FW_SIZE}}</p>
+  <div id="checks"></div>
+
+  <div class="card">
+    <h2>⚡ 1. Update the dongle's firmware</h2>
+    <ol>
+      <li><b>Hold the dongle's button while you plug it in</b> to this computer, then let go. That puts it in update mode (the screen stays dark).</li>
+      <li>Press <b>Connect</b> and pick the port called <b>USB JTAG/serial debug unit</b>.</li>
+      <li>Press <b>Install</b>. When it says it's done, <b>unplug the dongle and plug it back in</b>.</li>
+    </ol>
+    <div class="steps">
+      <button type="button" class="btn alt" id="fConnect">🔌 Connect</button>
+      <button type="button" class="btn" id="fInstall" disabled>⚡ Install</button>
+    </div>
+    <div id="fProg" hidden><progress max="1" value="0" style="width:100%;height:18px"></progress></div>
+    <p id="fMsg"></p>
+    <p class="small">Your kids' saved work and settings live on the SD card, so updating the firmware keeps them.</p>
+    <h3>Or update over Wi-Fi</h3>
+    <p>Once the dongle runs firmware from 22 December 2026 or later, you don't need to plug it in:</p>
+    <p><button type="button" class="btn alt" id="getBin">⬇️ Download update file ({{UPD_SIZE}})</button></p>
+    <div id="binProg" hidden><progress max="1" value="0" style="width:100%;height:18px"></progress><span class="small" id="binTxt"></span></div>
+    <ol>
+      <li>Join the kinderweb Wi-Fi and open the <b>caregiver page</b>, then <b>Device</b>.</li>
+      <li>Under <b>Firmware update</b>, choose <code>kinderweb-update.bin</code> and press <b>Install update</b>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>💾 2. Update the SD card files</h2>
+    <p>New pages live on the SD card. Download them, then copy them onto the card:</p>
+    <p><button type="button" class="btn alt" id="getZip">⬇️ Download pages ({{ZIP_SIZE}})</button></p>
+    <div id="zipProg" hidden><progress max="1" value="0" style="width:100%;height:18px"></progress><span class="small" id="zipTxt"></span></div>
+    <p>The encyclopedia is a separate, bigger download. You only need it when it has changed (last updated {{WIKI_DATE}}):</p>
+    <p><button type="button" class="btn alt" id="getWiki">⬇️ Download encyclopedia ({{WIKI_SIZE}})</button></p>
+    <div id="wikiProg" hidden><progress max="1" value="0" style="width:100%;height:18px"></progress><span class="small" id="wikiTxt"></span></div>
+    <h3>Over Wi-Fi</h3>
+    <p>Join the kinderweb Wi-Fi, open the <b>caregiver page</b>, then <b>Device → Update pages</b>, and choose the downloaded zip. Don't unzip it first. (Needs the dongle's firmware from 22 December 2026 or later.)</p>
+    <h3>Or over USB</h3>
+    <ol>
+      <li>With the dongle plugged into a computer, <b>hold its button for about 6 seconds</b> until the screen says <b>USB DRIVE</b>. The card shows up as a drive.</li>
+      <li>Unzip each download and copy the <code>www</code> folder (and <code>licenses</code>, if there is one) onto the drive. When asked, choose <b>replace the files</b>.</li>
+      <li>Eject the drive, then press the button once to go back to normal.</li>
+    </ol>
+    <div class="warn">Copy <b>over</b> the old folders, don't delete them first: <code>www/media</code> holds your family photos, and <code>www/games</code> any games you added. Kids' saved work is in the <code>data</code> folder, which the download never touches.</div>
+    <p class="small">Cards set up before 22 December 2026 have the encyclopedia as thousands of files in <code>www/wiki/a</code> and <code>www/wiki/m</code>. Once <code>www/wiki/wiki.pack</code> is on the card those folders aren't used, and you can delete them to free about 90 MB.</p>
+  </div>
+  <p class="small">Flashing uses <a href="https://github.com/espressif/esptool-js">esptool-js</a> (Apache License 2.0, <a href="esptool/LICENSE">licence</a>), which includes pako (MIT and Zlib, <a href="esptool/pako-MIT-Zlib.txt">licence</a>).</p>
+</div>
+<dialog id="fAsk">
+  <h3>Install kinderweb?</h3>
+  <p>This puts firmware built {{VERSION}} on the dongle. Kids' saved work and settings on the SD card are kept.</p>
+  <div class="steps"><button type="button" class="btn alt" id="fNo">Cancel</button><button type="button" class="btn" id="fYes">Install</button></div>
+</dialog>
+<script type="module">
+  import { ESPLoader, Transport } from './esptool/bundle.js';
+  // The firmware goes on in its four parts, at the same places the build puts them, so nothing else
+  // on the chip is touched (a single merged image would also wipe the settings area in between).
+  const PARTS = [['bootloader.bin', 0x0], ['partitions.bin', 0x8000], ['boot_app0.bin', 0xe000], ['kinderweb-update.bin', 0x10000]];
+  const $ = (id) => document.getElementById(id);
+  const msg = (html, cls = '') => { $('fMsg').className = cls; $('fMsg').innerHTML = html; };
+  let transport = null, loader = null;
+
+  async function disconnect() {
+    try { if (transport) await transport.disconnect(); } catch (e) { /* already gone */ }
+    transport = loader = null;
+    $('fInstall').disabled = true;
+    $('fConnect').disabled = false;
+  }
+
+  $('fConnect').onclick = async () => {
+    if (!('serial' in navigator)) return;
+    $('fConnect').disabled = true;
+    try {
+      const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x303a }] });
+      msg('Connecting...');
+      transport = new Transport(port, false);
+      loader = new ESPLoader({ transport, baudrate: 921600 });
+      const chip = await loader.main();
+      if (!/ESP32-S3/i.test(chip)) throw new Error(`that's an ${chip}, not the dongle's ESP32-S3`);
+      msg(`Connected to the dongle (${chip}). Press <b>Install</b>.`, 'ok');
+      $('fInstall').disabled = false;
+    } catch (e) {
+      await disconnect();
+      if (e && e.name === 'NotFoundError') { msg(''); return; }  // closed the port picker
+      msg(`Couldn't connect: ${e.message || e}. Hold the button while plugging the dongle in, then try again.`, 'bad');
+    }
+  };
+
+  $('fInstall').onclick = () => $('fAsk').showModal();
+  $('fNo').onclick = () => $('fAsk').close();
+  $('fYes').onclick = async () => {
+    $('fAsk').close();
+    $('fInstall').disabled = $('fConnect').disabled = true;
+    const bar = $('fProg').querySelector('progress');
+    $('fProg').hidden = false; bar.value = 0;
+    try {
+      msg('Getting the firmware...');
+      const files = [];
+      for (const [name, address] of PARTS) {
+        const r = await fetch(name, { cache: 'no-store' });
+        if (!r.ok) throw new Error(`couldn't get ${name} (server said ${r.status})`);
+        files.push({ data: new Uint8Array(await r.arrayBuffer()), address });
+      }
+      const sizes = files.map((f) => f.data.length), total = sizes.reduce((a, b) => a + b);
+      msg('Installing... keep the dongle plugged in.');
+      await loader.writeFlash({
+        // 'keep' matters: asked to change them, esptool-js 0.7.1 rewrites the bootloader's SHA-256 wrongly
+        // and the chip won't start (see make_flasher.sh)
+        fileArray: files, flashMode: 'keep', flashFreq: 'keep', flashSize: 'keep', eraseAll: false, compress: true,
+        reportProgress: (i, written) => { bar.value = (sizes.slice(0, i).reduce((a, b) => a + b, 0) + written) / total; },
+      });
+      bar.value = 1;
+      await loader.after('hard_reset');
+      msg('Done! Unplug the dongle and plug it back in.', 'ok');
+    } catch (e) {
+      msg(`Install failed: ${e.message || e}. Unplug the dongle, hold its button while plugging it back in, then Connect and Install again.`, 'bad');
+    }
+    await disconnect();
+  };
+</script>
+<script>
+  // Chrome won't download straight from a site with a self-signed certificate, so fetch the zip
+  // here (the page already has the certificate exception) and save it from memory.
+  function saver(btnId, progId, txtId, url, name) {
+    document.getElementById(btnId).onclick = async (e) => {
+      const btn = e.currentTarget, prog = document.querySelector('#' + progId + ' progress'), txt = document.getElementById(txtId);
+      btn.disabled = true; document.getElementById(progId).hidden = false;
+      try {
+        const r = await fetch(url, { cache: 'no-store' });
+        if (!r.ok) throw new Error('server said ' + r.status);
+        const total = +r.headers.get('Content-Length') || 0, reader = r.body.getReader(), parts = [];
+        let got = 0;
+        for (;;) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          parts.push(value); got += value.length;
+          if (total) prog.value = got / total;
+          txt.textContent = ' ' + (got / 1048576).toFixed(1) + ' MB' + (total ? ' of ' + (total / 1048576).toFixed(1) + ' MB' : '');
+        }
+        const blobUrl = URL.createObjectURL(new Blob(parts, { type: 'application/octet-stream' }));
+        const a = Object.assign(document.createElement('a'), { href: blobUrl, download: name });
+        document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+        txt.textContent = ' Done: saved as ' + name;
+      } catch (err) {
+        txt.textContent = ' Download failed (' + err.message + '). Try again.';
+      }
+      btn.disabled = false;
+    };
+  }
+  saver('getZip', 'zipProg', 'zipTxt', 'sd-pages.zip', 'kinderweb-pages.zip');
+  saver('getWiki', 'wikiProg', 'wikiTxt', 'sd-encyclopedia.zip', 'kinderweb-encyclopedia.zip');
+  saver('getBin', 'binProg', 'binTxt', 'kinderweb-update.bin', 'kinderweb-update.bin');
+  const c = document.getElementById('checks');
+  if (!window.isSecureContext) c.innerHTML = '<div class="bad">This page isn\'t open over https, so the browser won\'t let it flash. Open the https address instead.</div>';
+  else if (!('serial' in navigator)) c.innerHTML = '<div class="bad">This browser can\'t flash devices. Use Chrome or Edge on a computer (not a phone or tablet).</div>';
+</script>
+</body>
+</html>

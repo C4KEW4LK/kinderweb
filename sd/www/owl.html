@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Morning Owl · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #e9e2d0; }
+  .paper { max-width: 900px; margin: 16px auto; background: #fbf8ef; padding: 22px 26px 30px; box-shadow: 0 6px 20px rgba(0,0,0,.15); font-family: Georgia, "Times New Roman", serif; color: #222; }
+  .mast { text-align: center; border-bottom: 4px double #222; padding-bottom: 8px; }
+  .mast h1 { font-size: clamp(36px, 8vw, 64px); margin: 0; font-family: "Old English Text MT", Georgia, serif; letter-spacing: 1px; }
+  .meta { display: flex; justify-content: space-between; border-bottom: 1px solid #222; padding: 4px 0; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  .head { font-size: clamp(26px, 5vw, 40px); font-weight: 900; line-height: 1.1; margin: 16px 0 6px; }
+  .deck { font-style: italic; font-size: 18px; color: #555; margin-bottom: 14px; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .cols .col + .col { border-left: 1px solid #ccc; padding-left: 26px; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; gap: 0; } .cols .col + .col { border-left: 0; padding-left: 0; } }
+  .more { font-family: var(--font); font-weight: 800; font-size: 14px; color: #a3471b; }
+  .tagline { font-style: italic; font-size: 18px; margin-top: 2px; }
+  .story { break-inside: avoid; margin-bottom: 18px; }
+  .story h3 { font-size: 21px; margin: 0 0 4px; border-top: 2px solid #222; padding-top: 6px; }
+  .story p { font-size: 17px; line-height: 1.5; margin: 0; }
+  .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: #a3471b; font-family: var(--font); font-weight: 800; }
+  .art img { width: 100%; border: 1px solid #ccc; margin-top: 6px; background: #fff; }
+  .magline { background: #e8f4ff; border-radius: 6px; padding: 8px; font-family: var(--font); font-weight: 900; font-size: 22px; letter-spacing: 2px; }
+</style>
+</head>
+<body data-page="owl">
+<div class="paper" id="paper"></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/owlfacts.js"></script>
+<script src="assets/owlnews.js"></script>
+<script>
+const JOKES = [
+ ['What do you call a sleeping dinosaur?', 'A dino-snore!'], ['Why did the cookie go to the doctor?', 'It felt crummy.'],
+ ['What do you call a bear with no teeth?', 'A gummy bear!'], ['Why can\'t you trust an atom?', 'They make up everything.'],
+ ['What did the ocean say to the beach?', 'Nothing, it just waved.'], ['Why do owls stay up so late?', 'They give a hoot about the stars!'],
+ ['What do you call a fish with no eyes?', 'A fsh.'], ['How does the Moon cut his hair?', 'Eclipse it.'],
+ ['What do clouds wear under their clothes?', 'Thunderwear.'], ['Why are fish so smart?', 'They live in schools.'],
+ ['What\'s orange and sounds like a parrot?', 'A carrot.'], ['Why did the music teacher need a ladder?', 'To reach the high notes.'],
+ ['What do you call a cow in an earthquake?', 'A milkshake.'], ['Why did the bicycle fall over?', 'It was two-tired.'],
+ ['What kind of tree fits in your hand?', 'A palm tree.'], ['Why do bees have sticky hair?', 'They use honeycombs.'],
+ ['What did one plate say to the other?', 'Dinner is on me!'], ['What do you call an alligator in a vest?', 'An investigator.'],
+];
+const WEATHER = [
+ ['☀️', 'Sunny with a chance of happy squirrels', 'Perfect weather for a picnic.'], ['🌧️', 'Rainy, with puddles worth jumping in', 'Wear your boots!'],
+ ['⛅', 'Fluffy clouds shaped like animals', 'Look up: experts report one looks just like a llama.'], ['🌬️', 'Windy! Hold onto your hats', 'Great kite weather.'],
+ ['❄️', 'Chilly, with frosty sparkles', 'Hot cocoa strongly recommended.'], ['🌈', 'Showers, then rainbows', 'Rainbow-spotting conditions excellent.'],
+ ['🌫️', 'Foggy and mysterious', 'Owls report excellent hooting conditions.'],
+];
+// Each month: [story, catalog id of a page to find out more on].
+const HISTORY = {
+ 0: ['In January 1610, Galileo spotted four moons going around Jupiter with his telescope.', 'solar'],
+ 1: ['In February 1930, a 24-year-old named Clyde Tombaugh discovered Pluto.', 'solar'],
+ 2: ['In March 1876, Alexander Graham Bell made the first telephone call.', 'museum-inventions'],
+ 3: ['In April 1961, Yuri Gagarin became the first person to travel into space.', 'sky'],
+ 4: ['In May 1953, Tenzing Norgay and Edmund Hillary first reached the top of Mount Everest.', 'globe'],
+ 5: ['In June 1963, Valentina Tereshkova became the first woman in space.', 'sky'],
+ 6: ['In July 1969, astronauts first walked on the Moon.', 'sky'],
+ 7: ['In August 2012, the rover Curiosity landed on Mars.', 'solar'],
+ 8: ['In September 1928, Alexander Fleming discovered penicillin, a medicine that fights germs.', 'microscope'],
+ 9: ['In October 1957, Sputnik became the first satellite to orbit Earth.', 'sky'],
+ 10: ['In November 1922, explorers opened the tomb of the Egyptian king Tutankhamun.', 'museum-history'],
+ 11: ['In December 1903, the Wright brothers made the first powered aeroplane flight.', 'museum-inventions'],
+};
+(async () => {
+  const me = await KN.ready;
+  const day = me.day || KN.today();
+  const r = KN.rng(day * 31 + 5);
+  const pick = (a) => a[Math.floor(r() * a.length)];
+  const s = await KN.api('/api/stats').catch(() => null) || { today: {}, yesterday: {}, kids: 0, pets: 0, popped: 0, sheets: 0, magnetLine: '' };
+  const y = s.yesterday || {}, t = s.today || {};
+  const name = (id) => { const k = KN.kidById(id); return k ? k.name : 'a mystery artist'; };
+  const date = new Date();
+  const head = KN_OWL.headline(s, day);
+  const w = pick(WEATHER), joke = pick(JOKES), [fact, factSite] = KN_OWL.fact(day);
+  const art = s.newest;
+  const n = (k, word) => `${k || 0} ${word}${k === 1 ? '' : 's'}`;  // 1 pet, 2 pets
+  // A link to a page to find out more, if there is one and this kid may visit it.
+  const more = (id) => {
+    const site = KN_CATALOG.sites.find((x) => x.id === id);
+    return site && KN.allowed(site) ? `<p><a class="more" href="${site.u}">Find out more: ${site.i} ${KN.esc(site.t)} →</a></p>` : '';
+  };
+  document.getElementById('paper').innerHTML = `
+    <div class="mast"><div class="kicker">Today’s news from around kinderweb</div><h1>The Morning Owl <span class="egg" data-egg="0">🪶</span></h1><div class="tagline">Always a hoot!</div></div>
+    <div class="meta"><span>${date.toLocaleDateString([], { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</span><span>Edition #${((day % 10000) + 10000) % 10000}</span><span>Price: one feather</span></div>
+    <div class="head">${KN.esc(head[1])}</div><div class="deck">${KN.esc(head[2])}</div>
+    <div class="cols">
+      <div class="col">
+        <div class="story"><span class="kicker">Amazing But True</span><h3>Fact Of The Day</h3><p>${KN.esc(fact)}</p>${more(factSite)}</div>
+        <div class="story"><span class="kicker">This month in history</span><h3>Way Back When</h3><p>${KN.esc(HISTORY[date.getMonth()][0])}</p>${more(HISTORY[date.getMonth()][1])}</div>
+        <div class="story"><span class="kicker">Giggles</span><h3>Joke Of The Day</h3><p>${KN.esc(joke[0])}</p><p><button class="btn alt" style="margin-top:6px" onclick="this.outerHTML='<b>${KN.esc(joke[1]).replace(/'/g, '&#39;')}</b>'">Tell me!</button></p></div>
+        <div class="story"><span class="kicker">The Wishing Well</span><h3>Today's Three Corners</h3><p>${KN.well(day).map((p) => `<a href="${p.u}">${p.i} ${KN.esc(p.t)}</a>`).join(' · ')}</p></div>
+      </div>
+      <div class="col">
+        <div class="story"><span class="kicker">Weather</span><h3>${w[0]} ${w[1]}</h3><p>${w[2]}</p></div>
+        <div class="story"><span class="kicker">Today so far</span><h3>kinderweb By The Numbers</h3><p>
+          ${n(t.notes, 'note')} pinned, ${n(t.adopts, 'pet')} adopted, ${n(t.made, 'thing')} made and ${n(t.pops, 'bubble')} popped today.
+          ${n(s.kids, 'kid')} ${s.kids === 1 ? 'lives' : 'live'} here, looking after ${n(s.pets, 'pixel pet')}${s.kids === 1 ? '' : ' between them'}.</p></div>
+        <div class="story"><span class="kicker">Door Watch</span><h3>The Magnet Door Says...</h3>
+          ${s.magnetLine ? `<p class="magline">${KN.esc(s.magnetLine)}</p><p>Spotted on the Magnet Door this morning.</p>` : '<p>The top of the Magnet Door is empty! Who will write the first message?</p>'}</div>
+        ${art ? `<div class="story art"><span class="kicker">Gallery Corner</span><h3>"${KN.esc(art.title)}"</h3><p>A new ${KN.esc(art.kind)} by ${KN.esc(name(art.owner))}.</p>
+          ${art.ext === 'png' ? `<img src="gallery/${art.id}.png" alt="">` : ''}</div>` : ''}
+      </div>
+    </div>`;
+  KN.wireEggs(document.getElementById('paper'));
+})();
+</script>
+</body>
+</html>

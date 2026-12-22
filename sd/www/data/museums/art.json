@@ -1,0 +1,129 @@
+{
+ "title": "Art Museum",
+ "icon": "🖼️",
+ "tagline": "Kinds of art from all over the world.",
+ "theme": {
+  "bg": "#fbf3ff",
+  "card": "#ffffff",
+  "ink": "#2b2140",
+  "accent": "#b24cd6"
+ },
+ "exhibits": [
+  {
+   "i": "🦬",
+   "t": "Cave Art",
+   "s": "The oldest pictures",
+   "x": "Long ago, people painted bison, horses and handprints on cave walls. They blew paint through hollow bones to make outlines of their hands.",
+   "f": "The colours came from earth, charcoal and crushed minerals.",
+   "see": "cave",
+   "img": {
+    "u": "data/museums/img/art-cave.webp",
+    "t": "Handprints in the Cave of the Hands, Argentina, made more than 9,000 years ago"
+   }
+  },
+  {
+   "i": "🧩",
+   "t": "Mosaics",
+   "s": "Pictures from tiny pieces",
+   "x": "A mosaic is a picture made from lots of small pieces of stone, glass or tile. The Romans covered floors with mosaics of animals, gods and sea creatures.",
+   "f": "Some Roman mosaics used over a million pieces.",
+   "img": {
+    "u": "data/photos/art-mosaic.webp",
+    "t": "A partridge in a Roman floor mosaic",
+    "spots": [
+     [
+      "Tiny pieces",
+      0.2,
+      0.1,
+      "Every little square is a piece of stone, called a tessera. Zoom in to see them."
+     ],
+     [
+      "Partridge",
+      0.45,
+      0.5,
+      "Stones in greens, greys and browns, laid in curving rows, make the shape and feathers of the bird."
+     ],
+     [
+      "Plants",
+      0.71,
+      0.6,
+      "Thin lines of green stones make the leaves."
+     ],
+     [
+      "Border",
+      0.11,
+      0.6,
+      "A ring of red and black stones frames the picture."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌅",
+   "t": "Impressionism",
+   "s": "Painting light",
+   "x": "Impressionist painters like Claude Monet painted outdoors, quickly, to catch how light changes. Up close their pictures look like dabs of colour, but step back and you see a pond, a garden or a sunset.",
+   "f": "Monet painted the water lilies in his garden around 250 times.",
+   "see": "painting",
+   "img": {
+    "u": "data/museums/img/art-impressionism.webp",
+    "t": "\"Impression, Sunrise\" by Claude Monet, 1872"
+   }
+  },
+  {
+   "i": "🌀",
+   "t": "Dots and Swirls",
+   "s": "Seeing feelings",
+   "x": "Vincent van Gogh used thick swirly brushstrokes and bright colours to show feelings. In \"The Starry Night\" the sky looks alive and whirling.\nOther artists, like Georges Seurat, painted pictures made entirely of tiny dots.",
+   "f": "Van Gogh made about 900 paintings in only about 10 years.",
+   "img": {
+    "u": "data/museums/img/art-swirls.webp",
+    "t": "\"The Starry Night\" by Vincent van Gogh, 1889"
+   }
+  },
+  {
+   "i": "🎭",
+   "t": "Masks",
+   "s": "Art you wear",
+   "x": "People all over the world make masks for festivals, plays and celebrations. Masks can be carved wood, papier-mache, feathers or beads.\nIn Venice, Italy, people wear fancy masks at Carnival.",
+   "f": "Ancient Greek actors wore masks with big mouths that helped their voices carry.",
+   "img": {
+    "u": "data/museums/img/art-mask.webp",
+    "t": "A carnival mask from Venice, Italy"
+   }
+  },
+  {
+   "i": "🟥",
+   "t": "Shapes and Colours",
+   "s": "Abstract art",
+   "x": "Abstract art does not try to look like a real thing. Artists like Wassily Kandinsky and Piet Mondrian used shapes, lines and colours the way musicians use notes.",
+   "f": "Kandinsky said he could \"hear\" colours, and he named paintings after music.",
+   "img": {
+    "u": "data/museums/img/art-abstract.webp",
+    "t": "\"Composition VIII\" by Wassily Kandinsky, 1923"
+   }
+  },
+  {
+   "i": "🗿",
+   "t": "Sculpture",
+   "s": "Art in 3D",
+   "x": "Sculptures are carved, moulded or built. The giant moai statues on Easter Island were carved from volcanic rock. Michelangelo carved his famous David from a single block of marble.",
+   "f": "Some moai are taller than a two-storey house.",
+   "img": {
+    "u": "data/museums/img/art-sculpture.webp",
+    "t": "Moai statues on Easter Island (Rapa Nui)"
+   }
+  },
+  {
+   "i": "🖍️",
+   "t": "Your Turn!",
+   "s": "Every kid is an artist",
+   "x": "Art is for everyone. Try painting in the Paint Pad studio, or make a comic or a flipbook. You might invent a whole new style!",
+   "f": "Pablo Picasso said every child is an artist.",
+   "go": {
+    "u": "paint.html",
+    "t": "🖌️ Open Paint Pad"
+   }
+  }
+ ]
+}

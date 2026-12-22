@@ -1,0 +1,231 @@
+{
+ "title": "Global Kitchen",
+ "icon": "🍱",
+ "tagline": "Pull up a chair. What is for dinner around the world tonight?",
+ "theme": {
+  "bg": "#fff1e0",
+  "card": "#ffffff",
+  "ink": "#3a2618",
+  "accent": "#e0572b"
+ },
+ "exhibits": [
+  {
+   "i": "🍱",
+   "t": "Japan",
+   "s": "Bento box",
+   "x": "A bento is a packed lunch in a box with little sections: rice, fish or chicken, pickles and vegetables. Some parents make \"kyaraben\", bentos shaped like cute characters.",
+   "f": "Onigiri, rice balls wrapped in seaweed, are a favourite bento snack.",
+   "img": {
+    "u": "data/photos/food-japan.webp",
+    "t": "A bento box",
+    "spots": [
+     [
+      "Rice",
+      0.3,
+      0.68,
+      "Rice fills the biggest part of the box."
+     ],
+     [
+      "Fish",
+      0.6,
+      0.27,
+      "A piece of grilled fish."
+     ],
+     [
+      "Pickles",
+      0.85,
+      0.75,
+      "Colourful pickled vegetables."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌮",
+   "t": "Mexico",
+   "s": "Tacos",
+   "x": "Tacos are soft or crispy corn tortillas filled with meat, beans, cheese, salsa and lime. Corn has been grown in Mexico for about 9,000 years.",
+   "f": "Tortillas are made from corn that has been soaked in limewater, which makes it more nutritious.",
+   "img": {
+    "u": "data/photos/food-mexico.webp",
+    "t": "Tacos in Mexico",
+    "spots": [
+     [
+      "Tortilla",
+      0.85,
+      0.65,
+      "A soft, flat corn bread wrapped round the filling."
+     ],
+     [
+      "Lime",
+      0.3,
+      0.78,
+      "A squeeze of lime makes it zingy."
+     ],
+     [
+      "Salsa",
+      0.1,
+      0.07,
+      "Salsa: a spicy sauce."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🍛",
+   "t": "India",
+   "s": "Dal and roti",
+   "x": "Many lunches in India include dal, a stew made from lentils and spices, scooped up with a flatbread called roti. In Mumbai, people called dabbawalas deliver hundreds of thousands of home-cooked lunches to offices every day.",
+   "f": "Dabbawalas carry the lunch tins by bicycle, train and on foot, and almost never get one wrong.",
+   "img": {
+    "u": "data/photos/food-india.webp",
+    "t": "Three kinds of lentils, used to make dal",
+    "spots": [
+     [
+      "Red lentils",
+      0.75,
+      0.35,
+      "Red lentils turn soft and golden when they cook."
+     ],
+     [
+      "Green lentils",
+      0.4,
+      0.75,
+      "Green and brown lentils keep their shape better."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🥐",
+   "t": "France",
+   "s": "A school lunch",
+   "x": "In France, school lunch often has several courses: a starter, a main dish, cheese and a dessert. Children sit down together and eat for up to an hour.",
+   "f": "France has more than 1,000 kinds of cheese.",
+   "img": {
+    "u": "data/photos/food-france.webp",
+    "t": "Baguettes in a bakery in Paris",
+    "spots": [
+     [
+      "Baguette",
+      0.5,
+      0.4,
+      "A long, thin loaf with a crispy crust. Lots of French families buy one fresh every day."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🫓",
+   "t": "Ethiopia",
+   "s": "Injera",
+   "x": "Injera is a big, spongy, slightly sour pancake made from a tiny grain called teff. Stews are served on top, and everyone tears off pieces of injera to scoop them up. No forks needed!",
+   "f": "Teff grains are so small that about 150 of them weigh the same as one grain of wheat.",
+   "img": {
+    "u": "data/photos/food-ethiopia.webp",
+    "t": "Injera with eight kinds of stew",
+    "spots": [
+     [
+      "Injera",
+      0.6,
+      0.6,
+      "The big, spongy pancake underneath is the plate and the spoon!"
+     ],
+     [
+      "Rolled injera",
+      0.45,
+      0.85,
+      "Tear off a piece and scoop up the stew."
+     ],
+     [
+      "Salad",
+      0.47,
+      0.33,
+      "A fresh salad in the middle."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🥟",
+   "t": "China",
+   "s": "Dumplings",
+   "x": "Dumplings are little parcels of dough filled with meat or vegetables, then steamed, boiled or fried. Families often make them together for Lunar New Year.",
+   "f": "Some dumplings are folded to look like old gold coins, for good luck.",
+   "img": {
+    "u": "data/photos/food-china.webp",
+    "t": "Dumplings in Taiwan",
+    "spots": [
+     [
+      "Dumplings",
+      0.5,
+      0.55,
+      "Little parcels of dough with filling inside."
+     ],
+     [
+      "Dipping sauce",
+      0.15,
+      0.15,
+      "Soy sauce for dipping."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🍝",
+   "t": "Italy",
+   "s": "Pasta",
+   "x": "Italy has hundreds of pasta shapes: spaghetti (little strings), farfalle (butterflies), and orecchiette (little ears). Each shape holds sauce in a different way.",
+   "f": "Tomatoes came to Italy from the Americas about 500 years ago. Before that there was no tomato sauce!",
+   "img": {
+    "u": "data/photos/food-italy.webp",
+    "t": "Lots of pasta shapes",
+    "spots": [
+     [
+      "Ribbons",
+      0.65,
+      0.3,
+      "Long, flat ribbons, like tagliatelle."
+     ],
+     [
+      "Spaghetti",
+      0.15,
+      0.2,
+      "Spaghetti means \"little strings\"."
+     ],
+     [
+      "Twists",
+      0.6,
+      0.85,
+      "Short shapes catch the sauce."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🥪",
+   "t": "Brazil",
+   "s": "Rice and beans",
+   "x": "Arroz e feijao, rice and beans, is eaten almost every day in Brazil. It might come with meat, salad, and farofa, toasted cassava flour that is crunchy.",
+   "f": "Brazil grows more coffee than any other country, and lots of oranges too.",
+   "img": {
+    "u": "data/photos/food-brazil.webp",
+    "t": "Rice and beans in Brazil",
+    "spots": [
+     [
+      "Beans",
+      0.5,
+      0.3,
+      "Beans: full of protein to keep you going."
+     ],
+     [
+      "Rice",
+      0.6,
+      0.45,
+      "Rice, eaten with beans almost every day."
+     ]
+    ]
+   }
+  }
+ ]
+}

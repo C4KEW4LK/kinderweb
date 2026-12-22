@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Pets · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #e9fbf2; }
+  .pens { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+  .pen { background: #fff; border-radius: 22px; padding: 16px; box-shadow: 0 4px 0 #c9eedb; text-align: center; }
+  .pet { font-size: 84px; line-height: 1.1; display: inline-block; cursor: pointer; transition: transform .2s; }
+  .pet.happy { animation: hop 1.4s ease-in-out infinite; }
+  .pet.sad { filter: saturate(.4); transform: rotate(-8deg); }
+  @keyframes hop { 30% { transform: translateY(-12px); } 50% { transform: translateY(0); } }
+  .pet.bounce { animation: spin .6s; }
+  @keyframes spin { 50% { transform: scale(1.3) rotate(20deg); } }
+  .stat { display: grid; grid-template-columns: 52px 1fr; align-items: center; gap: 8px; margin: 6px 0; font-weight: 800; font-size: 14px; text-align: left; }
+  .bar { height: 12px; background: #eef2f0; border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; transition: width .4s; }
+  .say { min-height: 1.4em; color: var(--soft); font-style: italic; }
+  .dex { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 10px; }
+  .dex span { font-size: 30px; text-align: center; background: #fff; border-radius: 12px; padding: 4px; }
+  .dex span i { font-style: normal; }
+  .dex span.no i { filter: brightness(0) opacity(.25); }
+  .learn { margin-top: 10px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; }
+  .learn span { color: var(--soft); font-weight: 700; }
+  .learn a { background: #e7f3ff; color: #2a6db0; border-radius: 10px; padding: 4px 10px; text-decoration: none; font-weight: 800; }
+  @media (max-width: 520px) { .dex { grid-template-columns: repeat(4, 1fr); } }
+</style>
+</head>
+<body data-page="pets">
+<div class="wrap">
+  <h1>🐾 My Pets</h1>
+  <div class="pens" id="pens"></div>
+  <h2 style="margin-top:26px">Pet Finder</h2>
+  <div class="dex" id="dex"></div>
+  <p class="muted" id="dexCount"></p>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const C = KN_CATALOG;
+const LINES = {
+  happy: ['is doing a happy dance!', 'loves you!', 'wants to explore with you.', 'is purring (or something like it).'],
+  okay: ['is a little bit hungry.', 'wants to play soon.', 'is having a quiet moment.'],
+  sad: ['is really hungry!', 'feels lonely. Play with me?', 'needs some attention.'],
+};
+// Pages to read about each animal. Vikidia ones only show if the big encyclopedia is on the card.
+let hasWiki = false, OWN = {};
+const learnReady = Promise.all([
+  fetch('wiki/meta.json').then((r) => (hasWiki = r.ok)).catch(() => {}),
+  fetch('data/encyclopedia.json').then((r) => r.json()).then((l) => l.forEach((a) => (OWN[a.id] = a))).catch(() => {}),
+]);
+function learnLinks(info) {
+  const links = (info.learn || []).map((k) => {
+    if (k.startsWith('w/')) return hasWiki ? `<a href="encyclopedia.html#w/${encodeURIComponent(k.slice(2))}">📚 ${KN.esc(k.slice(2))}</a>` : '';
+    return OWN[k] ? `<a href="encyclopedia.html#${k}">${OWN[k].i} ${KN.esc(OWN[k].t)}</a>` : '';
+  }).filter(Boolean);
+  return links.length ? `<div class="learn"><span>Learn more:</span> ${links.join(' ')}</div>` : '';
+}
+function draw(me) {
+  const pens = document.getElementById('pens');
+  if (!me.pets.length) {
+    pens.innerHTML = '<div class="card center" style="grid-column:1/-1"><div style="font-size:60px">🥚</div><h2>No pets yet!</h2><p>Pets hide all over kinderweb. When one peeks out at you, tap it quickly.</p></div>';
+  } else {
+    pens.innerHTML = me.pets.map((p) => {
+      const info = C.pets[p.kind], m = KN.petMood(p, me.now || undefined);
+      const line = LINES[m.face][(p.kind + Math.floor(Date.now() / 60000)) % LINES[m.face].length];
+      return `<div class="pen" data-k="${p.kind}">
+        <div class="pet ${m.face}" title="Pat me!">${info.e}</div>
+        <h2>${KN.esc(p.name || info.n)}</h2>
+        <div class="say">${KN.esc(p.name || info.n)} ${line}</div>
+        <div class="stat">🍎 Food <div class="bar"><i style="width:${m.food}%;background:var(--mint)"></i></div></div>
+        <div class="stat">⚽ Fun <div class="bar"><i style="width:${m.fun}%;background:var(--sky)"></i></div></div>
+        <div class="row" style="justify-content:center;margin-top:8px">
+          <button class="btn mint" data-op="feed">🍎 Feed</button><button class="btn sky" data-op="play">⚽ Play</button><button class="btn alt" data-op="name">✏️</button>
+        </div>
+        <div class="muted" style="font-size:13px;margin-top:6px">Favourite food: ${KN.esc(info.likes)}</div>${learnLinks(info)}</div>`;
+    }).join('');
+  }
+  document.getElementById('dex').innerHTML = C.pets.map((p, i) => `<span class="${me.pets.some((q) => q.kind === i) ? '' : 'no'}" title="${me.pets.some((q) => q.kind === i) ? p.n : '???'}"><i>${p.e}</i></span>`).join('');
+  document.getElementById('dexCount').textContent = `${me.pets.length} of ${C.pets.length} pets found.`;
+}
+document.getElementById('pens').onclick = async (e) => {
+  const pen = e.target.closest('.pen'); if (!pen) return;
+  const kind = +pen.dataset.k;
+  if (e.target.closest('.pet')) { const p = e.target.closest('.pet'); p.classList.remove('bounce'); void p.offsetWidth; p.classList.add('bounce'); return; }
+  const b = e.target.closest('button'); if (!b) return;
+  const op = b.dataset.op;
+  if (op === 'name') {
+    const pet = KN.me.pets.find((p) => p.kind === kind);
+    const name = await KN.dialog(`<div class="big">${C.pets[kind].e}</div><h2>New name</h2><input type="text" maxlength="16" value="${KN.esc(pet.name)}" style="width:100%;text-align:center">`, [{ t: 'Cancel', cls: 'alt', v: null }, { t: 'OK', v: 'input' }]);
+    if (name === null) return;
+    const clean = name.trim().slice(0, 16);
+    try {
+      await KN.api('/api/pet', { op, kind, name: clean });
+      KN.toast(`${C.pets[kind].e} Now called ${clean || C.pets[kind].n}!`);
+    } catch (err) {
+      KN.toast(err.status === 401 ? 'You were logged out. Log in and try again.' : 'Could not save the name. Try again.');
+      return;
+    }
+  } else {
+    try {
+      await KN.api('/api/pet', { op, kind });
+      KN.toast(op === 'feed' ? `${C.pets[kind].e} Yum! ${C.pets[kind].likes}!` : `${C.pets[kind].e} Wheee!`);
+    } catch (err) {
+      KN.toast(err.status === 401 ? 'You were logged out. Log in and try again.' : 'That did not work. Try again.');
+      return;
+    }
+  }
+  draw(await KN.refresh());
+};
+KN.ready.then(async (me) => { draw(me); await learnReady; draw(KN.me); });
+KN.onMe(draw);
+</script>
+</body>
+</html>

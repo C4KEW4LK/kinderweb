@@ -1,0 +1,256 @@
+{
+ "title": "History Museum",
+ "icon": "🏺",
+ "tagline": "Meet the people who came before us.",
+ "theme": {
+  "bg": "#efe6d8",
+  "card": "#fffdf8",
+  "ink": "#2e2a24",
+  "accent": "#8a5a2b"
+ },
+ "egg": 7,
+ "eggAt": 4,
+ "exhibits": [
+  {
+   "i": "🔥",
+   "t": "Stone Age",
+   "s": "Over 2 million years ago",
+   "x": "The first people made tools from stone, bone and wood. They learned to control fire for warmth, light and cooking.\nThey painted animals on cave walls with colours made from crushed rocks and charcoal.",
+   "f": "Some cave paintings in France and Spain are more than 30,000 years old.",
+   "see": "cave",
+   "img": {
+    "u": "data/photos/hist-stone-age.webp",
+    "t": "A drawing of a stone hand axe, made by early people",
+    "spots": [
+     [
+      "Chipped flakes",
+      0.5,
+      0.4,
+      "It was shaped by knocking flakes off a stone with another stone."
+     ],
+     [
+      "Sharp edge",
+      0.25,
+      0.65,
+      "The sharp edge could cut meat, wood and animal skins."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌾",
+   "t": "The First Farmers",
+   "s": "About 12,000 years ago",
+   "x": "People learned to plant seeds and keep animals like goats and sheep. Instead of moving around, they built villages.\nFarming meant more food, so villages grew into towns and then cities.",
+   "f": "Wheat, barley and lentils were some of the very first crops.",
+   "img": {
+    "u": "data/photos/hist-farmers.webp",
+    "t": "Farmers bringing in the harvest, painted on an Egyptian tomb wall about 3,200 years ago",
+    "spots": [
+     [
+      "Harvesting",
+      0.56,
+      0.5,
+      "This farmer pulls up flax plants by hand. Flax was made into linen cloth, like the white clothes they are wearing."
+     ],
+     [
+      "Helping",
+      0.27,
+      0.45,
+      "Whole families worked in the fields together at harvest time."
+     ],
+     [
+      "The crop",
+      0.86,
+      0.6,
+      "Rows of flax still growing, waiting to be picked."
+     ],
+     [
+      "Picture writing",
+      0.69,
+      0.3,
+      "Egyptian picture writing, called hieroglyphs, names the people in the painting."
+     ],
+     [
+      "Orchard",
+      0.4,
+      0.88,
+      "Farmers also grew date palms and fruit trees."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🔺",
+   "t": "Ancient Egypt",
+   "s": "Pyramids by the Nile",
+   "x": "The ancient Egyptians lived beside the River Nile. They built enormous pyramids as tombs for their kings, called pharaohs.\nThey wrote with picture-symbols called hieroglyphs and made paper from a reed called papyrus.",
+   "f": "The Great Pyramid of Giza was the tallest building in the world for almost 4,000 years.",
+   "see": "pyramid",
+   "img": {
+    "u": "data/photos/hist-egypt.webp",
+    "t": "The pyramids of Giza, Egypt",
+    "spots": [
+     [
+      "Big pyramids",
+      0.49,
+      0.25,
+      "Tombs for kings, built about 4,500 years ago."
+     ],
+     [
+      "Small pyramids",
+      0.25,
+      0.65,
+      "Smaller pyramids were built for queens."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🏛️",
+   "t": "Ancient Greece",
+   "s": "Ideas that still matter",
+   "x": "The ancient Greeks held the first Olympic Games, wrote plays and asked big questions about the world. In Athens, citizens voted on decisions, an early kind of democracy.\nThey built temples with tall stone columns.",
+   "f": "The first recorded Olympic Games were held in 776 BCE.",
+   "img": {
+    "u": "data/photos/hist-greece.webp",
+    "t": "The Parthenon in Athens, Greece",
+    "spots": [
+     [
+      "Columns",
+      0.5,
+      0.45,
+      "Rows of tall stone columns hold up the roof."
+     ],
+     [
+      "Ruins",
+      0.4,
+      0.8,
+      "Broken stones lie all around: it is about 2,500 years old."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🏰",
+   "t": "Castles and Knights",
+   "s": "The Middle Ages",
+   "x": "In Europe about 1,000 years ago, lords built stone castles with thick walls, towers and moats.\nKnights wore armour and rode horses. Most people were farmers who worked the land around the castle.",
+   "f": "Castle toilets often emptied straight out of the wall into the moat. Yuck!",
+   "see": "castle",
+   "img": {
+    "u": "data/photos/hist-castles.webp",
+    "t": "The Alcázar of Segovia, a castle in Spain",
+    "spots": [
+     [
+      "Tower",
+      0.75,
+      0.2,
+      "Tall towers let guards see enemies coming from far away."
+     ],
+     [
+      "Thick walls",
+      0.4,
+      0.45,
+      "Thick stone walls kept the people inside safe."
+     ],
+     [
+      "Cliff",
+      0.6,
+      0.65,
+      "Built on a cliff, so it was very hard to attack."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🧭",
+   "t": "Explorers",
+   "s": "Crossing the oceans",
+   "x": "Sailors used the stars, compasses and maps to cross huge oceans. Polynesian navigators sailed across the Pacific using waves, winds and stars, without any instruments.\nTrade between faraway places spread foods, ideas and inventions.",
+   "f": "Polynesian voyagers reached Hawaii, New Zealand and Easter Island hundreds of years before Europeans did.",
+   "img": {
+    "u": "data/photos/hist-explorers.webp",
+    "t": "Hōkūleʻa, a Polynesian voyaging canoe",
+    "spots": [
+     [
+      "Sails",
+      0.6,
+      0.3,
+      "Big sails catch the wind."
+     ],
+     [
+      "Two hulls",
+      0.5,
+      0.88,
+      "Two hulls side by side keep the canoe steady on big waves."
+     ],
+     [
+      "Crew",
+      0.35,
+      0.75,
+      "The crew steer by the stars, waves and birds, without maps or compasses."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🏭",
+   "t": "Machines Arrive",
+   "s": "The Industrial Revolution",
+   "x": "About 250 years ago, people invented machines powered by steam. Factories could make cloth, tools and toys much faster than by hand.\nTrains and steamships carried people and goods farther than ever.",
+   "f": "The first public steam railway opened in England in 1825.",
+   "see": "invention",
+   "img": {
+    "u": "data/photos/hist-machines.webp",
+    "t": "A factory full of steam-powered looms in 1835",
+    "spots": [
+     [
+      "Loom",
+      0.4,
+      0.7,
+      "A loom weaves threads into cloth. Steam engines made them run all day."
+     ],
+     [
+      "Workers",
+      0.5,
+      0.55,
+      "People, even children, worked long hours in the factories."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🚀",
+   "t": "Into Space",
+   "s": "The 20th century",
+   "x": "In 1957 the first satellite, Sputnik, orbited Earth. In 1961 Yuri Gagarin became the first person in space.\nIn 1969 Neil Armstrong and Buzz Aldrin walked on the Moon.",
+   "f": "The footprints left on the Moon could last for millions of years because there is no wind to blow them away.",
+   "see": "moon",
+   "img": {
+    "u": "data/photos/hist-space.webp",
+    "t": "Buzz Aldrin on the Moon, photographed by Neil Armstrong in 1969",
+    "spots": [
+     [
+      "Astronaut",
+      0.52,
+      0.36,
+      "Buzz Aldrin in his spacesuit, which kept him alive with air to breathe."
+     ],
+     [
+      "Footprints",
+      0.3,
+      0.85,
+      "Footprints in the Moon dust."
+     ],
+     [
+      "Reflection",
+      0.53,
+      0.12,
+      "Look closely at the visor: you can see Neil Armstrong taking the photo!"
+     ]
+    ]
+   }
+  }
+ ]
+}

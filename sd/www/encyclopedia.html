@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encyclopedia · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fdf6e3; --fs: 1; }
+  a { color: inherit; }
+  /* ---------- bar: home, search, topics, surprise ---------- */
+  .ebar { position: sticky; top: var(--top, 58px); z-index: 40; background: rgba(253,246,227,.95); backdrop-filter: blur(6px); border-bottom: 2px solid var(--line); }
+  .ebar .in { max-width: 1180px; margin: 0 auto; display: flex; gap: 8px; align-items: center; padding: 8px 14px; }
+  .ebar .logo { font-weight: 900; font-size: 19px; text-decoration: none; white-space: nowrap; }
+  .ebar .btn { padding: 8px 12px; white-space: nowrap; }
+  .sbox { position: relative; flex: 1; min-width: 0; }
+  .sbox input { width: 100%; box-sizing: border-box; border-radius: 99px; padding: 10px 16px; font-size: 17px; }
+  .drop { position: absolute; left: 0; right: 0; top: calc(100% + 6px); background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.18); overflow: hidden; z-index: 60; }
+  .drop:empty { display: none; }
+  .drop a { display: flex; gap: 10px; align-items: center; padding: 8px 12px; text-decoration: none; }
+  .drop a.sel, .drop a:hover { background: #fff1cc; }
+  .drop .th { flex: none; width: 44px; height: 44px; border-radius: 10px; object-fit: cover; background: #f6ead0; display: grid; place-items: center; font-size: 24px; }
+  .drop b { display: block; }
+  .drop small { display: block; color: var(--soft); font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .drop .more { justify-content: center; font-weight: 800; color: #c06c00; }
+  @media (max-width: 640px) { .ebar .logo .t, .ebar .btn .t { display: none; } }
+
+  .page { max-width: 1180px; margin: 0 auto; padding: 16px 14px 40px; }
+  h2.sec { font-size: 24px; margin: 26px 0 10px; }
+  h2.sec .act { float: right; font-size: 15px; }
+
+  /* ---------- home ---------- */
+  .hero { text-align: center; padding: 18px 10px 8px; }
+  .hero h1 { font-size: clamp(30px, 6vw, 46px); margin: 0; }
+  .hero p { color: var(--soft); font-size: 18px; margin: 6px 0 14px; }
+  .hero .sbox { max-width: 620px; margin: 0 auto; }
+  .hero .sbox input { padding: 15px 22px; font-size: 20px; border-width: 3px; }
+  .today { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 4px 0 var(--line); text-decoration: none; }
+  .today .pic { min-height: 240px; background: #f6ead0 center/cover no-repeat; }
+  .today .txt { padding: 22px; }
+  .today .lab { display: inline-block; background: var(--learn); color: #fff; font-weight: 800; border-radius: 99px; padding: 3px 12px; font-size: 14px; }
+  .today h3 { font-size: 32px; margin: 10px 0 6px; }
+  .today p { font-size: 18px; line-height: 1.5; margin: 0 0 12px; }
+  @media (max-width: 700px) { .today { grid-template-columns: 1fr; } .today .pic { min-height: 180px; } }
+  .starts { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
+  .starts a { background: #fff; border-radius: 16px; padding: 10px 6px; text-align: center; text-decoration: none; font-weight: 800; box-shadow: 0 3px 0 var(--line); }
+  .starts a span { display: block; font-size: 34px; }
+  .starts a:hover, .cards a:hover, .topics a:hover { transform: translateY(-2px); }
+  .topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+  .topics a { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 10px 12px; text-decoration: none; font-weight: 800; box-shadow: 0 3px 0 var(--line); transition: transform .12s; }
+  .topics a span { font-size: 28px; }
+  .topics a small { display: block; color: var(--soft); font-weight: 600; font-size: 13px; }
+  .az { display: flex; flex-wrap: wrap; gap: 6px; }
+  .az a { min-width: 38px; height: 38px; display: grid; place-items: center; border-radius: 10px; background: #fff; text-decoration: none; font-weight: 900; box-shadow: 0 2px 0 var(--line); }
+  .az a.cur { background: var(--learn); color: #fff; }
+  .trailchips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .trailchips a { background: #fff; border-radius: 99px; padding: 6px 12px; text-decoration: none; font-weight: 700; box-shadow: 0 2px 0 var(--line); }
+  .credit { margin-top: 34px; font-size: 13px; color: var(--soft); text-align: center; }
+
+  /* ---------- picture cards ---------- */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+  .cards a { display: flex; flex-direction: column; background: #fff; border-radius: 18px; overflow: hidden; text-decoration: none; box-shadow: 0 3px 0 var(--line); transition: transform .12s; }
+  .cards .th { height: 120px; width: 100%; object-fit: cover; background: #f6ead0; display: grid; place-items: center; font-size: 44px; font-weight: 900; color: #d7b56d; }
+  .cards .tx { padding: 10px 12px 12px; }
+  .cards b { display: block; font-size: 17px; }
+  .cards small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; color: var(--soft); font-size: 14px; line-height: 1.35; margin-top: 3px; }
+  .showmore { display: block; margin: 16px auto 0; }
+
+  /* ---------- reading ---------- */
+  .reader { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 22px; align-items: start; }
+  @media (max-width: 1000px) { .reader { grid-template-columns: minmax(0, 1fr); } .toc-side { display: none; } }
+  article { background: #fff; border-radius: 24px; padding: 24px clamp(16px, 4vw, 40px) 30px; box-shadow: 0 4px 0 var(--line); min-width: 0; }
+  .crumbs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .tag { display: inline-block; background: #e7f3ff; color: #2a6db0; border-radius: 99px; padding: 3px 11px; font-size: 14px; font-weight: 800; text-decoration: none; }
+  .tag.t { background: #fff1cc; color: #8a5a00; }
+  article h1 { font-size: calc(40px * var(--fs)); margin: 4px 0 8px; line-height: 1.15; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tools button { border: 2px solid var(--line); background: #fffaf0; border-radius: 99px; padding: 5px 12px; font: inherit; font-weight: 800; cursor: pointer; }
+  .tools button.on { background: var(--learn); color: #fff; border-color: var(--learn); }
+  .toc-in { display: none; background: #fffaf0; border-radius: 14px; padding: 6px 12px; margin-bottom: 12px; }
+  @media (max-width: 1000px) { .toc-in { display: block; } }
+  .toc-in summary { font-weight: 800; cursor: pointer; padding: 4px 0; }
+  .toc-side { position: sticky; top: calc(var(--top, 58px) + 70px); background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 3px 0 var(--line); max-height: calc(100vh - var(--top, 58px) - 90px); overflow: auto; }
+  .toc-side h4 { margin: 2px 6px 6px; }
+  .toc button { display: block; width: 100%; text-align: left; border: 0; background: none; font: inherit; font-weight: 700; padding: 5px 8px; border-radius: 10px; cursor: pointer; color: var(--ink); }
+  .toc button.h3 { padding-left: 22px; font-weight: 600; font-size: 14px; }
+  .toc button:hover, .toc button.cur { background: #fff1cc; }
+  .lead-ic { font-size: 88px; line-height: 1; }
+  .own p { font-size: calc(21px * var(--fs)); line-height: 1.7; }
+  .own p a, .wiki a { color: #c06c00; font-weight: 800; text-decoration-thickness: 3px; text-decoration-color: #ffd27a; }
+  .wiki { font-size: calc(19px * var(--fs)); line-height: 1.7; overflow-wrap: anywhere; }
+  .wiki::after { content: ''; display: block; clear: both; }
+  .wiki p, .wiki li, .wiki dd { font-size: 1em; }
+  .wiki h2 { font-size: 1.45em; margin: 1.3em 0 .4em; border-bottom: 3px solid #f3e6c7; padding-bottom: 4px; clear: both; scroll-margin-top: 140px; }
+  .wiki h3 { font-size: 1.2em; margin: 1em 0 .3em; scroll-margin-top: 140px; }
+  .wiki img { max-width: 100%; height: auto; border-radius: 8px; vertical-align: middle; }
+  .wiki figure { float: right; clear: right; max-width: min(320px, 45%); margin: 4px 0 14px 18px; background: #fdf6e3; border-radius: 14px; padding: 8px; }
+  .wiki figcaption { font-size: 15px; line-height: 1.4; color: var(--soft); margin-top: 4px; }
+  .wiki table { display: block; overflow-x: auto; max-width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 16px; }
+  .wiki td, .wiki th { border: 1px solid #f0e2c0; padding: 4px 8px; vertical-align: top; }
+  .wiki .w-infobox { float: right; clear: right; max-width: min(320px, 45%); margin: 0 0 14px 18px; background: #fdf6e3; }
+  .wiki .w-gallery { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+  .wiki .w-gallery li { width: 160px; }
+  .wiki dl dd { margin-left: 0; color: var(--soft); }
+  .wiki .w-src { clear: both; margin-top: 28px; padding-top: 10px; border-top: 2px dashed #f0e2c0; font-size: 13px; color: var(--soft); line-height: 1.45; }
+  .wiki .w-pics { margin-top: 8px; }
+  .wiki .w-pics summary { cursor: pointer; font-weight: 800; }
+  .wiki .w-pics ol { margin: 6px 0 0; padding-left: 22px; }
+  .wiki .w-pics li { overflow-wrap: anywhere; margin-bottom: 3px; }
+  @media (max-width: 700px) { .wiki figure, .wiki .w-infobox { float: none; max-width: 100%; margin: 10px 0; } }
+  .readmore { display: flex; gap: 14px; align-items: center; background: #fff8e6; border-radius: 18px; padding: 12px; text-decoration: none; margin-top: 18px; }
+  .readmore img, .readmore .th { flex: none; width: 92px; height: 92px; border-radius: 14px; object-fit: cover; background: #f6ead0; display: grid; place-items: center; font-size: 40px; }
+  .readmore b { font-size: 18px; color: #c06c00; }
+  .readmore small { display: block; color: var(--soft); font-size: 15px; margin-top: 3px; }
+  .trail { font-size: 14px; color: var(--soft); margin: 0 4px 10px; }
+  .trail a { color: inherit; }
+  .list-note { color: var(--soft); margin: -4px 0 14px; }
+  /* link preview */
+  #pv { position: absolute; z-index: 70; width: 300px; background: #fff; border-radius: 16px; box-shadow: 0 12px 34px rgba(0,0,0,.22); overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .15s; }
+  #pv.on { opacity: 1; }
+  #pv img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  #pv div { padding: 10px 12px 12px; }
+  #pv b { font-size: 17px; }
+  #pv p { margin: 4px 0 0; font-size: 14px; line-height: 1.4; color: var(--soft); }
+</style>
+</head>
+<body data-page="encyclopedia">
+<div class="ebar"><div class="in">
+  <a class="logo" href="#home">📖 <span class="t">Encyclopedia</span></a>
+  <div class="sbox" id="topSearch"><input type="search" placeholder="🔎 Search the encyclopedia" autocomplete="off"><div class="drop"></div></div>
+  <a class="btn alt" href="#browse" id="topicsBtn" hidden>🗂️ <span class="t">Topics</span></a>
+  <button class="btn" id="rand">🎲 <span class="t">Surprise me</span></button>
+</div></div>
+<div class="page" id="view"></div>
+<div id="pv"></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+document.body.dataset.hashInUrl = '1';
+const $ = (s, el = document) => el.querySelector(s);
+const view = $('#view');
+let arts = [], byId = {};
+let wiki = null;            // { meta, t: [titles], r: [[redirect, n]], low: Map(lowercase title -> n) }; only while it is showing
+// The full (Vikidia) encyclopedia only shows for kids a grown-up has allowed it for (caregiver page,
+// "📖 Full encyclopedia"). A link straight to one of its articles (the globe and pets pages have
+// them) still opens it.
+let adv = false, hasWiki = false;
+let cards = null;           // { s: [summary], p: ['xx/n' picture], z: [length] }
+let subj = null, subjOf = null;
+const pages = new Map();
+const trail = JSON.parse(sessionStorage.getItem('kn-trail') || '[]');
+
+// ---------- helpers ----------
+const wKey = (t) => 'w/' + encodeURIComponent(t);
+const esc = (s) => KN.esc(s);
+function wikiNum(title) { if (!wiki) return -1; const n = wiki.low.get(title.toLowerCase()); return n === undefined ? -1 : n; }
+// The matching big-encyclopedia article for a hand-written one: "The Moon" -> Moon, "Pyramids" -> Pyramid, "Butterflies" -> Butterfly.
+function wikiFor(title) {
+  const t = title.replace(/^the /i, '');
+  for (const c of [title, t, t.replace(/ies$/, 'y'), t.replace(/(ch|sh|x|s)es$/, '$1'), t.replace(/oes$/, 'o'), t.replace(/s$/, '')]) { const n = wikiNum(c); if (n >= 0) return n; }
+  return -1;
+}
+const pic = (n) => (cards && cards.p[n] ? `wiki/m/${cards.p[n]}.webp` : '');
+const sum = (n) => (cards && cards.s[n]) || '';
+const initial = (t) => esc((t.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase());
+function titleOf(key) {
+  if (key.startsWith('w/')) return decodeURIComponent(key.slice(2));
+  if (key === 'browse') return 'Topics';
+  if (key === 'home' || !key) return 'Home';
+  if (/^(t|c|az|search)\//.test(key)) return decodeURIComponent(key.slice(key.indexOf('/') + 1));
+  return byId[key] ? byId[key].t : key;
+}
+const TOPIC_ICON = {
+  Geography: '🗺️', History: '🏺', Animals: '🐾', Literature: '📚', Politics: '🏛️', 'Computer science': '💻', Society: '👥', Biography: '👤',
+  Music: '🎵', Film: '🎬', 'Video games': '🎮', Europe: '🇪🇺', Mathematics: '➗', Biology: '🧬', Food: '🍎', Religion: '🕊️', Nintendo: '🕹️',
+  Germany: '🇩🇪', 'United Kingdom': '🇬🇧', 'United States': '🇺🇸', Chronology: '📅', 'Ancient Greece': '🏛️', Astronomy: '🔭', 'Visual arts': '🎨',
+  Sports: '⚽', Internet: '🌐', Bangladesh: '🇧🇩', Africa: '🌍', Mario: '🍄', 'Human body': '🫀', Burundi: '🇧🇮', Netherlands: '🇳🇱', Science: '🔬',
+  France: '🇫🇷', 'Ancient Rome': '🏟️', Technology: '⚙️', 'Pokémon': '⚡', Television: '📺', 'Endangered Species': '🐼', Aviation: '✈️',
+  'Donkey Kong': '🦍', Vehicles: '🚗', Brazil: '🇧🇷', Scotland: '🏰', 'Sierra Leone': '🇸🇱', 'Soviet Union': '☭', Countries: '🌐', England: '🏰',
+  Russia: '🇷🇺', Cities: '🏙️', Italy: '🇮🇹', Medicine: '💊', Asia: '🌏', 'Norse mythology': '⚡', Cameroon: '🇨🇲', China: '🇨🇳', Education: '🎓',
+  Japan: '🇯🇵', 'Animal Crossing': '🍃', Arts: '🎭', Birds: '🐦', Colors: '🌈', Dinosaurs: '🦕', Disney: '🏰', 'Bengali literature': '📖', Law: '⚖️',
+  Canada: '🇨🇦', Chemistry: '⚗️', Electricity: '⚡', India: '🇮🇳', Soccer: '⚽', Childhood: '🧸', Mammals: '🐘', Norway: '🇳🇴', Spain: '🇪🇸', Ukraine: '🇺🇦',
+};
+const topicIcon = (t) => TOPIC_ICON[t] || '📁';
+
+function card(n) {
+  const p = pic(n), t = wiki.t[n];
+  return `<a href="#${wKey(t)}">${p ? `<img class="th" loading="lazy" src="${p}" alt="">` : `<div class="th">${initial(t)}</div>`}<div class="tx"><b>${esc(t)}</b><small>${esc(sum(n))}</small></div></a>`;
+}
+function cardGrid(nums, step = 48) {     // a grid of picture cards with a "show more" button
+  const id = 'g' + Math.random().toString(36).slice(2, 8);
+  setTimeout(() => {
+    const g = document.getElementById(id); if (!g) return;
+    let shown = 0;
+    const more = () => {
+      g.insertAdjacentHTML('beforeend', nums.slice(shown, shown + step).map(card).join(''));
+      shown += step;
+      const b = g.nextElementSibling;
+      if (b) b.style.display = shown < nums.length ? '' : 'none';
+    };
+    g.nextElementSibling.onclick = more;
+    more();
+  });
+  return `<div class="cards" id="${id}"></div><button class="btn alt showmore">Show more</button>`;
+}
+function wikiMatches(q, max) {
+  const pre = [], word = [], any = [], seen = new Set();
+  const add = (bucket, n) => { if (!seen.has(n)) { seen.add(n); bucket.push(n); } };
+  const test = (name, n) => {
+    const l = name.toLowerCase();
+    if (l.startsWith(q)) add(pre, n);
+    else if (l.includes(' ' + q) || l.includes('(' + q)) add(word, n);
+    else if (q.length > 2 && l.includes(q)) add(any, n);
+  };
+  wiki.t.forEach((t, n) => test(t, n));
+  wiki.r.forEach(([t, n]) => test(t, n));
+  const big = (n) => (cards ? cards.z[n] : 0);   // bigger articles first: usually the one you mean
+  pre.sort((a, b) => big(b) - big(a) || wiki.t[a].length - wiki.t[b].length);
+  word.sort((a, b) => big(b) - big(a));
+  return pre.concat(word, any).slice(0, max);
+}
+const ownMatches = (q) => arts.filter((a) => a.t.toLowerCase().includes(q));
+
+// ---------- loading ----------
+async function getJSON(url) { const r = await fetch(url); if (!r.ok) throw new Error(r.status); return r.json(); }
+function loadCards() { return (loadCards.p = loadCards.p || getJSON('wiki/cards.json').then((c) => (cards = c)).catch(() => null)); }
+async function loadSubjects() {
+  if (subj || !wiki) return subj;
+  try {
+    subj = await getJSON('wiki/subjects.json');
+    subjOf = new Map();
+    for (const [kind, set] of [['t', subj.topics], ['c', subj.cats]])
+      for (const [name, list] of Object.entries(set))
+        list.forEach((n) => { if (!subjOf.has(n)) subjOf.set(n, []); subjOf.get(n).push([kind, name, list.length]); });
+  } catch (e) { subj = null; }
+  return subj;
+}
+async function wikiPage(n) {
+  if (pages.has(n)) return pages.get(n);
+  const r = await fetch(`wiki/a/${(n % 256).toString(16).padStart(2, '0')}/${n}.html`);
+  if (!r.ok) throw new Error(r.status);
+  const h = await r.text();
+  pages.set(n, h);
+  if (pages.size > 20) pages.delete(pages.keys().next().value);
+  return h;
+}
+
+// ---------- search box (used in the bar and on the home page) ----------
+function attachSearch(box) {
+  const input = $('input', box), drop = $('.drop', box);
+  let items = [], sel = -1;
+  const render = () => {
+    const q = input.value.trim().toLowerCase();
+    if (!q) { drop.innerHTML = ''; items = []; return; }
+    const own = ownMatches(q).slice(0, adv && wiki ? 3 : 8).map((a) => ({ href: '#' + a.id, h: `<span class="th">${a.i}</span><span><b>${esc(a.t)}</b><small>kinderweb article</small></span>` }));
+    const wk = adv && wiki ? wikiMatches(q, 8 - own.length).map((n) => ({ href: '#' + wKey(wiki.t[n]), h: `${pic(n) ? `<img class="th" src="${pic(n)}" alt="">` : `<span class="th">${initial(wiki.t[n])}</span>`}<span style="min-width:0"><b>${esc(wiki.t[n])}</b><small>${esc(sum(n))}</small></span>` })) : [];
+    items = own.concat(wk);
+    items.push({ href: '#search/' + encodeURIComponent(input.value.trim()), h: `🔎 All results for “${esc(input.value.trim())}”`, more: 1 });
+    sel = -1;
+    drop.innerHTML = items.map((it, i) => `<a href="${it.href}" class="${it.more ? 'more' : ''}" data-i="${i}">${it.h}</a>`).join('');
+  };
+  const mark = () => drop.querySelectorAll('a').forEach((a, i) => a.classList.toggle('sel', i === sel));
+  input.addEventListener('input', () => { loadCards().then(() => input.value && render()); render(); });
+  input.addEventListener('focus', render);
+  input.addEventListener('keydown', (e) => {
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') { sel = Math.min(items.length - 1, sel + 1); mark(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp') { sel = Math.max(-1, sel - 1); mark(); e.preventDefault(); }
+    else if (e.key === 'Enter') { location.hash = items[sel >= 0 ? sel : items.length > 1 ? 0 : items.length - 1].href.slice(1); input.value = ''; close(); }
+    else if (e.key === 'Escape') close();
+  });
+  const close = () => { drop.innerHTML = ''; items = []; input.blur(); };
+  drop.addEventListener('click', () => { setTimeout(close); input.value = ''; });
+  document.addEventListener('pointerdown', (e) => { if (!box.contains(e.target)) drop.innerHTML = ''; });
+}
+
+// ---------- trail ----------
+function pushTrail(key) {
+  if (trail[trail.length - 1] !== key) trail.push(key);
+  while (trail.length > 12) trail.shift();
+  sessionStorage.setItem('kn-trail', JSON.stringify(trail));
+}
+const trailHTML = () => (trail.length > 1 ? `<div class="trail">🧭 Your trail: ${trail.slice(-6).map((t) => `<a href="#${t}">${esc(titleOf(t))}</a>`).join(' → ')}${trail.length > 3 ? ` · ${trail.length - 1} jumps!` : ''}</div>` : '');
+
+// ---------- pages ----------
+function dayPick() {                      // the same article all day, a new one tomorrow
+  const ok = []; for (let n = 0; n < wiki.t.length; n++) if (cards.p[n] && cards.s[n] && cards.z[n] >= 4) ok.push(n);
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  return ok.length ? ok[(day * 2654435761 >>> 0) % ok.length] : -1;
+}
+async function showHome() {
+  document.title = 'Encyclopedia · kinderweb';
+  const total = arts.length + (wiki ? wiki.t.length : 0);
+  view.innerHTML = `<div class="hero"><h1>📖 Encyclopedia</h1><p>${total.toLocaleString()} articles to explore</p>
+    <div class="sbox" id="heroSearch"><input type="search" placeholder="🔎 What do you want to find out about?" autocomplete="off"><div class="drop"></div></div></div>
+    <div id="today"></div>
+    ${trail.length ? `<h2 class="sec">🧭 Where you've been</h2><div class="trailchips">${trail.slice(-8).reverse().map((t) => `<a href="#${t}">${esc(titleOf(t))}</a>`).join('')}</div>` : ''}
+    <h2 class="sec">⭐ Start here</h2><div class="starts">${arts.map((a) => `<a href="#${a.id}"><span>${a.i}</span>${esc(a.t)}</a>`).join('')}</div>
+    <div id="homeTopics"></div><div id="explore"></div>
+    ${wiki ? `<p class="credit">The big encyclopedia is ${esc(wiki.meta.title)} (${esc(wiki.meta.source)}), ${esc(wiki.meta.about)} Its text is shared under ${esc(wiki.meta.license)}.</p>` : ''}`;
+  attachSearch($('#heroSearch'));
+  if (!wiki) return;
+  await Promise.all([loadCards(), loadSubjects()]);
+  if (!$('#today')) return;
+  const n = cards ? dayPick() : -1;
+  if (n >= 0) $('#today').innerHTML = `<h2 class="sec">🌟 Article of the day</h2><a class="today" href="#${wKey(wiki.t[n])}"><div class="pic" style="background-image:url('${pic(n)}')"></div>
+    <div class="txt"><span class="lab">${new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</span><h3>${esc(wiki.t[n])}</h3><p>${esc(sum(n))}</p><span class="btn">Read it →</span></div></a>`;
+  if (subj) {
+    const tops = Object.entries(subj.topics).sort((a, b) => b[1].length - a[1].length).slice(0, 18);
+    $('#homeTopics').innerHTML = `<h2 class="sec">🗂️ Topics <a class="act" href="#browse">All topics and A to Z →</a></h2><div class="topics">${tops.map(([t, l]) => `<a href="#t/${encodeURIComponent(t)}"><span>${topicIcon(t)}</span><div>${esc(t)}<small>${l.length} articles</small></div></a>`).join('')}</div>`;
+  }
+  const shuffle = () => {
+    const withPic = []; for (let k = 0; k < 400 && withPic.length < 8; k++) { const m = Math.floor(Math.random() * wiki.t.length); if (pic(m) && !withPic.includes(m)) withPic.push(m); }
+    $('#explore').innerHTML = `<h2 class="sec">🎲 Explore something new <button class="btn alt act" id="reshuffle">Shuffle</button></h2><div class="cards">${withPic.map(card).join('')}</div>`;
+    $('#reshuffle').onclick = shuffle;
+  };
+  if (cards) shuffle();
+}
+
+async function showBrowse(key) {
+  if (!wiki && key.startsWith('search/')) {           // without the full encyclopedia: kinderweb's own articles only
+    const name = decodeURIComponent(key.slice(7)), own = ownMatches(name.toLowerCase());
+    view.innerHTML = `<h1>🔎 “${esc(name)}”</h1>${own.length ? `<div class="starts">${own.map((a) => `<a href="#${a.id}"><span>${a.i}</span>${esc(a.t)}</a>`).join('')}</div>` : '<p>Nothing found. Try a different word, or 🎲 Surprise me!</p>'}`;
+    document.title = name + ' · Encyclopedia';
+    return;
+  }
+  if (!wiki) { view.innerHTML = `<h1>Topics</h1><p>${hasWiki ? 'Topics are part of the full encyclopedia. Ask a grown-up if you would like to use it.' : 'The big encyclopedia is not on this SD card.'}</p>`; return; }
+  await Promise.all([loadSubjects(), loadCards()]);
+  const LETTERS = '#ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const letterOf = (t) => { const c = t.normalize('NFD')[0].toUpperCase(); return c >= 'A' && c <= 'Z' ? c : '#'; };
+  const az = (cur) => `<div class="az">${LETTERS.map((l) => `<a href="#az/${encodeURIComponent(l)}" class="${l === cur ? 'cur' : ''}">${l}</a>`).join('')}</div>`;
+  const [kind, ...rest] = key.split('/');
+  const name = decodeURIComponent(rest.join('/'));
+  if (kind === 'browse') {
+    const tops = subj ? Object.entries(subj.topics).sort((a, b) => b[1].length - a[1].length) : [];
+    view.innerHTML = `<h1>🗂️ Topics</h1>
+      <div class="topics">${tops.map(([t, l]) => `<a href="#t/${encodeURIComponent(t)}"><span>${topicIcon(t)}</span><div>${esc(t)}<small>${l.length} articles</small></div></a>`).join('')}</div>
+      <h2 class="sec">🔤 A to Z</h2>${az('')}
+      <h2 class="sec">⭐ kinderweb's own articles</h2><div class="starts">${arts.map((a) => `<a href="#${a.id}"><span>${a.i}</span>${esc(a.t)}</a>`).join('')}</div>`;
+    document.title = 'Topics · Encyclopedia';
+  } else if (kind === 'az') {
+    const nums = wiki.t.map((t, n) => n).filter((n) => letterOf(wiki.t[n]) === name);
+    view.innerHTML = `<h1>🔤 ${esc(name)}</h1>${az(name)}<p class="list-note" style="margin-top:10px">${nums.length} articles</p>${cardGrid(nums)}`;
+    document.title = name + ' · Encyclopedia';
+  } else if (kind === 'search') {
+    const q = name.toLowerCase();
+    const own = ownMatches(q), byTitle = wikiMatches(q, 300), seen = new Set(byTitle);
+    const mention = []; if (cards && q.length > 2) cards.s.forEach((s, n) => { if (!seen.has(n) && s.toLowerCase().includes(q)) mention.push(n); });
+    view.innerHTML = `<h1>🔎 “${esc(name)}”</h1>
+      ${own.length ? `<h2 class="sec">⭐ kinderweb articles</h2><div class="starts">${own.map((a) => `<a href="#${a.id}"><span>${a.i}</span>${esc(a.t)}</a>`).join('')}</div>` : ''}
+      ${byTitle.length ? `<h2 class="sec">📚 Articles called “${esc(name)}”</h2>${cardGrid(byTitle)}` : ''}
+      ${mention.length ? `<h2 class="sec">💬 Articles that mention it</h2>${cardGrid(mention.slice(0, 300))}` : ''}
+      ${!own.length && !byTitle.length && !mention.length ? '<p>Nothing found. Try a different word, or 🎲 Surprise me!</p>' : ''}`;
+    document.title = name + ' · Encyclopedia';
+  } else {
+    const list = subj && (kind === 't' ? subj.topics : subj.cats)[name];
+    if (!list) { view.innerHTML = `<h1>${esc(name)}</h1><p>Nothing here.</p>`; return; }
+    const near = new Map();                       // other topics many of these articles are also in
+    list.forEach((n) => (subjOf.get(n) || []).forEach(([k, nm]) => { if (nm !== name) near.set(k + '/' + nm, (near.get(k + '/' + nm) || 0) + 1); }));
+    const more = [...near.entries()].filter(([, c]) => c >= 2).sort((a, b) => b[1] - a[1]).slice(0, 14);
+    const sorted = list.slice().sort((a, b) => (!!pic(b) - !!pic(a)) || (cards ? cards.z[b] - cards.z[a] : 0));
+    view.innerHTML = `<div class="crumbs"><a class="tag" href="#browse">🗂️ Topics</a></div><h1>${kind === 't' ? topicIcon(name) : '🏷️'} ${esc(name)}</h1><p class="list-note">${list.length} articles</p>
+      ${more.length ? `<div class="crumbs" style="margin-bottom:14px">${more.map(([k]) => { const [kk, ...nn] = k.split('/'); const nm = nn.join('/'); return `<a class="tag ${kk}" href="#${kk}/${encodeURIComponent(nm)}">${kk === 't' ? topicIcon(nm) : '🏷️'} ${esc(nm)}</a>`; }).join('')}</div>` : ''}
+      ${cardGrid(sorted)}`;
+    document.title = name + ' · Encyclopedia';
+  }
+  pushTrail(key);
+}
+
+// Reading tools: text size and read aloud.
+function tools() {
+  const say = 'speechSynthesis' in window ? '<button type="button" id="aloud">🔊 Read aloud</button>' : '';
+  return `<div class="tools"><button type="button" data-fs="-1" aria-label="Smaller text">A−</button><button type="button" data-fs="1" aria-label="Bigger text">A+</button>${say}</div>`;
+}
+function wireTools(body) {
+  document.querySelectorAll('[data-fs]').forEach((b) => (b.onclick = () => {
+    const v = Math.max(0.8, Math.min(1.5, (+localStorage.getItem('kn-enc-fs') || 1) + b.dataset.fs * 0.1));
+    localStorage.setItem('kn-enc-fs', v.toFixed(1)); document.body.style.setProperty('--fs', v);
+  }));
+  const a = $('#aloud'); if (!a) return;
+  a.onclick = () => {
+    if (speechSynthesis.speaking) { speechSynthesis.cancel(); a.classList.remove('on'); a.textContent = '🔊 Read aloud'; return; }
+    const parts = [$('article h1').textContent, ...[...body.querySelectorAll('p, li, h2, h3')].filter((e) => !e.closest('.w-src, figure, table')).map((e) => e.textContent.trim()).filter(Boolean)];
+    parts.forEach((t, i) => { const u = new SpeechSynthesisUtterance(t); u.rate = 0.95; if (i === parts.length - 1) u.onend = () => { a.classList.remove('on'); a.textContent = '🔊 Read aloud'; }; speechSynthesis.speak(u); });
+    a.classList.add('on'); a.textContent = '⏹ Stop reading';
+  };
+}
+function buildToc(body) {
+  const hs = [...body.querySelectorAll('h2, h3')].filter((h) => h.textContent.trim());
+  if (hs.length < 3) return;
+  const list = hs.map((h, i) => `<button type="button" class="${h.tagName.toLowerCase()}" data-i="${i}">${esc(h.textContent.trim())}</button>`).join('');
+  $('#tocIn').innerHTML = `<details><summary>📑 On this page</summary><div class="toc">${list}</div></details>`;
+  $('#tocSide').innerHTML = `<h4>📑 On this page</h4><div class="toc">${list}</div>`;
+  $('#tocSide').hidden = false;
+  document.querySelectorAll('.toc').forEach((t) => (t.onclick = (e) => { const b = e.target.closest('button'); if (b) hs[b.dataset.i].scrollIntoView({ behavior: 'smooth' }); }));
+  const btns = $('#tocSide').querySelectorAll('button');
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { const i = hs.indexOf(en.target); btns.forEach((b, j) => b.classList.toggle('cur', j === i)); } }), { rootMargin: '-20% 0px -70% 0px' });
+  hs.forEach((h) => io.observe(h));
+}
+function related(n) {                     // articles sharing the most (and the smallest) topics and categories
+  if (!subjOf || !subjOf.get(n)) return [];
+  const score = new Map();
+  for (const [k, name, size] of subjOf.get(n)) {
+    const list = (k === 't' ? subj.topics : subj.cats)[name];
+    if (size > 400) continue;
+    for (const m of list) if (m !== n) score.set(m, (score.get(m) || 0) + 1 / Math.log(size + 2));
+  }
+  return [...score.entries()].sort((a, b) => b[1] - a[1] || (!!pic(b[0]) - !!pic(a[0]))).slice(0, 8).map(([m]) => m);
+}
+
+async function showWiki(key) {
+  const title = decodeURIComponent(key.slice(2));
+  const n = wikiNum(title);
+  if (n < 0) { view.innerHTML = `<article><h1>${esc(title)}</h1><p>That article isn't here. Try searching for it above.</p></article>`; return; }
+  const real = wiki.t[n];
+  if (real !== title) { history.replaceState(null, '', '#' + wKey(real)); key = wKey(real); }
+  pushTrail(key);
+  view.innerHTML = `${trailHTML()}<div class="reader"><article><div class="crumbs" id="chips"><span class="tag">📚 ${esc(wiki.meta.title || 'Wiki')}</span></div>
+    <h1>${esc(real)}</h1>${tools()}<div id="tocIn" class="toc-in"></div><div class="wiki"><p class="muted">Loading…</p></div></article><aside class="toc-side" id="tocSide" hidden></aside></div><div id="rel"></div>`;
+  document.title = real + ' · Encyclopedia';
+  try {
+    const [h] = await Promise.all([wikiPage(n), loadSubjects(), loadCards()]);
+    if (location.hash.slice(1) !== key) return;
+    const body = $('.wiki'); body.innerHTML = h;
+    const tNames = new Set(((subjOf && subjOf.get(n)) || []).filter(([k]) => k === 't').map(([, nm]) => nm));
+    const mine = ((subjOf && subjOf.get(n)) || []).filter(([k, nm]) => k === 't' || !tNames.has(nm));
+    $('#chips').insertAdjacentHTML('beforeend', mine.sort((a, b) => (a[0] === b[0] ? b[2] - a[2] : a[0] === 't' ? -1 : 1))
+      .map(([k, nm]) => `<a class="tag ${k}" href="#${k}/${encodeURIComponent(nm)}">${k === 't' ? topicIcon(nm) : '🏷️'} ${esc(nm)}</a>`).join(''));
+    buildToc(body); wireTools(body);
+    const rel = related(n);
+    if (rel.length) $('#rel').innerHTML = `<h2 class="sec">🔗 More like this</h2><div class="cards">${rel.map(card).join('')}</div>`;
+  } catch (e) {
+    $('.wiki').innerHTML = '<p>This page couldn\'t be loaded from the SD card.</p>';
+  }
+}
+
+async function showOwn(a) {
+  pushTrail(a.id);
+  document.title = a.t + ' · Encyclopedia';
+  const linkify = (text) => esc(text).replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, id, shown) => `<a href="#${id}">${shown || id}</a>`);
+  const linksIn = arts.filter((x) => x.x.includes('[[' + a.id + ']]') || x.x.includes('[[' + a.id + '|'));
+  view.innerHTML = `${trailHTML()}<article class="own"><div class="crumbs"><span class="tag t">⭐ kinderweb article</span></div><div class="lead-ic">${a.i}</div><h1>${esc(a.t)}</h1>${tools()}
+    <div class="body"><p>${linkify(a.x)}</p></div><div id="more"></div></article>
+    ${linksIn.length ? `<h2 class="sec">🔗 Also mentions ${esc(a.t)}</h2><div class="starts">${linksIn.map((x) => `<a href="#${x.id}"><span>${x.i}</span>${esc(x.t)}</a>`).join('')}</div>` : ''}`;
+  wireTools($('.own .body'));
+  const wn = a.w ? wikiNum(a.w) : wikiFor(a.t);
+  if (wn < 0) return;
+  await loadCards();
+  if (!$('#more')) return;
+  $('#more').innerHTML = `<a class="readmore" href="#${wKey(wiki.t[wn])}">${pic(wn) ? `<img src="${pic(wn)}" alt="">` : '<span class="th">📚</span>'}<span><b>📚 Read more about ${esc(a.t)} in ${esc(wiki.meta.title)} →</b><small>${esc(sum(wn))}</small></span></a>`;
+}
+
+async function show() {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  hidePreview();
+  const key = location.hash.slice(1);
+  window.scrollTo(0, 0);
+  wiki = hasWiki && (adv || key.startsWith('w/')) ? await loadWiki() : null;
+  if (!key || key === 'home') await showHome();
+  else if (key === 'browse' || /^(t|c|az|search)\//.test(key)) await showBrowse(key);
+  else if (key.startsWith('w/')) await showWiki(key);
+  else if (byId[decodeURIComponent(key)]) await showOwn(byId[decodeURIComponent(key)]);
+  else await showHome();
+}
+
+// ---------- link previews (mouse only) ----------
+const pv = $('#pv');
+let pvTimer = 0;
+function hidePreview() { clearTimeout(pvTimer); pv.classList.remove('on'); }
+if (matchMedia('(hover: hover)').matches) {
+  view.addEventListener('mouseover', (e) => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || !link.closest('.wiki, .own .body')) return;
+    clearTimeout(pvTimer);
+    pvTimer = setTimeout(async () => {
+      const k = decodeURIComponent(link.getAttribute('href').slice(1));
+      let h = '';
+      if (k.startsWith('w/')) {
+        const n = wikiNum(k.slice(2)); if (n < 0) return;
+        await loadCards();
+        h = `${pic(n) ? `<img src="${pic(n)}" alt="">` : ''}<div><b>${esc(wiki.t[n])}</b><p>${esc(sum(n))}</p></div>`;
+      } else if (byId[k]) h = `<div><b>${byId[k].i} ${esc(byId[k].t)}</b><p>${esc(byId[k].x.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, id, s) => s || id).slice(0, 150))}…</p></div>`;
+      if (!h) return;
+      pv.innerHTML = h;
+      const r = link.getBoundingClientRect();
+      pv.style.left = Math.max(8, Math.min(innerWidth - 316, r.left + scrollX)) + 'px';
+      pv.style.top = (r.bottom + scrollY + 8) + 'px';
+      pv.classList.add('on');
+    }, 350);
+  });
+  view.addEventListener('mouseout', (e) => { if (e.target.closest('a')) hidePreview(); });
+}
+
+// ---------- start ----------
+const own = getJSON('data/encyclopedia.json').then((list) => {
+  arts = list.sort((a, b) => a.t.localeCompare(b.t));
+  arts.forEach((a) => (byId[a.id] = a));
+});
+function loadWiki() {
+  return (loadWiki.p = loadWiki.p || Promise.all([getJSON('wiki/meta.json'), getJSON('wiki/index.json')]).then(([meta, idx]) => {
+    const low = new Map();
+    idx.r.forEach(([t, n]) => low.set(t.toLowerCase(), n));
+    idx.t.forEach((t, n) => low.set(t.toLowerCase(), n));
+    return { meta, t: idx.t, r: idx.r, low };
+  }).catch(() => null));
+}
+const ext = getJSON('wiki/meta.json').then(() => (hasWiki = true)).catch(() => {});   // tiny: is the full encyclopedia on the card?
+function showAdv() { $('#topicsBtn').hidden = !(adv && hasWiki); }
+function stickBar() { const b = document.querySelector('.kn-bar'); document.body.style.setProperty('--top', (b ? b.offsetHeight : 0) + 'px'); }
+Promise.all([own, ext, KN.ready]).then(([, , me]) => {
+  adv = !!(me && me.wings & 128);   // W_FULLWIKI
+  document.body.style.setProperty('--fs', +localStorage.getItem('kn-enc-fs') || 1);
+  attachSearch($('#topSearch'));
+  stickBar(); addEventListener('resize', stickBar); setTimeout(stickBar, 500);
+  $('#rand').onclick = () => {
+    const w = adv ? wiki : null, total = arts.length + (w ? w.t.length : 0), i = Math.floor(Math.random() * total);
+    location.hash = i < arts.length ? arts[i].id : wKey(w.t[i - arts.length]);
+  };
+  showAdv();
+  show();
+});
+addEventListener('hashchange', show);
+</script>
+</body>
+</html>

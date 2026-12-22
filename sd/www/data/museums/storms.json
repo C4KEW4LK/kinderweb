@@ -1,0 +1,242 @@
+{
+ "title": "Storm Watch",
+ "icon": "🌪️",
+ "tagline": "Lightning, hail, hurricanes and twisters. What makes the sky so wild?",
+ "theme": {
+  "bg": "#dfe8ef",
+  "card": "#ffffff",
+  "ink": "#1c2a36",
+  "accent": "#3b6d8f"
+ },
+ "exhibits": [
+  {
+   "i": "⛅",
+   "t": "How Clouds Form",
+   "s": "Water goes up",
+   "x": "The Sun warms water, which rises into the air as invisible water vapour. High up where it is cold, the vapour turns into tiny droplets, and lots of droplets make a cloud.",
+   "f": "A fluffy cumulus cloud can weigh as much as 100 elephants, but the drops are spread out so it floats.",
+   "see": "water-cycle",
+   "img": {
+    "u": "data/photos/storm-clouds.webp",
+    "t": "Fair-weather cumulus clouds over a meadow",
+    "spots": [
+     [
+      "Puffy top",
+      0.6,
+      0.32,
+      "Cumulus clouds are heaps of tiny water droplets, carried up by warm, rising air."
+     ],
+     [
+      "Flat bottom",
+      0.3,
+      0.47,
+      "The flat base is where rising air has cooled enough for droplets to form."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "⛈️",
+   "t": "Thunderstorms",
+   "s": "Giant cloud towers",
+   "x": "Thunderstorms grow from tall clouds called cumulonimbus, which can be taller than Mount Everest. Inside, air rushes up and down, and ice and water bump together.\nAll that bumping builds up static electricity, like rubbing a balloon on your hair. When enough builds up, it jumps across the sky as lightning.",
+   "f": "At any moment there are about 2,000 thunderstorms happening around the world.",
+   "see": "weather",
+   "img": {
+    "u": "data/photos/storm-thunder.webp",
+    "t": "A thundercloud (cumulonimbus) over Warsaw, Poland",
+    "spots": [
+     [
+      "Anvil top",
+      0.5,
+      0.15,
+      "When the cloud reaches the top of the weather layer, it can't rise any more and spreads out flat, like an anvil."
+     ],
+     [
+      "Tower",
+      0.5,
+      0.45,
+      "Warm, wet air shoots upwards here, faster than a lift."
+     ],
+     [
+      "City",
+      0.55,
+      0.88,
+      "Look how small the buildings are next to the cloud!"
+     ]
+    ]
+   }
+  },
+  {
+   "i": "⚡",
+   "t": "Lightning and Thunder",
+   "s": "Flash! Boom!",
+   "x": "Lightning is a giant spark of electricity. It heats the air so fast that the air bursts outward, which we hear as thunder.\nCount the seconds between flash and boom: every 3 seconds means the storm is about 1 kilometre away.",
+   "f": "Lightning is about five times hotter than the surface of the Sun.",
+   "see": "electricity",
+   "img": {
+    "u": "data/photos/storm-lightning.webp",
+    "t": "Lightning over the sea at Port-la-Nouvelle, France",
+    "spots": [
+     [
+      "Lightning",
+      0.13,
+      0.45,
+      "A giant spark between the cloud and the ground. It is hotter than the surface of the Sun."
+     ],
+     [
+      "Storm clouds",
+      0.5,
+      0.2,
+      "Ice and water bump around inside the cloud and build up electricity."
+     ],
+     [
+      "Lighthouse",
+      0.16,
+      0.6,
+      "Tall things get hit most often, so lighthouses have lightning rods."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌪️",
+   "t": "Tornadoes",
+   "s": "Spinning columns of air",
+   "x": "A tornado is a spinning column of air that reaches from a thunderstorm cloud down to the ground. The strongest tornadoes have winds over 300 km/h.\nThe middle of the United States has so many that people call it Tornado Alley.",
+   "f": "Most tornadoes last less than 10 minutes.",
+   "see": "tornado",
+   "img": {
+    "u": "data/photos/storm-tornado.webp",
+    "t": "A tornado in Manitoba, Canada, in 2007",
+    "spots": [
+     [
+      "Funnel",
+      0.5,
+      0.45,
+      "A spinning column of air reaching down from the storm cloud."
+     ],
+     [
+      "Dust cloud",
+      0.53,
+      0.75,
+      "Where the tornado touches the ground, it whips up dust and dirt."
+     ],
+     [
+      "Storm cloud",
+      0.2,
+      0.15,
+      "Tornadoes grow under big, spinning thunderstorms."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌀",
+   "t": "Hurricanes",
+   "s": "The biggest storms",
+   "x": "Hurricanes grow over warm oceans. They are huge spinning storms hundreds of kilometres wide, with a calm \"eye\" in the middle.\nIn some parts of the world they are called typhoons or cyclones.",
+   "f": "From space, a hurricane looks like a giant pinwheel.",
+   "img": {
+    "u": "data/photos/storm-hurricane.webp",
+    "t": "Hurricane Florence seen from the International Space Station in 2018",
+    "spots": [
+     [
+      "The eye",
+      0.5,
+      0.37,
+      "The middle of a hurricane is calm and often clear, while the strongest winds whirl all around it."
+     ],
+     [
+      "Rain bands",
+      0.75,
+      0.62,
+      "Long spirals of thunderstorms swirl around the eye."
+     ],
+     [
+      "Space station",
+      0.1,
+      0.3,
+      "This photo was taken by astronauts on the space station, about 400 km up."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "❄️",
+   "t": "Snow and Hail",
+   "s": "Frozen surprises",
+   "x": "Snowflakes form when water vapour freezes onto tiny specks in a cloud. Most snowflakes have six sides.\nHail forms when raindrops are blown up and down inside a storm, growing a new layer of ice each trip.",
+   "f": "The biggest hailstone measured in the USA was 20 centimetres across, bigger than a grapefruit.",
+   "img": {
+    "u": "data/photos/storm-hail.webp",
+    "t": "A big hailstone cut in half",
+    "spots": [
+     [
+      "Ice layers",
+      0.62,
+      0.45,
+      "Each ring of ice formed on another trip up and down inside the storm cloud."
+     ],
+     [
+      "Ruler",
+      0.15,
+      0.82,
+      "The ruler shows how big it is."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌈",
+   "t": "Rainbows",
+   "s": "Sunlight split apart",
+   "x": "When sunlight shines through raindrops, the drops bend the light and split it into colours: red, orange, yellow, green, blue, indigo and violet.\nYou can only see a rainbow when the Sun is behind you.",
+   "f": "From an aeroplane you can sometimes see a rainbow as a full circle.",
+   "see": "light",
+   "img": {
+    "u": "data/photos/storm-rainbow.webp",
+    "t": "A double rainbow in Alaska, USA",
+    "spots": [
+     [
+      "Rainbow",
+      0.5,
+      0.12,
+      "Red is always on the outside of the main rainbow."
+     ],
+     [
+      "Person",
+      0.5,
+      0.65,
+      "The Sun is behind the photographer, shining on the rain in front."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🛟",
+   "t": "Storm Safety",
+   "s": "Be storm smart",
+   "x": "When thunder roars, go indoors! Stay away from water and tall trees in a storm. For tornadoes, go to the lowest floor, into a small room without windows, and cover your head.\nWeather scientists, called meteorologists, use radar and satellites to warn people early.",
+   "f": "Weather radar can see rain and even flocks of birds and swarms of insects.",
+   "img": {
+    "u": "data/photos/storm-safety.webp",
+    "t": "A weather radar under storm clouds",
+    "spots": [
+     [
+      "Radar dome",
+      0.53,
+      0.76,
+      "Inside the dome, a dish spins round sending out radio waves. They bounce off rain, so forecasters can see storms coming."
+     ],
+     [
+      "Storm clouds",
+      0.5,
+      0.3,
+      "Dark clouds building up: time to head indoors!"
+     ]
+    ]
+   }
+  }
+ ]
+}

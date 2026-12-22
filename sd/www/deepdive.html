@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep Dive · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #04060d; color: #fff; }
+  #sea { position: relative; overflow: hidden; }
+  .surface { height: 220px; background: linear-gradient(#bfe9ff, #6fd0ff); color: #0b3954; text-align: center; padding-top: 40px; position: relative; }
+  .surface h1 { font-size: 40px; }
+  .boat { position: absolute; left: 50%; bottom: -6px; font-size: 64px; transform: translateX(-50%); animation: rock 3s ease-in-out infinite; }
+  @keyframes rock { 50% { transform: translateX(-50%) rotate(4deg); } }
+  .boat.speed { left: 26%; font-size: 52px; bottom: -4px; animation-delay: -1.3s; }
+  .zone { position: absolute; left: 0; right: 0; padding: 18px 18px 0 90px; }
+  .zone h2 { font-size: 26px; margin: 0; opacity: .9; }
+  .zone p { margin: 4px 0 0; opacity: .75; max-width: 520px; }
+  .critter { position: absolute; border: 0; background: none; font-size: 54px; cursor: pointer; filter: drop-shadow(0 0 8px rgba(120,220,255,.35)); animation: swim 6s ease-in-out infinite; }
+  .critter.glow { filter: drop-shadow(0 0 14px #7cf) drop-shadow(0 0 4px #fff); }
+  @keyframes swim { 50% { transform: translate(12px, -8px); } }
+  .gauge { position: fixed; left: 10px; top: 50%; transform: translateY(-50%); z-index: 40; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.3);
+    border-radius: 16px; padding: 10px 8px; text-align: center; font-weight: 800; width: 72px; }
+  .gauge .m { font-size: 20px; }
+  .gauge small { display: block; opacity: .7; font-size: 11px; }
+  .sub { position: fixed; right: 14px; top: 50%; z-index: 40; transform: translateY(-50%); filter: drop-shadow(0 0 10px rgba(255,220,120,.6)); pointer-events: none; }
+  .light { position: fixed; right: 50px; top: 50%; width: 220px; height: 120px; transform: translateY(-40%); z-index: 39; pointer-events: none;
+    background: radial-gradient(ellipse at 100% 50%, rgba(255,240,180,.25), transparent 70%); opacity: 0; transition: opacity .5s; }
+  .bottom { position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(transparent, #1a1410); text-align: center; padding-top: 50px; }
+  .info { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; background: #fff; color: #10243a; border-radius: 20px; padding: 16px 18px;
+    max-width: 520px; width: calc(100% - 24px); box-shadow: 0 10px 40px rgba(0,0,0,.5); animation: pop .2s; max-height: calc(100vh - 36px); overflow: auto; }
+  .critter .n { position: absolute; right: -4px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: #ffd84a; color: #222; font: 800 11px/20px system-ui, sans-serif;
+    text-align: center; filter: none; box-shadow: 0 0 0 2px rgba(0,0,0,.5); }
+  .critter.hot::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; border: 3px solid #ffd84a; box-shadow: 0 0 0 3px rgba(0,0,0,.45), 0 0 18px #ffd84a;
+    animation: ring 1s ease-in-out infinite; }
+  @keyframes ring { 50% { transform: scale(1.12); } }
+  .guideBtn { position: fixed; left: 10px; bottom: 14px; z-index: 50; }
+  .guide { position: fixed; left: 10px; bottom: 66px; z-index: 55; max-width: min(520px, calc(100% - 20px)); max-height: 50vh; overflow: auto; background: rgba(255,255,255,.95);
+    color: #23304a; border-radius: 16px; padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+  .guide[hidden] { display: none; }
+  #sea.grab { cursor: grabbing; user-select: none; }
+  .info .photo { display: block; width: 100%; height: min(220px, 30vh); object-fit: cover; border-radius: 12px; margin-bottom: 10px; background: #e8eef5; }
+  .info b { font-size: 20px; }
+</style>
+</head>
+<body data-page="deepdive">
+<div class="gauge"><div class="m" id="depth">0 m</div><small id="zoneName">Surface</small></div>
+<button class="btn guideBtn" id="guideBtn">🐟 Creatures</button><div class="guide" id="guide" hidden></div>
+<div class="sub"><svg viewBox="0 0 120 64" width="96" height="52" aria-hidden="true"><path d="M100 32 l14 -10 v20 z" fill="#e0a000"/><rect x="46" y="6" width="26" height="18" rx="5" fill="#ffc21a"/><rect x="58" y="0" width="4" height="8" fill="#9a9a9a"/><ellipse cx="58" cy="36" rx="50" ry="22" fill="#ffc21a"/><circle cx="30" cy="36" r="7" fill="#7fd4ff" stroke="#c78a00" stroke-width="3"/><circle cx="54" cy="36" r="7" fill="#7fd4ff" stroke="#c78a00" stroke-width="3"/><circle cx="78" cy="36" r="7" fill="#7fd4ff" stroke="#c78a00" stroke-width="3"/></svg></div><div class="light" id="light"></div>
+<div id="sea"></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+// Depth (m) -> page y (px). The sunlit top gets more room than the empty deep.
+const SEG = [[0, 0], [200, 900], [1000, 2100], [4000, 3300], [6000, 3900], [11000, 5000]];
+const TOP = 220;
+function y(m) {
+  for (let i = 1; i < SEG.length; i++) {
+    const [m0, y0] = SEG[i - 1], [m1, y1] = SEG[i];
+    if (m <= m1) return TOP + y0 + ((m - m0) / (m1 - m0)) * (y1 - y0);
+  }
+  return TOP + 5000;
+}
+function m(py) {
+  py -= TOP;
+  for (let i = 1; i < SEG.length; i++) {
+    const [m0, y0] = SEG[i - 1], [m1, y1] = SEG[i];
+    if (py <= y1) return Math.max(0, m0 + ((py - y0) / (y1 - y0)) * (m1 - m0));
+  }
+  return 11000;
+}
+const ZONES = [
+  [0, 'Sunlight Zone', 'Sunlight reaches here, so seaweed and tiny plankton can grow. Most sea life lives in this top layer.'],
+  [200, 'Twilight Zone', 'Only a little blue light gets this deep. Many animals here glow and swim up at night to feed.'],
+  [1000, 'Midnight Zone', 'Totally dark and very cold. The only light comes from animals that make their own.'],
+  [4000, 'The Abyss', 'Near freezing and pitch black. The water above presses down about 400 times harder than the air does at the surface.'],
+  [6000, 'The Trenches', 'Deep cracks in the sea floor. The Mariana Trench is nearly 11,000 metres deep, deeper than Mount Everest is tall.'],
+];
+// Real photos, in the same order as C2 (sd/www/data/photos/, made by tools/fetch_photos.py).
+const PHOTO = ['clownfish', 'sea-turtle', 'dolphin', 'great-white', 'octopus', 'coral-reef', 'swordfish', 'squid', 'jellyfish', 'sperm-whale',
+  'anglerfish', 'glowing-shrimp', 'gulper-eel', 'spider-crab', 'dumbo-octopus', 'snailfish', 'amphipods'];
+const C2 = [
+  [20, 18, '🐠', 'Clownfish', 'Clownfish live among stinging anemones. A slimy coat protects them, and the anemone protects them from bigger fish.'],
+  [35, 60, '🐢', 'Sea turtle', 'Sea turtles swim thousands of kilometres and come back to the same beach where they hatched to lay eggs.'],
+  [60, 35, '🐬', 'Dolphin', 'Dolphins are clever mammals that breathe air. They find food with echolocation, listening to the echoes of their clicks.'],
+  [110, 70, '🦈', 'Great white shark', 'Great whites can smell a tiny drop of blood from far away. Sharks have been around since before the dinosaurs.'],
+  [150, 22, '🐙', 'Octopus', 'Octopuses have three hearts, blue blood and can change colour in the blink of an eye to hide.'],
+  [180, 55, '🪸', 'Coral reef', 'Coral reefs are built by tiny animals called polyps. Reefs cover a tiny part of the ocean but are home to about a quarter of sea creatures.'],
+  [250, 68, '🐟', 'Swordfish', 'Swordfish dive into the twilight zone to hunt squid. A special organ warms their eyes and brain so they can see in the cold, dark water.'],
+  [330, 30, '🦑', 'Firefly squid', 'Firefly squid are covered in tiny lights. They glow blue to blend in with the faint light from above, so hunters below cannot see their shadow.', 1],
+  [500, 68, '🪼', 'Jellyfish', 'Jellyfish have no brain, heart or bones. Some deep jellies flash blue light when touched.', 1],
+  [700, 25, '🐋', 'Sperm whale', 'Sperm whales hold their breath for over an hour and dive this deep and deeper to hunt giant squid.'],
+  [1500, 55, '🎣', 'Anglerfish', 'The anglerfish has a glowing lure on its head, like a fishing rod, to attract a snack in the dark.', 1],
+  [2500, 30, '🦐', 'Glowing shrimp', 'Some deep-sea shrimp spit out a cloud of glowing goo to confuse hungry fish.', 1],
+  [3200, 70, '🐡', 'Gulper eel', 'The gulper eel has a mouth like a giant net and can swallow food almost as big as itself.'],
+  [4500, 40, '🦀', 'Giant spider crab', 'Deep-sea crabs scuttle on the soft mud of the abyss, eating anything that drifts down from above.'],
+  [5200, 66, '🐙', 'Dumbo octopus', 'The dumbo octopus flaps ear-like fins to swim, like the elephant in the story. It lives deeper than almost any other octopus.'],
+  [6800, 30, '🐟', 'Snailfish', 'Snailfish hold the record for the deepest fish ever filmed, over 8,000 metres down. They look a bit like pink tadpoles.'],
+  [9000, 60, '🦐', 'Amphipods', 'Tiny shrimp-like amphipods live at the very bottom of the deepest trenches and clean up anything that falls.'],
+];
+const sea = document.getElementById('sea');
+const H = TOP + 5000 + 120;
+sea.style.height = H + 'px';
+// Water gets darker as you go down.
+sea.style.background = `linear-gradient(#6fd0ff 0px, #1e8fd0 ${TOP + 300}px, #0b4f88 ${y(200)}px, #062a52 ${y(1000)}px, #020c1e ${y(2000)}px, #01040b ${y(6000)}px, #000 ${H}px)`;
+let html = `<div class="surface"><h1>🌊 Deep Dive</h1><div>Climb aboard and scroll down to dive. How deep can you go?</div><div class="boat">⛴️</div><div class="boat speed">🚤</div></div>`;
+ZONES.forEach(([d, n, t]) => { html += `<div class="zone" style="top:${y(d) + 10}px"><h2>${n}</h2><p>${t}</p></div>`; });
+C2.forEach(([d, x, e, n, t, glow], i) => { html += `<button class="critter ${glow ? 'glow' : ''}" data-i="${i}" style="top:${y(d) + 70}px;left:${x}%;animation-delay:${-i}s">${e}<span class="n">${i + 1}</span></button>`; });
+html += `<div class="bottom">Challenger Deep: 10,935 m. You reached the bottom! <span class="egg" data-egg="1" style="font-size:20px">🦪</span></div>`;
+sea.innerHTML = html;
+KN.wireEggs(sea);
+sea.onclick = (e) => {
+  const b = e.target.closest('.critter');
+  if (!b || dragged) return;
+  show(b);
+};
+function show(b) {
+  document.querySelectorAll('.critter.hot, .pv-feat.on').forEach((q) => q.classList.remove('hot', 'on'));
+  b.classList.add('hot');
+  document.querySelector(`.pv-feat[data-i="${b.dataset.i}"]`)?.classList.add('on');
+  const c = C2[+b.dataset.i];
+  const old = document.querySelector('.info');
+  if (old) old.remove();
+  const ph = PHOTO[+b.dataset.i];
+  const box = KN.el(`<div class="info">${ph ? `<img class="photo" src="data/photos/dd-${ph}.webp" alt="">` : ''}<div class="row"><span style="font-size:44px">${c[2]}</span><div><b>${c[3]}</b><div class="muted">Found at about ${c[0].toLocaleString()} m</div></div></div><p style="font-size:17px">${c[4]}</p><button class="btn alt">OK</button></div>`);
+  box.querySelector('button').onclick = () => { box.remove(); document.querySelectorAll('.critter.hot, .pv-feat.on').forEach((q) => q.classList.remove('hot', 'on')); };
+  const img = box.querySelector('.photo');
+  if (img) img.onerror = () => img.remove();
+  document.body.appendChild(box);
+}
+// The creature guide: numbered labels, like the microscope's. Picking one glides down to it.
+const guide = document.getElementById('guide');
+guide.innerHTML = C2.map((c, i) => `<button type="button" class="pv-feat" data-i="${i}"><b>${i + 1}</b>${c[2]} ${c[3]}</button>`).join('');
+document.getElementById('guideBtn').onclick = (e) => { e.stopPropagation(); guide.hidden = !guide.hidden; };
+guide.onclick = (e) => {
+  e.stopPropagation();
+  const f = e.target.closest('.pv-feat');
+  if (!f) return;
+  guide.hidden = true;
+  const b = sea.querySelector(`.critter[data-i="${f.dataset.i}"]`);
+  b.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  show(b);
+};
+// With a mouse, drag the sea up and down too (touch screens already scroll).
+let drag = null, dragged = false;
+sea.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { drag = [e.clientY, scrollY]; dragged = false; } });
+addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const dy = e.clientY - drag[0];
+  if (Math.abs(dy) > 5) { dragged = true; sea.classList.add('grab'); }
+  if (dragged) scrollTo(0, drag[1] - dy);
+});
+addEventListener('pointerup', () => { drag = null; sea.classList.remove('grab'); setTimeout(() => (dragged = false)); });
+// Clicking anywhere else, or Escape, closes the box.
+document.addEventListener('click', (e) => {
+  if (dragged) return;
+  const box = document.querySelector('.info');
+  if (box && !box.contains(e.target) && !e.target.closest('.critter')) { box.remove(); document.querySelectorAll('.critter.hot, .pv-feat.on').forEach((q) => q.classList.remove('hot', 'on')); }
+  if (!guide.hidden && !guide.contains(e.target)) guide.hidden = true;
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  document.querySelector('.info')?.remove(); guide.hidden = true;
+  document.querySelectorAll('.critter.hot, .pv-feat.on').forEach((q) => q.classList.remove('hot', 'on'));
+});
+function onScroll() {
+  const d = Math.round(m(window.scrollY + innerHeight / 2));
+  document.getElementById('depth').textContent = d.toLocaleString() + ' m';
+  let z = 'Surface';
+  ZONES.forEach(([zd, n]) => { if (d >= zd && d > 0) z = n; });
+  document.getElementById('zoneName').textContent = z;
+  document.getElementById('light').style.opacity = d > 400 ? 1 : 0;
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>

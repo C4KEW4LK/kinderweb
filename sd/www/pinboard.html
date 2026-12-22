@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pinboard · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fff7d6; }
+  .layout { display: grid; grid-template-columns: 220px 1fr; gap: 16px; }
+  .who button { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: #fff; border-radius: 14px; padding: 8px 10px; margin-bottom: 6px; font-weight: 800; text-align: left; box-shadow: 0 3px 0 #f1e2a6; }
+  .who button.cur { background: #ffcc33; }
+  .who i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 20px; position: relative; }
+  .who i.on::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 11px; height: 11px; border-radius: 50%; background: #34c759; border: 2px solid #fff; }
+  .board { background: #c99a5b; border-radius: 22px; padding: 16px; min-height: 50vh; display: flex; flex-wrap: wrap; gap: 14px; align-content: flex-start; box-shadow: inset 0 0 0 10px #a87a40; }
+  .note { width: 200px; min-height: 140px; padding: 14px 12px 10px; box-shadow: 0 4px 8px rgba(0,0,0,.2); position: relative; font-size: 17px; display: flex; flex-direction: column; gap: 6px; word-wrap: break-word; }
+  .note::before { content: "📌"; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 20px; }
+  .note .st { font-size: 44px; text-align: center; }
+  .note .meta { margin-top: auto; font-size: 12px; opacity: .75; display: flex; justify-content: space-between; align-items: center; }
+  .note .del { border: 0; background: none; font-size: 14px; cursor: pointer; }
+  .compose { display: flex; gap: 8px; margin: 12px 0; flex-wrap: wrap; }
+  .compose input { flex: 1; min-width: 180px; font-size: 18px; }
+  .stickers { display: flex; gap: 4px; flex-wrap: wrap; }
+  .stickers button { border: 0; background: #fff; border-radius: 10px; font-size: 24px; padding: 2px 6px; }
+  .stickers button.on { background: #ffcc33; }
+  .share { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.7); border-radius: 10px; padding: 6px 8px; color: inherit; text-decoration: none; font-weight: 800; font-size: 15px; }
+  .share .pic { width: 54px; height: 40px; border-radius: 4px; background: #fff center/contain no-repeat; display: grid; place-items: center; font-size: 26px; flex: 0 0 auto; }
+  .share .em { font-size: 26px; }
+  .share small { display: block; font-weight: 600; opacity: .75; }
+  .attach { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .attach select { font-size: 16px; padding: 6px 8px; border-radius: 12px; border: 2px solid #f1e2a6; background: #fff; max-width: 100%; }
+  .attach .chip { display: flex; align-items: center; gap: 6px; background: #fff; border-radius: 12px; padding: 4px 6px 4px 10px; font-weight: 800; }
+  .attach .chip button { border: 0; background: none; cursor: pointer; font-size: 14px; }
+  .artpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; max-height: 60vh; overflow: auto; min-width: min(560px, 80vw); }
+  .artpick button { border: 0; background: #fff; border-radius: 8px; padding: 6px; box-shadow: 0 2px 6px rgba(0,0,0,.15); font-weight: 800; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
+  .artpick .pic { aspect-ratio: 4/3; background: #f5f5f5 center/contain no-repeat; display: grid; place-items: center; font-size: 34px; border-radius: 4px; }
+  .note.has-re { width: 260px; }
+  .note .reply { border: 0; background: rgba(255,255,255,.6); border-radius: 8px; font-size: 12px; font-weight: 800; padding: 2px 6px; cursor: pointer; margin-right: 4px; }
+  .note .re { background: rgba(255,255,255,.55); border-radius: 8px; padding: 5px 7px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; position: relative; }
+  .note .re .del { position: absolute; top: 2px; right: 2px; }
+  .note .re b { font-size: 12px; }
+  @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } .who { display: flex; gap: 6px; overflow-x: auto; } .who button { width: auto; flex: 0 0 auto; } .note, .note.has-re { width: calc(50% - 7px); } }
+</style>
+</head>
+<body data-page="pinboard">
+<div class="wrap">
+  <div class="layout">
+    <div class="who" id="who"></div>
+    <div>
+      <h2 id="boardTitle"></h2>
+      <div class="compose">
+        <input type="text" id="msg" maxlength="140" placeholder="Write a note...">
+        <button class="btn" id="send">📌 Pin it</button>
+      </div>
+      <div class="attach" id="replying"></div>
+      <div class="attach" id="attach"></div>
+      <div class="stickers" id="stickers"></div>
+      <div class="board" id="board" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const STICKERS = ['', '👋', '😂', '❤️', '⭐', '🎉', '👍', '🦄', '🐱', '🍕', '🌈', '🔥'];
+const COLORS = ['#fff59d', '#ffccbc', '#c5e1a5', '#b3e5fc', '#e1bee7', '#ffe0b2'];
+const ART = { paint: '🖌️', comic: '💬', song: '🎵', flip: '🎞️', story: '📚' };
+let msgs = [], to = 0, sticker = '', gallery = [], replyTo = 0, link = new URLSearchParams(location.search).get('link') || '';
+const sites = () => KN_CATALOG.sites.filter((s) => s.w && s.id !== 'home' && KN.allowed(s));
+// What a shared link shows: a page from the catalog, or an artwork from the gallery.
+function shareHtml(l, tag) {
+  const [kind, id] = [l.slice(0, 1), l.slice(2)];
+  if (kind === 's') {
+    const s = KN_CATALOG.sites.find((x) => x.id === id);
+    if (!s) return '';
+    const inner = `<span class="em">${s.i}</span><span>${KN.esc(s.t)}<small>${KN.esc(s.d || '')}</small></span>`;
+    return tag === 'a' && KN.allowed(s) ? `<a class="share" href="${s.u}">${inner}</a>` : `<div class="share">${inner}</div>`;
+  }
+  const g = gallery.find((x) => x.id === +id);
+  if (!g) return `<div class="share"><span class="em">🖼️</span><span>An artwork<small>taken down</small></span></div>`;
+  const k = KN.kidById(g.owner);
+  const pic = g.ext === 'png' ? `<span class="pic" style="background-image:url('gallery/${g.id}.png')"></span>` : `<span class="pic">${ART[g.kind] || '📄'}</span>`;
+  const inner = `${pic}<span>${KN.esc(g.title)}<small>by ${k ? KN.esc(k.name) : 'someone'}</small></span>`;
+  return tag === 'a' ? `<a class="share" href="gallery.html?id=${g.id}">${inner}</a>` : `<div class="share">${inner}</div>`;
+}
+function drawAttach() {
+  const me = KN.me;
+  const groups = Object.entries(KN_CATALOG.wings).map(([w, wi]) => {
+    const list = sites().filter((s) => s.w === w);
+    return list.length ? `<optgroup label="${wi.i} ${wi.t}">${list.map((s) => `<option value="s:${s.id}">${s.i} ${KN.esc(s.t)}</option>`).join('')}</optgroup>` : '';
+  }).join('');
+  document.getElementById('attach').innerHTML = link
+    ? `<span class="chip">🔗 ${shareHtml(link, 'div')}<button id="unlink" title="Take the link off">✖</button></span>`
+    : `<select id="place"><option value="">🔗 Share a place...</option>${groups}</select>` +
+      (me.wings & 32 && gallery.length ? `<button class="btn alt" id="pickArt">🖼️ Share art</button>` : '');
+}
+document.getElementById('attach').onchange = (e) => { if (e.target.id === 'place' && e.target.value) { link = e.target.value; drawAttach(); } };
+document.getElementById('attach').onclick = async (e) => {
+  if (e.target.closest('#unlink')) { link = ''; drawAttach(); return; }
+  if (!e.target.closest('#pickArt')) return;
+  let picked = 0;
+  const shown = KN.dialog(`<h2>🖼️ Share art</h2><div class="artpick">${gallery.map((g) =>
+    `<button data-id="${g.id}">${g.ext === 'png' ? `<span class="pic" style="background-image:url('gallery/${g.id}.png')"></span>` : `<span class="pic">${ART[g.kind] || '📄'}</span>`}${KN.esc(g.title)}</button>`).join('')}</div>`,
+    [{ t: 'Close', cls: 'alt', v: null }]);
+  const ov = document.querySelector('.kn-overlay:last-of-type');
+  ov.querySelector('.artpick').onclick = (ev) => { const b = ev.target.closest('button'); if (b) { picked = +b.dataset.id; ov.querySelector('.row button').click(); } };
+  await shown;
+  if (picked) { link = 'g:' + picked; drawAttach(); }
+};
+function draw() {
+  const me = KN.me;
+  const kids = me.kids.filter((k) => k.id !== me.id);
+  document.getElementById('who').innerHTML = `<button data-to="0" class="${to === 0 ? 'cur' : ''}"><i style="background:#ffcc33">📌</i>Everyone</button>` +
+    kids.map((k) => `<button data-to="${k.id}" class="${to === k.id ? 'cur' : ''}"><i class="${k.online ? 'on' : ''}" style="background:${KN.esc(k.color)}">${KN.esc(k.avatar)}</i>${KN.esc(k.name)}</button>`).join('');
+  const other = to ? KN.kidById(to) : null;
+  document.getElementById('boardTitle').textContent = other ? `Secret notes with ${other.name}` : 'The Pinboard';
+  const here = msgs.filter((m) => (to === 0 ? m.to === 0 : (m.to === to && m.from === me.id) || (m.to === me.id && m.from === to)));
+  // Replies go under the note they answer (when it is still up); a note with new replies comes back to the top.
+  const ids = new Set(here.map((m) => m.id));
+  const top = here.filter((m) => !m.re || !ids.has(m.re));
+  const replies = (m) => here.filter((x) => x.re === m.id);
+  const latest = (m) => Math.max(m.id, ...replies(m).map((x) => x.id));
+  top.sort((a, b) => latest(b) - latest(a));
+  const who = (id) => { const k = KN.kidById(id); return k ? KN.esc(k.avatar + ' ' + k.name) : '?'; };
+  const del = (m) => (m.from === me.id ? `<button class="del" data-id="${m.id}" title="Take it down">✖</button>` : '');
+  document.getElementById('board').innerHTML = top.length ? top.map((m) => {
+    const when = m.ts ? new Date(m.ts * 1000).toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }) : '';
+    const rs = replies(m);
+    return `<div class="note${rs.length ? ' has-re' : ''}" style="background:${COLORS[m.id % COLORS.length]};transform:rotate(${(m.id % 7) - 3}deg)">
+      ${m.sticker ? `<div class="st">${KN.esc(m.sticker)}</div>` : ''}${m.text ? `<div>${KN.esc(m.text)}</div>` : ''}${m.link ? shareHtml(m.link, 'a') : ''}
+      <div class="meta"><span>${who(m.from)} · ${when}</span><span><button class="reply" data-id="${m.id}" title="Write back">↩️ Reply</button>${del(m)}</span></div>
+      ${rs.map((x) => `<div class="re"><b>${who(x.from)}</b> ${x.sticker ? KN.esc(x.sticker) + ' ' : ''}${KN.esc(x.text)}${x.link ? shareHtml(x.link, 'a') : ''}${del(x)}</div>`).join('')}</div>`;
+  }).join('') : '<p style="color:#fff;font-size:20px;font-weight:800">No notes here yet. Be the first!</p>';
+  drawReplying();
+}
+// The "Replying to..." chip over the note box.
+function drawReplying() {
+  const m = replyTo && msgs.find((x) => x.id === replyTo);
+  if (replyTo && !m) replyTo = 0;
+  const k = m && KN.kidById(m.from);
+  const what = m ? (m.text ? (m.text.length > 40 ? m.text.slice(0, 38) + '…' : m.text) : m.sticker || 'a note') : '';
+  document.getElementById('replying').innerHTML = m
+    ? `<span class="chip">↩️ Replying to ${k ? KN.esc(k.name) : 'a note'}: “${KN.esc(what)}” <button id="unreply" title="Don't reply">✖</button></span>` : '';
+  const other = to ? KN.kidById(to) : null;
+  document.getElementById('msg').placeholder = m ? 'Write your reply...' : other ? `Write a note to ${other.name}...` : 'Write a note for everyone...';
+}
+document.getElementById('stickers').innerHTML = STICKERS.map((s) => `<button data-s="${s}" class="${s === sticker ? 'on' : ''}">${s || '∅'}</button>`).join('');
+document.getElementById('stickers').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; sticker = b.dataset.s; document.querySelectorAll('#stickers button').forEach((q) => q.classList.toggle('on', q === b)); };
+document.getElementById('who').onclick = (e) => { const b = e.target.closest('button'); if (b) { to = +b.dataset.to; replyTo = 0; draw(); } };
+document.getElementById('replying').onclick = (e) => { if (e.target.closest('#unreply')) { replyTo = 0; drawReplying(); } };
+document.getElementById('board').onclick = async (e) => {
+  const rb = e.target.closest('.reply');
+  if (rb) { replyTo = +rb.dataset.id; drawReplying(); document.getElementById('msg').focus(); return; }
+  const b = e.target.closest('.del'); if (!b) return;
+  await KN.api('/api/notes/del', { id: b.dataset.id });
+  msgs = msgs.filter((m) => m.id !== +b.dataset.id); draw();
+};
+async function send() {
+  const input = document.getElementById('msg');
+  const text = input.value.trim();
+  if (!text && !sticker && !link) return;
+  try {
+    await KN.api('/api/notes', { to, text, sticker, link, re: replyTo });
+    input.value = ''; link = ''; replyTo = 0; drawAttach(); poll();
+    if (location.search) history.replaceState(null, '', 'pinboard.html');
+  } catch (e) { KN.toast('Could not send: ' + e.message); }
+}
+document.getElementById('send').onclick = send;
+document.getElementById('msg').onkeydown = (e) => { if (e.key === 'Enter') send(); };
+async function poll() {
+  try {
+    const d = await KN.api('/api/notes?since=0');
+    msgs = d.msgs;
+    draw();
+  } catch (e) { /* retry */ }
+}
+KN.ready.then(async () => {
+  if (KN.me.wings & 32) gallery = await KN.api('/api/gallery').catch(() => []);
+  drawAttach(); poll(); setInterval(poll, 4000);
+});
+KN.onMe(() => draw());
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Shelf · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #f6efe3; }
+  .shelf { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 18px; padding-bottom: 18px; border-bottom: 14px solid #b9874f; border-radius: 4px; }
+  .book { border: 0; border-radius: 6px 16px 16px 6px; padding: 16px 12px; color: #fff; min-height: 200px; text-align: left;
+    display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 8px 0 0 rgba(0,0,0,.18), 0 6px 10px rgba(0,0,0,.15); transition: transform .15s; }
+  @media (hover: hover) { .book:hover { transform: translateY(-6px) rotate(-1deg); } }
+  .book .cv { font-size: 46px; }
+  .book b { font-size: 18px; }
+  .book small { opacity: .85; }
+  .reader { position: fixed; inset: 0; z-index: 100; background: #2b2035; display: grid; place-items: center; padding: 14px; }
+  .page { background: #fffdf6; border-radius: 22px; max-width: 760px; width: 100%; min-height: 70vh; padding: 26px; display: flex; flex-direction: column; animation: turn .35s ease-out; }
+  @keyframes turn { from { transform: perspective(900px) rotateY(-25deg); opacity: .3; } }
+  .page .pic { flex: 1; display: grid; place-items: center; font-size: clamp(70px, 18vw, 150px); letter-spacing: 10px; }
+  .page .pic img { max-height: 46vh; border-radius: 14px; }
+  .page .txt { font-size: clamp(19px, 3vw, 26px); line-height: 1.5; text-align: center; margin: 14px 0; }
+  .page .nav { display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body data-page="stories">
+<div class="wrap"><h1>📚 Story Shelf</h1><div class="shelf" id="shelf"></div>
+<h2 style="margin-top:26px" id="kidsHead" hidden>✍️ Books written by kids here</h2><div class="shelf" id="kids" hidden></div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+function cover(s) {
+  return `<span class="cv">${s.cover}</span><span><b>${KN.esc(s.title)}</b><br><small>${KN.esc(s.by)}</small></span>`;
+}
+function read(s) {
+  let i = -1;
+  const r = KN.el('<div class="reader"></div>');
+  const draw = () => {
+    const p = i < 0 ? { pic: s.cover, text: '' } : s.pages[i];
+    r.innerHTML = `<div class="page">
+      ${i < 0 ? `<h1 class="center" style="font-size:36px;color:${s.color}">${KN.esc(s.title)}</h1><p class="center muted">by ${KN.esc(s.by)}</p>` : ''}
+      <div class="pic">${p.img ? `<img src="${p.img}" alt="">` : KN.esc(p.pic)}</div>
+      <div class="txt">${KN.esc(p.text)}</div>
+      <div class="nav"><button class="btn alt prev">${i < 0 ? '✕ Close' : '← Back'}</button>
+      <span class="muted">${i < 0 ? '' : `${i + 1} / ${s.pages.length}`}</span>
+      <button class="btn next">${i < 0 ? 'Start reading →' : i < s.pages.length - 1 ? 'Next →' : 'The End ✓'}</button></div></div>`;
+    r.querySelector('.prev').onclick = () => (i < 0 ? r.remove() : (i--, draw()));
+    r.querySelector('.next').onclick = () => (i >= s.pages.length - 1 ? r.remove() : (i++, draw()));
+  };
+  draw();
+  r.tabIndex = -1;
+  r.onkeydown = (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); r.querySelector('.next').click(); }
+    if (e.key === 'ArrowLeft') r.querySelector('.prev').click();
+    if (e.key === 'Escape') r.remove();
+  };
+  let sx = null;
+  r.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+  r.addEventListener('touchend', (e) => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (dx < -60) r.querySelector('.next').click();
+    if (dx > 60 && i >= 0) r.querySelector('.prev').click();
+  });
+  document.body.appendChild(r);
+  r.focus();
+}
+fetch('data/stories.json').then((r) => r.json()).then((list) => {
+  const shelf = document.getElementById('shelf');
+  list.forEach((s) => {
+    const b = KN.el(`<button class="book" style="background:${s.color}">${cover(s)}</button>`);
+    b.onclick = () => read(s);
+    shelf.appendChild(b);
+  });
+});
+// Stories written in the Story Maker live in the gallery.
+KN.ready.then(async (me) => {
+  if (!(me.wings & 32)) return;
+  const items = (await KN.api('/api/gallery').catch(() => [])).filter((g) => g.kind === 'story');
+  if (!items.length) return;
+  document.getElementById('kidsHead').hidden = false;
+  const box = document.getElementById('kids');
+  box.hidden = false;
+  items.forEach((g) => {
+    const kid = KN.kidById(g.owner);
+    const b = KN.el(`<button class="book" style="background:${kid ? KN.esc(kid.color) : '#888'}"><span class="cv">📗</span><span><b>${KN.esc(g.title)}</b><br><small>by ${KN.esc(kid ? kid.name : 'a kid')}</small></span></button>`);
+    b.onclick = async () => {
+      const s = await fetch(`gallery/${g.id}.json`).then((r) => r.json());
+      read({ title: g.title, by: kid ? kid.name : 'a kid', color: kid ? kid.color : '#888', cover: s.cover || '📗', pages: s.pages });
+    };
+    box.appendChild(b);
+  });
+});
+</script>
+</body>
+</html>

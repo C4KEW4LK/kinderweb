@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comic Maker · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #fff8d9; }
+  .ctrl { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+  @media (max-width: 699px) { canvas { max-width: 430px; } }
+  canvas { width: 100%; max-width: 100%; margin: 0 auto; display: block; touch-action: none; border-radius: 10px; box-shadow: 0 6px 0 #ecdca0; background: #fff; }
+  .bgs button { width: 32px; height: 32px; border-radius: 8px; border: 2px solid #0002; }
+</style>
+</head>
+<body data-page="comic">
+<div class="wrap" style="max-width:1240px">
+  <div class="ctrl">
+    <input type="text" id="title" maxlength="32" placeholder="Comic title" style="width:200px">
+    <button class="btn sky" id="addChar">🙂 Add character</button>
+    <button class="btn sky" id="addSay">💬 Speech bubble</button>
+    <button class="btn sky" id="addThink">💭 Thought bubble</button>
+    <span class="bgs" id="bgs"></span>
+  </div>
+  <canvas id="cv" width="1200" height="440"></canvas>
+  <div class="ctrl">
+    <button class="btn alt" id="bigger">➕ Bigger</button>
+    <button class="btn alt" id="smaller">➖ Smaller</button>
+    <button class="btn alt" id="flip">↔️ Flip</button>
+    <button class="btn alt" id="edit">✏️ Change words</button>
+    <button class="btn alt" id="del">🗑️ Remove</button>
+    <span style="flex:1"></span>
+    <button class="btn" id="save">💾 Save comic</button>
+  </div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/emoji.js"></script>
+<script>
+const cv = document.getElementById('cv'), x = cv.getContext('2d');
+const PW = 380, GAP = 15, PH = 410, TOP = 15;
+const TALL = innerWidth < 700; // phones: panels stacked top to bottom
+if (TALL) { cv.width = PW + 2 * GAP; cv.height = 3 * PH + 4 * GAP; }
+const BGS = ['#ffffff', '#cfefff', '#ffe0ef', '#e2ffd6', '#fff1b8', '#e6dcff', '#2b2d42', '#ffd0a8'];
+const panels = [{ bg: '#cfefff' }, { bg: '#fff1b8' }, { bg: '#e2ffd6' }];
+let items = [], sel = null, selPanel = 0;
+const rect = (p) => (TALL ? [GAP, GAP + p * (PH + GAP), PW, PH] : [GAP + p * (PW + GAP), TOP, PW, PH]);
+const panelAt = (mx, my) => (TALL ? Math.floor((my - GAP / 2) / (PH + GAP)) : Math.floor((mx - GAP / 2) / (PW + GAP)));
+document.getElementById('bgs').innerHTML = BGS.map((c) => `<button style="background:${c}" data-c="${c}" title="Panel colour"></button>`).join('');
+document.getElementById('bgs').onclick = (e) => { const b = e.target.closest('button'); if (b) { panels[selPanel].bg = b.dataset.c; draw(); } };
+function wrap(text, maxW) {
+  const words = text.split(/\s+/), lines = []; let line = '';
+  words.forEach((w) => { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; });
+  if (line) lines.push(line);
+  return lines;
+}
+function bubbleBox(it) {
+  x.font = `bold ${it.s}px "Comic Sans MS", var(--font), sans-serif`;
+  const lines = wrap(it.text, 220 * it.s / 22);
+  const w = Math.max(...lines.map((l) => x.measureText(l).width)) + 28, h = lines.length * it.s * 1.25 + 20;
+  return { lines, w, h, x0: it.x - w / 2, y0: it.y - h / 2 };
+}
+function draw() {
+  x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  panels.forEach((p, i) => {
+    const [px, py, pw, ph] = rect(i);
+    x.save();
+    x.beginPath(); x.rect(px, py, pw, ph); x.clip();
+    x.fillStyle = p.bg; x.fillRect(px, py, pw, ph);
+    items.filter((it) => it.p === i).forEach((it) => {
+      if (it.t === 'e') {
+        x.save(); x.translate(it.x, it.y); if (it.flip) x.scale(-1, 1);
+        x.font = `${it.s}px serif`; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(it.text, 0, 0); x.restore();
+      } else {
+        const b = bubbleBox(it);
+        x.fillStyle = '#fff'; x.strokeStyle = '#111'; x.lineWidth = 3;
+        if (it.t === 'say') {
+          x.beginPath(); x.moveTo(it.x - 10, b.y0 + b.h - 2); x.lineTo(it.x - 24 + (it.flip ? 48 : 0), b.y0 + b.h + 26); x.lineTo(it.x + 12, b.y0 + b.h - 2); x.fill(); x.stroke();
+          x.beginPath(); x.roundRect(b.x0, b.y0, b.w, b.h, 18); x.fill(); x.stroke();
+          x.fillRect(it.x - 8, b.y0 + b.h - 4, 18, 6);
+        } else {
+          x.beginPath(); x.ellipse(it.x, it.y, b.w / 1.6, b.h / 1.3, 0, 0, 7); x.fill(); x.stroke();
+          [[18, 10], [32, 6]].forEach(([d, r], k) => { x.beginPath(); x.arc(it.x - 20 + (it.flip ? 40 : 0) - k * 10 * (it.flip ? -1 : 1), it.y + b.h / 1.3 + d, r, 0, 7); x.fill(); x.stroke(); });
+        }
+        x.fillStyle = '#111'; x.textAlign = 'center'; x.textBaseline = 'top';
+        b.lines.forEach((l, k) => x.fillText(l, it.x, b.y0 + 10 + k * it.s * 1.25));
+      }
+      if (it === sel) { x.setLineDash([8, 6]); x.strokeStyle = '#ff2d92'; x.lineWidth = 3; const r = hitBox(it); x.strokeRect(r[0], r[1], r[2], r[3]); x.setLineDash([]); }
+    });
+    x.restore();
+    x.strokeStyle = i === selPanel ? '#ff8a3d' : '#111'; x.lineWidth = i === selPanel ? 6 : 5; x.strokeRect(px, py, pw, ph);
+  });
+}
+function hitBox(it) {
+  if (it.t === 'e') return [it.x - it.s / 2, it.y - it.s / 2, it.s, it.s];
+  const b = bubbleBox(it); return [b.x0 - 6, b.y0 - 6, b.w + 12, b.h + 12];
+}
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+let drag = null;
+cv.onpointerdown = (e) => {
+  const [mx, my] = pos(e);
+  const p = panelAt(mx, my);
+  if (p >= 0 && p < 3) selPanel = p;
+  sel = [...items].reverse().find((it) => { const r = hitBox(it); return mx >= r[0] && mx <= r[0] + r[2] && my >= r[1] && my <= r[1] + r[3]; }) || null;
+  if (sel) { items = items.filter((i) => i !== sel).concat(sel); drag = { dx: mx - sel.x, dy: my - sel.y }; cv.setPointerCapture(e.pointerId); }
+  draw();
+};
+cv.onpointermove = (e) => {
+  if (!drag || !sel) return;
+  const [mx, my] = pos(e);
+  sel.x = mx - drag.dx; sel.y = my - drag.dy;
+  const p = panelAt(sel.x, sel.y);
+  if (p >= 0 && p < 3) sel.p = p;
+  draw();
+};
+cv.onpointerup = () => (drag = null);
+const center = () => { const [px, py, pw, ph] = rect(selPanel); return [px + pw / 2, py + ph / 2]; };
+document.getElementById('addChar').onclick = async () => {
+  const e = await pickEmoji(); if (!e) return;
+  const [cx, cy] = center(); sel = { t: 'e', p: selPanel, x: cx, y: cy + 80, s: 120, text: e }; items.push(sel); draw();
+};
+async function addBubble(t) {
+  const text = await KN.dialog(`<div class="big">${t === 'say' ? '💬' : '💭'}</div><h2>What do they ${t === 'say' ? 'say' : 'think'}?</h2><input type="text" maxlength="80" style="width:100%">`, [{ t: 'Cancel', cls: 'alt', v: null }, { t: 'Add', v: 'input' }]);
+  if (!text) return;
+  const [cx, cy] = center(); sel = { t, p: selPanel, x: cx, y: cy - 110, s: 22, text }; items.push(sel); draw();
+}
+document.getElementById('addSay').onclick = () => addBubble('say');
+document.getElementById('addThink').onclick = () => addBubble('think');
+document.getElementById('bigger').onclick = () => { if (sel) { sel.s = Math.min(sel.t === 'e' ? 300 : 40, sel.s * 1.2); draw(); } };
+document.getElementById('smaller').onclick = () => { if (sel) { sel.s = Math.max(sel.t === 'e' ? 30 : 12, sel.s / 1.2); draw(); } };
+document.getElementById('flip').onclick = () => { if (sel) { sel.flip = !sel.flip; draw(); } };
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || !sel) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); document.getElementById('del').click(); }
+  const mv = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key];
+  if (mv) { e.preventDefault(); sel.x += mv[0]; sel.y += mv[1]; draw(); }
+});
+document.getElementById('del').onclick = () => { if (sel) { items = items.filter((i) => i !== sel); sel = null; draw(); } };
+document.getElementById('edit').onclick = async () => {
+  if (!sel || sel.t === 'e') return;
+  const text = await KN.dialog(`<h2>Change the words</h2><input type="text" maxlength="80" value="${KN.esc(sel.text)}" style="width:100%">`, [{ t: 'Cancel', cls: 'alt', v: null }, { t: 'OK', v: 'input' }]);
+  if (text) { sel.text = text; draw(); }
+};
+document.getElementById('save').onclick = async () => {
+  sel = null; draw();
+  const title = document.getElementById('title').value.trim() || 'My comic';
+  const blob = await new Promise((r) => cv.toBlob(r, 'image/png'));
+  try { await KN.saveCreation('comic', title, blob, 'png'); KN.toast('💬 Comic saved to the gallery!'); } catch (err) { KN.toast('Could not save: ' + err.message); }
+};
+// A starter comic so the page isn't empty.
+items = [
+  { t: 'e', p: 0, x: rect(0)[0] + 190, y: rect(0)[1] + 305, s: 130, text: '🐱' },
+  { t: 'say', p: 0, x: rect(0)[0] + 190, y: rect(0)[1] + 105, s: 22, text: 'Hi there!' },
+];
+draw();
+</script>
+</body>
+</html>

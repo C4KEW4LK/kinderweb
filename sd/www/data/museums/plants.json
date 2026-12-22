@@ -1,0 +1,239 @@
+{
+ "title": "Plant Power",
+ "icon": "🌱",
+ "tagline": "They make their own food from sunlight. What else can plants do?",
+ "theme": {
+  "bg": "#e8f5e1",
+  "card": "#ffffff",
+  "ink": "#1f3317",
+  "accent": "#3f8a2e"
+ },
+ "exhibits": [
+  {
+   "i": "🌱",
+   "t": "Seeds",
+   "s": "From tiny to tall",
+   "x": "A seed is a baby plant packed with food, inside a tough coat. Give it water, warmth and air and it wakes up: a root pushes down and a shoot pushes up towards the light.\nSeeds travel to new places on the wind, in water, stuck to fur, or inside animals that eat fruit.",
+   "f": "Some lotus seeds have sprouted after more than 1,000 years.",
+   "see": "seed",
+   "img": {
+    "u": "data/photos/plant-seeds.webp",
+    "t": "Sunflower seeds sprouting in a pot",
+    "spots": [
+     [
+      "Seed coat",
+      0.48,
+      0.19,
+      "The empty seed shell, pushed up as the shoot grows."
+     ],
+     [
+      "Shoot",
+      0.62,
+      0.45,
+      "The shoot grows up towards the light."
+     ],
+     [
+      "Soil",
+      0.45,
+      0.82,
+      "Roots grow down into the soil to find water."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "☀️",
+   "t": "Leaves",
+   "s": "Food from sunlight",
+   "x": "Leaves are a plant's kitchen. They use sunlight to turn water and a gas from the air, carbon dioxide, into sugar for food. This is called photosynthesis.\nWhile they do it, they give out oxygen, the gas we breathe.",
+   "f": "The green colour comes from chlorophyll, which soaks up the sunlight.",
+   "see": "plant",
+   "img": {
+    "u": "data/photos/plant-leaves.webp",
+    "t": "A leaf from a lime tree",
+    "spots": [
+     [
+      "Veins",
+      0.4,
+      0.45,
+      "Veins carry water into the leaf and food out, like pipes."
+     ],
+     [
+      "Stalk",
+      0.52,
+      0.88,
+      "The stalk joins the leaf to the plant."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌸",
+   "t": "Flowers",
+   "s": "Bright on purpose",
+   "x": "Flowers are how many plants make seeds. Their colours and smells invite bees, butterflies and birds, which carry pollen from flower to flower. This is called pollination.\nOnce a flower is pollinated, it can grow seeds, often inside a fruit.",
+   "f": "Some flowers have patterns only bees can see, like landing lights pointing to the nectar.",
+   "see": "flower",
+   "img": {
+    "u": "data/photos/plant-flowers.webp",
+    "t": "A hibiscus flower",
+    "spots": [
+     [
+      "Petals",
+      0.55,
+      0.65,
+      "Big bright petals invite insects and birds."
+     ],
+     [
+      "Pollen",
+      0.13,
+      0.43,
+      "The yellow tips are covered in pollen."
+     ],
+     [
+      "Bud",
+      0.53,
+      0.1,
+      "A flower bud, waiting to open."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌳",
+   "t": "Giant Trees",
+   "s": "The biggest living things",
+   "x": "Trees are plants with a woody trunk that grows a little thicker every year. Giant sequoias in California can be taller than a 25-storey building.\nCount the rings in a cut trunk and you can tell how old the tree was.",
+   "f": "Some giant sequoias are more than 3,000 years old.",
+   "see": "tree",
+   "img": {
+    "u": "data/photos/plant-trees.webp",
+    "t": "A giant sequoia tree in California",
+    "spots": [
+     [
+      "Trunk",
+      0.5,
+      0.6,
+      "Its trunk can be wider than a car is long."
+     ],
+     [
+      "Bark",
+      0.5,
+      0.88,
+      "Thick, spongy bark protects it from forest fires."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌵",
+   "t": "Cactuses",
+   "s": "Water savers",
+   "x": "Cactuses live in deserts where it hardly ever rains. Their fat stems store water, and their leaves are spines, which lose almost no water and keep hungry animals away.",
+   "f": "A big saguaro cactus can soak up hundreds of litres of water after one storm.",
+   "see": "desert",
+   "img": {
+    "u": "data/photos/plant-cactus.webp",
+    "t": "Saguaro cactuses in the Sonoran Desert, USA",
+    "spots": [
+     [
+      "Stem",
+      0.66,
+      0.45,
+      "The fat stem folds like an accordion and swells up to store water."
+     ],
+     [
+      "Arms",
+      0.4,
+      0.38,
+      "A saguaro only grows arms when it is about 50 to 75 years old."
+     ],
+     [
+      "Desert",
+      0.3,
+      0.88,
+      "Dry, rocky ground where it hardly ever rains."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🪤",
+   "t": "Plants That Eat Bugs",
+   "s": "Snap!",
+   "x": "Venus flytraps grow where the soil has little food in it, so they catch insects instead. When a bug touches the tiny hairs inside a trap twice, the trap snaps shut.",
+   "f": "A flytrap trap closes in about a tenth of a second.",
+   "see": "plant",
+   "img": {
+    "u": "data/photos/plant-flytrap.webp",
+    "t": "A Venus flytrap, open and waiting",
+    "spots": [
+     [
+      "Trap",
+      0.5,
+      0.45,
+      "Two halves that snap shut when an insect touches the hairs inside."
+     ],
+     [
+      "Spikes",
+      0.15,
+      0.35,
+      "The spiky edges lock together like the bars of a cage."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🍄",
+   "t": "Fungi",
+   "s": "Not plants at all!",
+   "x": "Mushrooms are fungi. They don't make food from sunlight like plants do. They feed on dead leaves and wood, and turn them back into soil.\nMost of a fungus is hidden underground: a web of thin threads.",
+   "f": "Some fungi glow in the dark.",
+   "see": "mushroom",
+   "img": {
+    "u": "data/photos/plant-fungi.webp",
+    "t": "Fly agaric mushrooms in a forest",
+    "spots": [
+     [
+      "Cap",
+      0.25,
+      0.25,
+      "A red cap with white spots. It is poisonous: never touch wild mushrooms!"
+     ],
+     [
+      "Young mushroom",
+      0.2,
+      0.85,
+      "A young one, just pushing up out of the ground."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🌾",
+   "t": "Plants We Eat",
+   "s": "Every meal",
+   "x": "Bread, rice, pasta, fruit and vegetables all come from plants. Rice feeds more people than any other plant and grows in flooded fields called paddies.\nEven chocolate comes from the seeds of the cacao tree.",
+   "f": "A strawberry wears its seeds on the outside: about 200 of them.",
+   "see": "seed",
+   "img": {
+    "u": "data/photos/plant-food.webp",
+    "t": "Rice terraces in the Philippines",
+    "spots": [
+     [
+      "Terraces",
+      0.5,
+      0.75,
+      "Steps cut into the hills make flat, flooded fields for growing rice."
+     ],
+     [
+      "Mountains",
+      0.5,
+      0.2,
+      "People have farmed these mountains for hundreds of years."
+     ]
+    ]
+   }
+  }
+ ]
+}

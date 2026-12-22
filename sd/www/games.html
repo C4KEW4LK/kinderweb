@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Shelf · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+</head>
+<body data-page="games" class="w-play">
+<div class="wing-head"><div style="font-size:60px">🕹️</div><h1>Game Shelf</h1></div>
+<div class="wrap"><div class="grid" id="list"></div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+// Lists games copied onto the card in www/games/: either a folder with an
+// index.html inside, or a single .html file.
+KN.ready.then(async () => {
+  const files = await KN.api('/api/ls?d=games').catch(() => []);
+  const games = files.filter((f) => f.dir || /\.html?$/i.test(f.name)).map((f) => ({
+    name: f.name.replace(/\.html?$/i, '').replace(/[_-]+/g, ' '),
+    url: 'games/' + encodeURIComponent(f.name) + (f.dir ? '/index.html' : ''),
+  }));
+  document.getElementById('list').innerHTML = games.length
+    ? games.map((g) => `<a class="tile" href="${g.url}"><span class="ic">🎮</span><b>${KN.esc(g.name)}</b></a>`).join('')
+    : '<div class="card center" style="grid-column:1/-1"><div style="font-size:50px">📦</div><h2>No games on the shelf yet</h2></div>';
+});
+</script>
+</body>
+</html>

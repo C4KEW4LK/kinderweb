@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Country Cruise · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #000; overflow: hidden; }
+  canvas { display: block; touch-action: none; cursor: grab; width: 100vw; height: calc(100vh - 62px); height: calc(100dvh - 62px); }
+  .hud { position: fixed; left: 12px; bottom: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .hud select { background: rgba(255,255,255,.85); }
+</style>
+</head>
+<body data-page="cruise">
+<canvas id="c"></canvas>
+<div class="hud">
+  <select id="tod"><option value="auto">Time of day: like outside</option><option value="day">Sunny day</option><option value="sunset">Sunset</option><option value="night">Night</option></select>
+  <select id="spd"><option value="0.6">Gentle cruise</option><option value="1" selected>Country road</option><option value="1.8">Speedy</option></select>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/sceneguide.js"></script>
+<script>
+const cv = document.getElementById('c'), c = cv.getContext('2d');
+let W, H;
+function resize() { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; }
+addEventListener('resize', resize); resize();
+const PAL = {
+  day: { sky: ['#7cc8ff', '#d8f1ff'], hills: ['#7ccf6b', '#5bb35a', '#3f9a4a'], road: '#555a66', light: 1 },
+  sunset: { sky: ['#ff7b54', '#ffd08a'], hills: ['#a0789b', '#7a5a86', '#523e6b'], road: '#4a4050', light: .8 },
+  night: { sky: ['#0b1030', '#26305e'], hills: ['#1f3a4a', '#172d3a', '#10202b'], road: '#2b2f3a', light: .3 },
+};
+function pal() {
+  let t = document.getElementById('tod').value;
+  if (t === 'auto') { const h = new Date().getHours(); t = h >= 7 && h < 17 ? 'day' : h >= 17 && h < 20 ? 'sunset' : 'night'; }
+  return PAL[t];
+}
+// Low-poly hill layers: random points that scroll at different speeds.
+function layer(seed, n, amp, base) {
+  const r = KN.rng(seed);
+  return Array.from({ length: n }, () => base + r() * amp);
+}
+const L = [layer(1, 40, .14, .32), layer(2, 40, .12, .44), layer(3, 40, .1, .55)];
+const r = KN.rng(9);
+const things = []; // trees, houses, windmills, cows along the road
+let dist = 0, last = performance.now();
+const stars = Array.from({ length: 120 }, () => [Math.random(), Math.random() * .5]);
+// Things to spot along the road, with a real photo each (sd/www/data/photos/).
+const SPOT = [
+ { icon: '🌲', name: 'Pine tree', photo: 'road-pine', text: 'Pine trees stay green all year. Their needles are really thin leaves, and their seeds grow inside cones.' },
+ { icon: '🌳', name: 'Oak tree', photo: 'road-oak', text: 'An oak can live for hundreds of years. Its seeds are acorns, which squirrels bury and forget, so new oaks grow.' },
+ { icon: '🏡', name: 'Farmhouse', photo: 'road-farmhouse', text: 'Farm families often live right next to their fields and animals, so they can check on them early every morning.' },
+ { icon: '🐄', name: 'Cow', photo: 'road-cow', text: 'Cows spend about eight hours a day chewing. A dairy cow can give more than 20 litres of milk a day.' },
+ { icon: '🌻', name: 'Sunflower', photo: 'road-sunflower', text: 'Young sunflowers turn to follow the Sun across the sky. One flower head can hold over 1,000 seeds.' },
+ { icon: '🐑', name: 'Sheep', photo: 'road-sheep', text: 'A sheep\'s woolly coat keeps growing, so farmers shear it once a year. The wool is spun into yarn for jumpers.' },
+ { icon: '⛪', name: 'Village church', photo: 'road-church', text: 'Many villages grew up around a church. Its tall tower could be seen for miles, and its bell told people the time.' },
+ { icon: '🌾', name: 'Wheat', photo: 'road-wheat', text: 'Wheat is a kind of grass. Its seeds are ground into flour to make bread, pasta and pancakes.' },
+ { icon: '🚜', name: 'Tractor', photo: 'road-tractor', text: 'Tractors have huge back wheels so they don\'t sink into soft, muddy fields. They pull ploughs, trailers and seed drills.' },
+].map((t) => ({ ...t, photo: `data/photos/${t.photo}.webp` }));
+const KINDS = ['🌲', '🌳', '🌲', '🏡', '🐄', '🌻', '🐑', '⛪', '🌾', '🚜'];
+function spawn(k) {
+  things.push({ x: 1.1, k: k || KINDS[Math.floor(r() * KINDS.length)], side: r() < .5 ? 0 : 1, s: .8 + r() * .5 });
+}
+let focus = null;   // the thing that was tapped
+const guide = KN_GUIDE.make({ button: '🔎 Things to spot', into: document.querySelector('.hud'), items: SPOT, card: 'top-left', onpick(i) {
+  // Ring the nearest one on screen; if none is in sight, one comes along the road.
+  const k = SPOT[i].icon, seen = things.filter((t) => t.k === k && t.x > 0.05 && t.x < 0.98);
+  focus = seen.sort((a, b) => Math.abs(a.x - 0.5) - Math.abs(b.x - 0.5))[0] || null;
+  if (!focus) { spawn(k); focus = things[things.length - 1]; }
+} });
+function hills(points, offset, color, speed) {
+  const seg = W / 8;
+  const shift = (dist * speed) % seg;
+  const start = Math.floor((dist * speed) / seg);
+  c.fillStyle = color;
+  c.beginPath(); c.moveTo(0, H);
+  for (let i = 0; i <= 10; i++) {
+    const p = points[(start + i) % points.length];
+    c.lineTo(i * seg - shift, H * p);
+  }
+  c.lineTo(W, H); c.closePath(); c.fill();
+}
+function frame(now) {
+  const dt = Math.min(50, now - last); last = now;
+  // Slow enough to tap things; with a mouse, the drive eases to a stop while the pointer is on a thing.
+  pace += ((hover ? 0 : 1) - pace) * Math.min(1, dt / 180);
+  const sp = +document.getElementById('spd').value * 0.4 * pace;
+  if (!held) dist += dt * 0.12 * sp;
+  const p = pal();
+  const g = c.createLinearGradient(0, 0, 0, H * .7);
+  g.addColorStop(0, p.sky[0]); g.addColorStop(1, p.sky[1]);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  if (p.light < .5) { c.fillStyle = '#fff'; stars.forEach(([x, y]) => c.fillRect(x * W, y * H, 1.5, 1.5)); c.font = '48px serif'; c.fillText('🌙', W * .8, H * .18); }
+  else { c.fillStyle = p.light < 1 ? '#ffb36b' : '#fff3a8'; c.beginPath(); c.arc(W * .8, H * (p.light < 1 ? .42 : .16), 40, 0, 7); c.fill(); }
+  // clouds
+  c.font = '54px serif'; c.globalAlpha = .85;
+  for (let i = 0; i < 4; i++) c.fillText('☁️', ((i * 0.3 - dist * 0.00002 * (i + 1)) % 1.2 + 1.2) % 1.2 * W - 60, H * (.1 + i * .05));
+  c.globalAlpha = 1;
+  hills(L[0], 0, p.hills[0], .15);
+  hills(L[1], 0, p.hills[1], .35);
+  hills(L[2], 0, p.hills[2], .7);
+  // road
+  const ry = H * .78;
+  c.fillStyle = p.road; c.fillRect(0, ry, W, H * .16);
+  c.fillStyle = '#ffd23f';
+  const dash = 80, off = (dist * 1.6) % (dash * 2);
+  for (let x = -off; x < W; x += dash * 2) c.fillRect(x, ry + H * .075, dash, 5);
+  c.fillStyle = p.hills[2]; c.fillRect(0, ry + H * .16, W, H);
+  // roadside things
+  if (r() < 0.012 * sp * dt / 16) spawn();
+  for (let i = things.length - 1; i >= 0; i--) {
+    const t = things[i];
+    if (!held) t.x -= dt * 0.00028 * sp * (t.side ? 1.4 : 1);
+    if (t.x < -0.1) { things.splice(i, 1); continue; }
+    c.font = `${(t.side ? 64 : 40) * t.s}px serif`;
+    c.fillText(t.k, t.x * W, t.side ? H * .97 : ry - 4);
+    const fs = (t.side ? 64 : 40) * t.s;
+    t.cx = t.x * W + fs * 0.45; t.cy = (t.side ? H * .97 : ry - 4) - fs * 0.38; t.r = fs * 0.6;
+  }
+  if (hover && !things.includes(hover)) hover = null;
+  if (focus && things.includes(focus) && guide.active >= 0) KN_GUIDE.ring(c, focus.cx, focus.cy, focus.r, SPOT[guide.active].name, now);
+  // our car
+  const bounce = Math.sin(now / 90) * 1.5;
+  c.save(); c.translate(W * .28, ry + H * .1 + bounce); c.scale(-1, 1);
+  c.font = '72px serif'; c.fillText('🚙', -36, 0);
+  c.restore();
+  if (p.light < .5) { c.fillStyle = 'rgba(255,240,170,.18)'; c.beginPath(); c.moveTo(W * .28 + 36, ry + H * .08); c.lineTo(W * .28 + 260, ry + H * .02); c.lineTo(W * .28 + 260, ry + H * .16); c.fill(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+// Tap something to find out about it; drag sideways to roll the scenery back and forth.
+let held = null, hover = null, pace = 1;
+const thingAt = (e) => {
+  const b = cv.getBoundingClientRect(), mx = e.clientX - b.left, my = e.clientY - b.top;
+  return things.filter((q) => q.cx !== undefined && Math.hypot(q.cx - mx, q.cy - my) < q.r).sort((a, q) => Math.hypot(a.cx - mx, a.cy - my) - Math.hypot(q.cx - mx, q.cy - my))[0] || null;
+};
+cv.onpointerleave = () => { hover = null; cv.style.cursor = ''; };
+cv.onpointerdown = (e) => { held = { x: e.clientX, x0: e.clientX, moved: false }; cv.setPointerCapture(e.pointerId); };
+cv.onpointermove = (e) => {
+  if (!held) {
+    if (e.pointerType === 'mouse') { hover = thingAt(e); cv.style.cursor = hover ? 'pointer' : ''; }
+    return;
+  }
+  const dx = e.clientX - held.x;
+  if (!held.moved && Math.abs(e.clientX - held.x0) < 6) return;
+  held.moved = true; held.x = e.clientX;
+  const dd = -dx / 1.6;   // the road's dashes move with the finger
+  dist = Math.max(0, dist + dd);
+  things.forEach((t) => (t.x -= dd * 0.00028 / 0.12 * (t.side ? 1.4 : 1)));
+};
+cv.onpointerup = cv.onpointercancel = (e) => {
+  const tap = held && !held.moved && e.type === 'pointerup';
+  held = null;
+  if (!tap) return;
+  const t = thingAt(e);
+  if (!t) { guide.pick(-1); focus = null; return; }
+  guide.pick(SPOT.findIndex((s) => s.icon === t.k)); focus = t;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{
+ "title": "Micro World",
+ "icon": "🔬",
+ "tagline": "Shrink down to see the world too small for your eyes.",
+ "theme": {
+  "bg": "#e6fbf4",
+  "card": "#ffffff",
+  "ink": "#123a30",
+  "accent": "#13a37a"
+ },
+ "exhibits": [
+  {
+   "i": "🔬",
+   "t": "The Microscope",
+   "s": "Making small things big",
+   "x": "A microscope uses lenses to make tiny things look much bigger. Over 350 years ago, Antonie van Leeuwenhoek made his own microscopes and was amazed to see \"little animals\" swimming in a drop of pond water.",
+   "f": "Some modern electron microscopes can see things a million times smaller than a millimetre.",
+   "scope": "pond"
+  },
+  {
+   "i": "🧫",
+   "t": "Cells",
+   "s": "Building blocks of life",
+   "x": "All living things are made of cells. Some living things, like bacteria, are just one cell. You are made of around 30 trillion cells!\nPlant cells have tough walls. Animal cells are softer.",
+   "f": "The biggest single cell you can easily see is an ostrich egg yolk.",
+   "see": "cell",
+   "scope": "cells"
+  },
+  {
+   "i": "🦠",
+   "t": "Bacteria",
+   "s": "Tiny but mighty",
+   "x": "Bacteria are single-celled living things found everywhere: in soil, in water, and in you. Most are harmless or helpful. Bacteria in your tummy help digest food.\nA few kinds can make us sick, which is why we wash our hands.",
+   "f": "There are more bacteria in your body than there are people on Earth.",
+   "see": "bacteria",
+   "scope": "bacteria"
+  },
+  {
+   "i": "🐻",
+   "t": "Tardigrades",
+   "s": "Water bears",
+   "x": "Tardigrades are tiny eight-legged animals, smaller than a grain of sand, that live in moss and water. They look like chubby bears.\nThey can survive freezing, boiling, and even a trip to outer space by drying up and waiting.",
+   "f": "Tardigrades have been found everywhere from mountaintops to the deep sea.",
+   "scope": "tardigrade"
+  },
+  {
+   "i": "❄️",
+   "t": "Snowflake Up Close",
+   "s": "Ice crystals",
+   "x": "Under a microscope, snowflakes show beautiful six-sided patterns. Each one grows a little differently as it falls through the cloud, so no two look exactly alike.",
+   "f": "Wilson Bentley, a farmer in Vermont, USA, photographed over 5,000 snowflakes through a microscope.",
+   "scope": "snowflake"
+  },
+  {
+   "i": "🌼",
+   "t": "Pollen",
+   "s": "Flower dust",
+   "x": "Pollen grains are tiny specks made by flowers. Under a microscope, some are spiky balls, some look like footballs and some have little air bags to float on the wind.",
+   "f": "Scientists can tell which plants grew long ago by finding old pollen buried in mud.",
+   "see": "plant",
+   "scope": "pollen"
+  },
+  {
+   "i": "🧬",
+   "t": "DNA",
+   "s": "The recipe of life",
+   "x": "Inside cells is DNA, a long, twisty molecule shaped like a spiral ladder. DNA holds the instructions for how a living thing grows. It is why you might have your family's eyes or hair colour.",
+   "f": "If you uncoiled all the DNA in one of your cells, it would be about 2 metres long.",
+   "see": "cell",
+   "scope": "dna"
+  },
+  {
+   "i": "🟢",
+   "t": "Diatoms",
+   "s": "Glass jewels of the sea",
+   "x": "Diatoms are tiny algae that live in water and build shells out of glass. Under a microscope they look like jewels: stars, circles, boats and triangles.\nThey make a lot of the oxygen we breathe.",
+   "f": "Diatoms and other tiny ocean plants make roughly half of the oxygen on Earth.",
+   "see": "ocean",
+   "scope": "diatoms"
+  }
+ ]
+}

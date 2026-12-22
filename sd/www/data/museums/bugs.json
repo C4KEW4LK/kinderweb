@@ -1,0 +1,238 @@
+{
+ "title": "Bug Hall",
+ "icon": "🐞",
+ "tagline": "Six legs, eight legs, lots of legs. Meet the creepy-crawlies.",
+ "theme": {
+  "bg": "#eef7e4",
+  "card": "#ffffff",
+  "ink": "#22331a",
+  "accent": "#4f8f2a"
+ },
+ "egg": 5,
+ "eggAt": 1,
+ "exhibits": [
+  {
+   "i": "🐜",
+   "t": "Ants",
+   "s": "Super-strong teamwork",
+   "x": "Ants live in colonies that can have millions of members. Each ant has a job: the queen lays eggs, workers find food and soldiers guard the nest.\nAnts talk by leaving smelly trails called pheromones.",
+   "f": "Some ants can carry many times their own body weight.",
+   "see": "ant",
+   "img": {
+    "u": "data/photos/bug-ants.webp",
+    "t": "A red ant on a flower",
+    "spots": [
+     [
+      "Head",
+      0.33,
+      0.38,
+      "Ants smell and touch with their antennae, and talk to each other with smells."
+     ],
+     [
+      "Six legs",
+      0.57,
+      0.68,
+      "Like all insects, ants have six legs."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🪲",
+   "t": "Beetles",
+   "s": "The biggest bug family",
+   "x": "There are more kinds of beetle than any other animal on Earth: about 400,000 known species! They have hard wing covers that protect their flying wings.\nDung beetles roll balls of dung and can steer by the Milky Way at night.",
+   "f": "Nearly one in every four known animal species is a beetle.",
+   "see": "insect",
+   "img": {
+    "u": "data/photos/bug-beetles.webp",
+    "t": "A stag beetle",
+    "spots": [
+     [
+      "Jaws",
+      0.5,
+      0.2,
+      "These big \"antlers\" are jaws. Male stag beetles use them to wrestle."
+     ],
+     [
+      "Wing cases",
+      0.5,
+      0.7,
+      "Hard wing cases cover and protect the beetle's flying wings."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🐝",
+   "t": "Honeybees",
+   "s": "The pollinators",
+   "x": "Bees visit flowers to collect nectar and pollen. As they go, they carry pollen from flower to flower, which helps plants make fruit and seeds.\nBees tell each other where flowers are by doing a \"waggle dance\".",
+   "f": "To make one jar of honey, bees visit around two million flowers.",
+   "see": "bee",
+   "img": {
+    "u": "data/photos/lk-bee.webp",
+    "t": "A honeybee collecting pollen",
+    "spots": [
+     [
+      "Pollen basket",
+      0.62,
+      0.45,
+      "Bees pack pollen onto their back legs to carry it home."
+     ],
+     [
+      "Fuzzy hairs",
+      0.45,
+      0.3,
+      "Pollen sticks to the bee's fuzzy hairs."
+     ],
+     [
+      "Wings",
+      0.7,
+      0.12,
+      "Bees beat their wings about 200 times a second, which makes the buzz."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦋",
+   "t": "Butterflies",
+   "s": "Amazing change",
+   "x": "A butterfly starts as an egg, hatches into a caterpillar, builds a chrysalis and comes out with wings. This change is called metamorphosis.\nMonarch butterflies fly thousands of kilometres between Canada and Mexico.",
+   "f": "Butterflies taste with their feet!",
+   "see": "butterfly",
+   "img": {
+    "u": "data/photos/bug-butterflies.webp",
+    "t": "A monarch butterfly drinking from a passion flower",
+    "spots": [
+     [
+      "Wings",
+      0.75,
+      0.3,
+      "Orange and black warn birds: monarchs taste horrible."
+     ],
+     [
+      "Flower",
+      0.3,
+      0.5,
+      "Butterflies drink sweet nectar through a long tube, like a straw."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🕷️",
+   "t": "Spiders",
+   "s": "Not insects!",
+   "x": "Spiders have eight legs, not six, so they are not insects: they are arachnids. They spin silk to make webs, wrap food and even fly on the wind.\nSpider silk is incredibly strong for how thin it is.",
+   "f": "Baby spiders can travel hundreds of kilometres by floating on silk threads. This is called ballooning.",
+   "img": {
+    "u": "data/photos/bug-spiders.webp",
+    "t": "A garden spider on its web",
+    "spots": [
+     [
+      "Body",
+      0.5,
+      0.42,
+      "A cross of white spots on its back gives the garden spider its other name: cross spider."
+     ],
+     [
+      "Eight legs",
+      0.8,
+      0.78,
+      "Count them: eight legs, so it is not an insect."
+     ],
+     [
+      "Web",
+      0.15,
+      0.2,
+      "The silk comes out of the back of the spider's body."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦗",
+   "t": "Crickets and Grasshoppers",
+   "s": "Insect music",
+   "x": "Crickets sing by rubbing their wings together. Grasshoppers rub their legs against their wings. Their \"ears\" are on their legs or bellies!",
+   "f": "You can estimate the temperature by counting how often a cricket chirps: they chirp faster when it is warmer.",
+   "img": {
+    "u": "data/photos/bug-crickets.webp",
+    "t": "A grasshopper",
+    "spots": [
+     [
+      "Back legs",
+      0.62,
+      0.62,
+      "Big back legs for jumping, and for making music by rubbing them on the wings."
+     ],
+     [
+      "Antennae",
+      0.1,
+      0.3,
+      "Grasshoppers have short antennae; crickets have very long ones."
+     ],
+     [
+      "Wings",
+      0.75,
+      0.48,
+      "Folded wings, for flying away."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "✨",
+   "t": "Fireflies",
+   "s": "Living lights",
+   "x": "Fireflies are beetles that make light in their bellies. They flash patterns to find each other. In some places, thousands of fireflies flash together at the same time.",
+   "f": "Firefly light makes almost no heat, so it is called \"cold light\".",
+   "img": {
+    "u": "data/photos/fire-firefly.webp",
+    "t": "A firefly, which is really a beetle",
+    "spots": [
+     [
+      "Head shield",
+      0.42,
+      0.45,
+      "A shield covers its head."
+     ],
+     [
+      "Tail",
+      0.82,
+      0.6,
+      "The light comes from the end of its belly."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🪳",
+   "t": "Stick Insects and Mantises",
+   "s": "Masters of disguise",
+   "x": "Stick insects look like twigs, and leaf insects look like leaves. Praying mantises can be green like grass or pink like orchid flowers.\nHiding in plain sight is called camouflage.",
+   "f": "Some stick insects are longer than your forearm.",
+   "see": "insect",
+   "img": {
+    "u": "data/photos/bug-sticks.webp",
+    "t": "A stick insect on a plant",
+    "spots": [
+     [
+      "Thin body",
+      0.45,
+      0.6,
+      "Long, thin and green, it looks just like a stem."
+     ],
+     [
+      "Legs",
+      0.25,
+      0.3,
+      "When the wind blows, it sways to look like a twig moving in the breeze."
+     ]
+    ]
+   }
+  }
+ ]
+}

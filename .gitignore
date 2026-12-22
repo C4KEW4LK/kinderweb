@@ -1,0 +1,12 @@
+# Build output and downloaded packages
+firmware/.pio/
+firmware/src/build_stamp.h
+flasher-site/
+__pycache__/
+
+# The packed encyclopedia (61 MB): rebuilt from a Vikidia ZIM by tools/import_zim.py
+sd/www/wiki/wiki.pack
+
+# Local self-signed certificate for tools/serve_flasher.py (made on first run)
+.flasher-cert/
+tools/.mock_gallery/

@@ -1,0 +1,229 @@
+{
+ "title": "Inventors’ Workshop",
+ "icon": "💡",
+ "tagline": "Every clever thing started as somebody saying \"what if...?\"",
+ "theme": {
+  "bg": "#fff8d6",
+  "card": "#ffffff",
+  "ink": "#2c2612",
+  "accent": "#d68f00"
+ },
+ "exhibits": [
+  {
+   "i": "🛞",
+   "t": "The Wheel",
+   "s": "About 5,500 years ago",
+   "x": "The wheel was first used for making pots before it was used on carts. With wheels and axles, people could move heavy loads much more easily.",
+   "f": "Wheels came quite late! People had boats, music and farming before wheels.",
+   "see": "wheel",
+   "img": {
+    "u": "data/photos/inv-wheel.webp",
+    "t": "The Ljubljana Marshes Wheel from Slovenia, about 5,200 years old: one of the oldest wooden wheels ever found",
+    "spots": [
+     [
+      "Wheel",
+      0.35,
+      0.25,
+      "Made from planks of ash wood, joined together and cut into a circle."
+     ],
+     [
+      "Axle",
+      0.62,
+      0.55,
+      "The axle, made of oak, joined two wheels under a cart."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "📜",
+   "t": "Writing",
+   "s": "Remembering on purpose",
+   "x": "Writing was invented about 5,000 years ago in Mesopotamia, with marks pressed into clay. Now ideas could be kept for later and sent far away.",
+   "f": "The earliest writing was mostly used for counting things like sheep and grain.",
+   "img": {
+    "u": "data/photos/inv-writing.webp",
+    "t": "A clay tablet from Uruk, in today's Iraq, about 5,200 years old",
+    "spots": [
+     [
+      "Picture signs",
+      0.42,
+      0.35,
+      "The earliest writing used little pictures pressed into wet clay with a reed. This tablet is a list of food handed out to workers."
+     ],
+     [
+      "Numbers",
+      0.76,
+      0.27,
+      "The round dents are numbers, pressed in with the round end of the reed."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🖨️",
+   "t": "The Printing Press",
+   "s": "Books for everyone",
+   "x": "Around 1440, Johannes Gutenberg built a printing press with movable metal letters. Books could be made quickly and cheaply, so many more people learned to read.\nEven earlier, printers in China and Korea printed with wooden blocks and movable type.",
+   "f": "Before printing, every book had to be copied by hand, which could take months.",
+   "img": {
+    "u": "data/photos/inv-press.webp",
+    "t": "A copy of Johannes Gutenberg's printing press, from the 1450s",
+    "spots": [
+     [
+      "Big screw",
+      0.3,
+      0.33,
+      "Turning the big screw pressed the paper hard onto inked metal letters."
+     ],
+     [
+      "Paper frame",
+      0.78,
+      0.45,
+      "The paper was held in this frame, then folded down over the letters."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "💡",
+   "t": "The Light Bulb",
+   "s": "Light at the flick of a switch",
+   "x": "Many inventors worked on electric light. In the late 1800s, Joseph Swan and Thomas Edison made bulbs that lasted long enough for homes.\nToday LED lights use much less electricity.",
+   "f": "An LED bulb can last more than 20 times longer than an old bulb.",
+   "see": "electricity",
+   "img": {
+    "u": "data/photos/inv-bulb.webp",
+    "t": "A light bulb with a glowing wire inside",
+    "spots": [
+     [
+      "Filament",
+      0.45,
+      0.55,
+      "A very thin wire that glows white hot when electricity flows through it."
+     ],
+     [
+      "Glass",
+      0.3,
+      0.25,
+      "The air is taken out of the glass, so the hot wire doesn't burn away."
+     ],
+     [
+      "Screw base",
+      0.45,
+      0.9,
+      "The metal base screws into the lamp and brings in the electricity."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "☎️",
+   "t": "The Telephone",
+   "s": "Voices through wires",
+   "x": "In 1876 Alexander Graham Bell made the first telephone call. Today phones fit in your pocket and can send pictures around the world in seconds.",
+   "f": "Bell's first words on the phone were \"Mr. Watson, come here, I want to see you.\"",
+   "img": {
+    "u": "data/photos/inv-telephone.webp",
+    "t": "A candlestick telephone, about 100 years old",
+    "spots": [
+     [
+      "Mouthpiece",
+      0.27,
+      0.12,
+      "You spoke into this cone."
+     ],
+     [
+      "Earpiece",
+      0.21,
+      0.5,
+      "You held this to your ear to listen."
+     ],
+     [
+      "Dial",
+      0.3,
+      0.83,
+      "Turn the dial for each number to choose who to call."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "✈️",
+   "t": "The Aeroplane",
+   "s": "Flying machines",
+   "x": "In 1903, Orville and Wilbur Wright made the first powered aeroplane flight. It lasted 12 seconds. Today, big planes carry hundreds of people across oceans.",
+   "f": "The Wright brothers' first flight was shorter than the wingspan of a modern jumbo jet.",
+   "img": {
+    "u": "data/photos/inv-plane.webp",
+    "t": "The first aeroplane flight, by the Wright brothers, 17 December 1903",
+    "spots": [
+     [
+      "Wright Flyer",
+      0.5,
+      0.36,
+      "Orville Wright lay on the bottom wing to steer. The first flight lasted 12 seconds."
+     ],
+     [
+      "Wilbur",
+      0.92,
+      0.47,
+      "His brother Wilbur ran alongside to watch."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "💻",
+   "t": "The Computer",
+   "s": "Thinking machines",
+   "x": "Early computers filled whole rooms. Ada Lovelace wrote what many call the first computer program in the 1840s, for a machine that was never finished.\nNow computers are in phones, cars, washing machines, and even this kinderweb box!",
+   "f": "The computer that helped land astronauts on the Moon was much less powerful than a modern calculator.",
+   "see": "computer",
+   "img": {
+    "u": "data/photos/inv-computer.webp",
+    "t": "Part of ENIAC, one of the first electronic computers, built in 1945",
+    "spots": [
+     [
+      "Panels",
+      0.55,
+      0.55,
+      "ENIAC filled a whole room with panels like these, full of switches and glowing tubes."
+     ],
+     [
+      "Cables",
+      0.88,
+      0.72,
+      "To give ENIAC a new job, people moved its cables around by hand."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🩹",
+   "t": "Medicine Inventions",
+   "s": "Keeping us well",
+   "x": "Vaccines teach your body to fight germs. Antibiotics like penicillin, discovered by Alexander Fleming in 1928, kill harmful bacteria. Simple inventions like soap save millions of lives.",
+   "f": "Fleming discovered penicillin by accident, when mould grew on a dish he had left out.",
+   "see": "bacteria",
+   "img": {
+    "u": "data/photos/inv-medicine.webp",
+    "t": "Alexander Fleming, who discovered penicillin, in his laboratory",
+    "spots": [
+     [
+      "Fleming",
+      0.33,
+      0.25,
+      "Alexander Fleming was a doctor who studied germs."
+     ],
+     [
+      "Dish",
+      0.62,
+      0.5,
+      "He grew bacteria in flat glass dishes. Mould on one of them led to penicillin."
+     ]
+    ]
+   }
+  }
+ ]
+}

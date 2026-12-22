@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Story Maker · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #eef6ff; }
+  .book { display: grid; grid-template-columns: 200px 1fr; gap: 16px; }
+  .pages { display: flex; flex-direction: column; gap: 8px; }
+  .pages button { border: 0; background: #fff; border-radius: 12px; padding: 10px; text-align: left; font-weight: 700; box-shadow: 0 3px 0 #d5e4f5; }
+  .pages button.cur { background: var(--sky); color: #fff; }
+  .page { background: #fffdf6; border-radius: 20px; padding: 20px; box-shadow: 0 6px 0 #d5e4f5; }
+  .pic { min-height: 190px; border: 3px dashed #cbd9ea; border-radius: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; font-size: 80px; padding: 10px; }
+  .pic button.e { font-size: 80px; border: 0; background: none; padding: 0; line-height: 1; }
+  .page textarea { font-size: 22px; min-height: 130px; margin-top: 12px; border-color: #cbd9ea; }
+  @media (max-width: 700px) { .book { grid-template-columns: 1fr; } .pages { flex-direction: row; overflow-x: auto; } }
+</style>
+</head>
+<body data-page="storymaker">
+<div class="wrap">
+  <div class="row" style="margin-bottom:12px">
+    <input type="text" id="title" maxlength="32" placeholder="Book title" style="font-size:22px;font-weight:800;flex:1;min-width:200px">
+    <label>Cover <button class="btn alt" id="cover" style="font-size:24px;padding:4px 12px">📗</button></label>
+    <button class="btn mint" id="read">📖 Read it</button>
+    <button class="btn" id="publish">🚀 Put it on the shelf</button>
+  </div>
+  <div class="book">
+    <div><div class="pages" id="pages"></div><button class="btn sky" id="addPage" style="margin-top:10px;width:100%">➕ Add a page</button></div>
+    <div class="page">
+      <div class="pic" id="pic"></div>
+      <textarea id="text" maxlength="400" placeholder="Once upon a time..."></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:10px">
+        <button class="btn alt" id="addPic">🖼️ Add a picture</button>
+        <button class="btn alt" id="delPage">🗑️ Delete page</button>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script src="assets/emoji.js"></script>
+<script>
+// Drafts stay on this device (per kid) until published to the gallery.
+let draftKey = 'kn-story-draft';
+let book = { title: '', cover: '📗', pages: [{ pic: '', text: '' }] }, cur = 0;
+function save() { localStorage.setItem(draftKey, JSON.stringify(book)); }
+function chars(s) { return Array.from(new Intl.Segmenter ? new Intl.Segmenter().segment(s) : s, (g) => g.segment || g); }
+function draw() {
+  document.getElementById('title').value = book.title;
+  document.getElementById('cover').textContent = book.cover;
+  document.getElementById('pages').innerHTML = book.pages.map((p, i) => `<button class="${i === cur ? 'cur' : ''}" data-i="${i}">Page ${i + 1} ${p.pic ? chars(p.pic)[0] : ''}</button>`).join('');
+  const p = book.pages[cur];
+  const pic = document.getElementById('pic');
+  pic.innerHTML = p.pic ? chars(p.pic).map((e, k) => `<button class="e" data-k="${k}" title="Tap to remove">${e}</button>`).join('') : '<span class="muted" style="font-size:18px">Add up to 4 pictures for this page</span>';
+  document.getElementById('text').value = p.text;
+}
+document.getElementById('pages').onclick = (e) => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; draw(); } };
+document.getElementById('pic').onclick = (e) => {
+  const b = e.target.closest('button.e'); if (!b) return;
+  const c = chars(book.pages[cur].pic); c.splice(+b.dataset.k, 1); book.pages[cur].pic = c.join(''); save(); draw();
+};
+document.getElementById('text').oninput = (e) => { book.pages[cur].text = e.target.value; save(); };
+document.getElementById('title').oninput = (e) => { book.title = e.target.value; save(); };
+document.getElementById('addPic').onclick = async () => {
+  if (chars(book.pages[cur].pic).length >= 4) return KN.toast('4 pictures fit on a page');
+  const e = await pickEmoji(); if (e) { book.pages[cur].pic += e; save(); draw(); }
+};
+document.getElementById('cover').onclick = async () => { const e = await pickEmoji(); if (e) { book.cover = e; save(); draw(); } };
+document.getElementById('addPage').onclick = () => { if (book.pages.length >= 20) return KN.toast('20 pages is the most'); book.pages.splice(cur + 1, 0, { pic: '', text: '' }); cur++; save(); draw(); };
+document.getElementById('delPage').onclick = () => { if (book.pages.length === 1) { book.pages = [{ pic: '', text: '' }]; } else { book.pages.splice(cur, 1); cur = Math.max(0, cur - 1); } save(); draw(); };
+document.getElementById('read').onclick = () => {
+  let i = 0;
+  const r = KN.el('<div class="kn-overlay"></div>');
+  const show = () => {
+    const p = book.pages[i];
+    r.innerHTML = `<div class="kn-dialog" style="max-width:640px"><div style="font-size:90px;min-height:110px">${KN.esc(p.pic)}</div><p style="font-size:22px">${KN.esc(p.text)}</p>
+      <div class="row" style="justify-content:space-between"><button class="btn alt p">${i ? '← Back' : '✕'}</button><span>${i + 1}/${book.pages.length}</span><button class="btn n">${i < book.pages.length - 1 ? 'Next →' : 'The End'}</button></div></div>`;
+    r.querySelector('.p').onclick = () => (i ? (i--, show()) : r.remove());
+    r.querySelector('.n').onclick = () => (i < book.pages.length - 1 ? (i++, show()) : r.remove());
+  };
+  show(); document.body.appendChild(r);
+};
+document.getElementById('publish').onclick = async () => {
+  if (!book.pages.some((p) => p.text.trim())) return KN.toast('Write something first!');
+  try {
+    await KN.saveCreation('story', book.title.trim() || 'My story', JSON.stringify({ v: 1, cover: book.cover, pages: book.pages }), 'json');
+    KN.dialog('<div class="big">📚🎉</div><h2>Your book is on the shelf!</h2><p>Everyone can read it in the <a href="stories.html">Story Shelf</a>.</p>');
+  } catch (err) { KN.toast('Could not save: ' + err.message); }
+};
+KN.ready.then((me) => {
+  draftKey = 'kn-story-draft-' + me.id;
+  try { const d = JSON.parse(localStorage.getItem(draftKey)); if (d && d.pages && d.pages.length) book = d; } catch (e) { /* new book */ }
+  draw();
+});
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Passport · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  body { background: #2c3e66; }
+  .book { max-width: 980px; margin: 16px auto 30px; padding: 0 12px; }
+  .cover { background: linear-gradient(135deg, #1d3d73, #12284d); color: #f4d27a; border-radius: 22px 22px 8px 8px; padding: 18px 22px;
+    display: flex; align-items: center; gap: 16px; box-shadow: 0 6px 0 #0d1c37; }
+  .cover h1 { margin: 0; letter-spacing: .12em; font-size: 26px; }
+  .cover .who { margin-left: auto; text-align: right; color: #fff; font-weight: 800; }
+  .cover .who small { display: block; color: #f4d27a; font-weight: 700; }
+  .meter { height: 10px; background: rgba(255,255,255,.15); border-radius: 6px; overflow: hidden; margin-top: 6px; width: 160px; margin-left: auto; }
+  .meter i { display: block; height: 100%; background: #f4d27a; }
+  .pages { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 14px; }
+  .page { background: #fbf6e8; border-radius: 10px; padding: 14px 16px 18px; position: relative;
+    background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(60,90,140,.06) 27px 28px); box-shadow: 0 4px 0 #d8cfb5; }
+  .page h2 { font-size: 18px; margin: 0 0 10px; color: #445; letter-spacing: .06em; text-transform: uppercase; display: flex; gap: 8px; align-items: center; }
+  .page h2 small { margin-left: auto; font-size: 13px; color: var(--soft); letter-spacing: 0; text-transform: none; }
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; justify-items: center; }
+  .slots a { text-decoration: none; display: grid; place-items: center; min-height: 112px; }
+  .empty { width: 104px; height: 92px; border: 2px dashed #c9bfa3; border-radius: 12px; display: grid; place-items: center; text-align: center;
+    color: #a69c82; font-size: 12px; font-weight: 700; padding: 6px; box-sizing: border-box; }
+  .empty b { display: block; font-size: 24px; opacity: .5; }
+  @media (max-width: 480px) { .cover { flex-wrap: wrap; } .cover .who { min-width: 0; } .cover h1 { font-size: 22px; } }
+  @media (hover: hover) { .slots a:hover .empty { border-color: #8f8466; color: #6d6450; } }
+</style>
+</head>
+<body data-page="passport">
+<div class="book">
+  <div class="cover"><span style="font-size:44px">🛂</span><h1>PASSPORT</h1><div class="who" id="who"></div></div>
+  <div class="pages" id="pages"></div>
+</div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const C = KN_CATALOG;
+function draw(me) {
+  const all = C.sites.filter((s) => s.st !== undefined && KN.allowed(s, me));
+  const got = all.filter((s) => KN.hasStamp(me.stamps, s.st));
+  document.getElementById('who').innerHTML = `${KN.esc(me.avatar || '')} ${KN.esc(me.name)}<small>${got.length} of ${all.length} stamps</small>
+    <div class="meter"><i style="width:${all.length ? (got.length / all.length) * 100 : 0}%"></i></div>`;
+  document.getElementById('pages').innerHTML = Object.entries(C.wings).map(([key, w]) => {
+    const sites = all.filter((s) => s.w === key);
+    if (!sites.length) return '';
+    const n = sites.filter((s) => KN.hasStamp(me.stamps, s.st)).length;
+    return `<section class="page"><h2>${w.i} ${KN.esc(w.t)}<small>${n} of ${sites.length}</small></h2><div class="slots">${sites.map((s) =>
+      `<a href="${s.u}" title="${KN.esc(s.t)}">${KN.hasStamp(me.stamps, s.st) ? KN.stampHTML(s) : `<div class="empty"><div><b>?</b>${KN.esc(s.d)}</div></div>`}</a>`).join('')}</div></section>`;
+  }).join('');
+}
+KN.ready.then(draw);
+</script>
+</body>
+</html>

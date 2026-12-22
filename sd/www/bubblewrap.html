@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bubble Wrap · kinderweb</title>
+<link rel="stylesheet" href="assets/kn.css">
+<style>
+  html, body { height: 100%; }
+  body { background: #dff3ff; height: 100vh; height: 100dvh; overflow: hidden; display: flex; flex-direction: column; }
+  .top { flex: none; display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; padding: 8px 12px 0; }
+  .count { font-size: 22px; font-weight: 900; }
+  .sheetno { font-weight: 800; color: var(--soft); }
+  .meter { flex: none; height: 10px; background: #fff; border-radius: 6px; overflow: hidden; width: min(600px, calc(100% - 24px)); margin: 6px auto 0; }
+  .meter i { display: block; height: 100%; background: linear-gradient(90deg, var(--sky), var(--purple)); transition: width .3s; }
+  .stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: 10px; }
+  .sheet { position: relative; touch-action: none; user-select: none; -webkit-user-select: none;
+    background: linear-gradient(135deg, rgba(255,255,255,.75), rgba(220,240,255,.6)); border-radius: 18px;
+    box-shadow: 0 8px 24px rgba(40,90,140,.18), inset 0 0 0 2px rgba(255,255,255,.8); }
+  .b { position: absolute; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 34% 30%, #fff 0 14%, rgba(255,255,255,.55) 22%, rgba(190,225,255,.45) 55%, rgba(120,180,235,.55) 100%);
+    box-shadow: inset -2px -3px 6px rgba(70,130,200,.35), 0 2px 3px rgba(60,110,170,.25); transition: transform .08s; }
+  /* popped: the rim stays round and flat; the middle has burst open */
+  .b.p { cursor: default; background: none; box-shadow: none; transform: rotate(var(--rot)) scale(.94); }
+  .b svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .b.pop { animation: pop .22s ease-out; }
+  @keyframes pop { 0% { transform: rotate(var(--rot)) scale(1.15); } 60% { transform: rotate(var(--rot)) scale(.8); } 100% { transform: rotate(var(--rot)) scale(.92); } }
+  .fresh { position: fixed; left: 50%; top: 45%; transform: translate(-50%, -50%); background: #fff; border-radius: 22px; padding: 18px 26px;
+    font-size: 26px; font-weight: 900; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.2); z-index: 20; animation: popin .3s ease-out; pointer-events: none; }
+  @keyframes popin { from { transform: translate(-50%, -50%) scale(.6); opacity: 0; } }
+</style>
+</head>
+<body data-page="bubblewrap">
+<div class="top"><span class="count" id="count">…</span><span class="sheetno" id="sheetno"></span>
+  <button class="btn alt sm" id="snd" title="Sound on or off">🔊</button></div>
+<div class="meter"><i id="meter" style="width:0"></i></div>
+<div class="stage" id="stage"><div class="sheet" id="sheet"></div></div>
+<script src="assets/catalog.js"></script>
+<script src="assets/kn.js"></script>
+<script>
+const N = 120;
+const sheetEl = document.getElementById('sheet'), stage = document.getElementById('stage');
+const els = [], popped = new Array(N).fill(false);
+let rev = -1, sheetNo = -1, sound = localStorage.getItem('kn-bubble-sound') !== 'off';
+
+// ---- sound: a short noisy "pop", a bit different each time ----
+let ac = null;
+function popSound(loud = 1) {
+  if (!sound) return;
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  const t = ac.currentTime, len = 0.06;
+  const buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4);
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.2;
+  f.frequency.setValueAtTime(1400 + Math.random() * 1600, t); f.frequency.exponentialRampToValueAtTime(500, t + len);
+  const g = ac.createGain(); g.gain.value = 0.9 * loud;
+  src.connect(f).connect(g).connect(ac.destination); src.start(t);
+}
+document.getElementById('snd').onclick = (e) => {
+  sound = !sound; localStorage.setItem('kn-bubble-sound', sound ? 'on' : 'off');
+  e.target.textContent = sound ? '🔊' : '🔇';
+};
+document.getElementById('snd').textContent = sound ? '🔊' : '🔇';
+
+// ---- layout: pick the column count that gives the biggest bubbles that fit ----
+// A flattened bubble with a burst hole: mostly smooth, torn jagged in two short places.
+function burst(seed) {
+  const r = KN.rng(seed * 7919 + 13), n = 36, pts = [];
+  const tears = [Math.floor(r() * n), Math.floor(r() * n)];
+  for (let j = 0; j < n; j++) {
+    let rad = 10.5 + Math.sin(j * 0.7 + seed) * 0.8 + r() * 0.8;         // a slightly lumpy hole
+    for (const t of tears) {
+      const d = Math.min(Math.abs(j - t), n - Math.abs(j - t));
+      if (d <= 1) rad += d ? -1 : 2.2 + r() * 1.8;                      // a few small torn points
+    }
+    const a = (j / n) * Math.PI * 2;
+    pts.push(`${(25 + rad * Math.cos(a)).toFixed(1)},${(25 + rad * Math.sin(a)).toFixed(1)}`);
+  }
+  const hole = 'M' + pts.join('L') + 'Z';
+  return `<svg viewBox="0 0 50 50"><defs><radialGradient id="g${seed}" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#eef7ff" stop-opacity=".75"/><stop offset=".7" stop-color="#b9d9f4" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#8fbfe8" stop-opacity=".7"/></radialGradient></defs>
+    <path fill-rule="evenodd" fill="url(#g${seed})" d="M25,1.5A23.5,23.5 0 1,1 24.99,1.5Z ${hole}"/>
+    <path d="${hole}" fill="none" stroke="#9cc6ea" stroke-width=".8" stroke-linejoin="round" opacity=".7"/>
+    <circle cx="25" cy="25" r="23.5" fill="none" stroke="#a9cdee" stroke-width="1"/></svg>`;
+}
+for (let i = 0; i < N; i++) {
+  const b = document.createElement('div'); b.className = 'b'; b.dataset.i = i;
+  b.style.setProperty('--rot', Math.floor(KN.rng(i + 101)() * 360) + 'deg');
+  sheetEl.appendChild(b); els.push(b);
+}
+function layout() {
+  const W = stage.clientWidth - 20, H = stage.clientHeight - 20;
+  let best = null;
+  for (let c = 6; c <= 24; c++) {
+    const r = Math.ceil(N / c);
+    const d = Math.min(W / (c + 0.5), H / ((r - 1) * 0.87 + 1));
+    const score = d * (N % c === 0 ? 1 : 0.88);   // prefer full rows
+    if (!best || score > best.score) best = { c, r, d, score };
+  }
+  const { c, r, d } = best, pad = d * 0.08;
+  sheetEl.style.width = (c + 0.5) * d + 'px';
+  sheetEl.style.height = ((r - 1) * 0.87 + 1) * d + 'px';
+  els.forEach((b, i) => {
+    const row = Math.floor(i / c), col = i % c;
+    b.style.width = b.style.height = d - pad * 2 + 'px';
+    b.style.left = (col + (row % 2 ? 0.5 : 0)) * d + pad + 'px';
+    b.style.top = row * 0.87 * d + pad + 'px';
+  });
+}
+new ResizeObserver(layout).observe(stage);
+
+// ---- popping (tap, or drag a finger across) ----
+function show(i, on, anim) {
+  popped[i] = on;
+  els[i].classList.toggle('p', on);
+  els[i].innerHTML = on ? burst(i + 1) : '';
+  if (on && anim) { els[i].classList.remove('pop'); void els[i].offsetWidth; els[i].classList.add('pop'); }
+}
+function counts(n) {
+  document.getElementById('count').textContent = `🫧 ${n} of ${N} popped`;
+  document.getElementById('meter').style.width = (n / N) * 100 + '%';
+}
+function fresh(text) {
+  const f = document.createElement('div'); f.className = 'fresh'; f.innerHTML = text;
+  document.body.appendChild(f); setTimeout(() => f.remove(), 2200);
+}
+async function pop(i) {
+  if (popped[i]) return;
+  show(i, true, true);
+  popSound();
+  if (navigator.vibrate) navigator.vibrate(12);
+  counts(popped.filter(Boolean).length);
+  try {
+    const d = await KN.api('/api/bubbles', { i });
+    if (d.done) fresh('🎉 Sheet finished!<br><span style="font-size:18px">Here comes a new one.</span>');
+    apply(d, false);
+  } catch (e) { show(i, false); counts(popped.filter(Boolean).length); }
+}
+let down = false;
+sheetEl.addEventListener('pointerdown', (e) => { down = true; const b = e.target.closest('.b'); if (b) pop(+b.dataset.i); });
+addEventListener('pointerup', () => (down = false));
+addEventListener('pointercancel', () => (down = false));
+sheetEl.addEventListener('pointermove', (e) => {
+  if (!down) return;
+  const b = document.elementFromPoint(e.clientX, e.clientY);
+  if (b && b.classList.contains('b')) pop(+b.dataset.i);
+});
+
+// ---- the shared sheet ----
+function apply(d, fromOthers) {
+  rev = d.rev;
+  if (!d.bits) return;
+  if (sheetNo >= 0 && d.sheet > sheetNo && fromOthers) fresh('✨ Someone finished the sheet!<br><span style="font-size:18px">Here is a new one.</span>');
+  sheetNo = d.sheet;
+  let quiet = 0;
+  for (let i = 0; i < N; i++) {
+    const on = !!((parseInt(d.bits.substr((i >> 3) * 2, 2), 16) >> (i & 7)) & 1);
+    if (on !== popped[i]) { show(i, on, on && fromOthers); if (on && fromOthers && quiet++ < 3) popSound(0.4); }
+  }
+  counts(d.count);
+  document.getElementById('sheetno').textContent = `Sheet #${(d.sheet || 0) + 1}`;
+}
+async function poll() { try { apply(await KN.api('/api/bubbles?rev=' + rev), rev >= 0); } catch (e) { /* try again */ } }
+KN.ready.then(() => { poll(); setInterval(poll, 2000); });
+</script>
+</body>
+</html>

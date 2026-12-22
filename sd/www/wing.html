@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kinderweb wing</title>
+<link rel="stylesheet" href="assets/kn.css">
+</head>
+<body>
+<div id="head" class="wing-head"></div>
+<div class="wrap"><div class="grid" id="sites"></div></div>
+<script src="assets/catalog.js"></script>
+<script>
+  // The page id must be known before kn.js runs, so the wing is read first.
+  const wingKey = new URLSearchParams(location.search).get('w') || 'explore';
+  document.body.dataset.page = 'wing-' + wingKey;
+  document.body.className = 'w-' + wingKey;
+  const wingSite = { id: 'wing-' + wingKey, w: wingKey, i: KN_CATALOG.wings[wingKey].i, t: KN_CATALOG.wings[wingKey].t, u: 'wing.html?w=' + wingKey };
+  KN_CATALOG.sites.push(wingSite);
+</script>
+<script src="assets/kn.js"></script>
+<script>
+  const w = KN_CATALOG.wings[wingKey];
+  document.title = w.t + ' · kinderweb';
+  document.getElementById('head').innerHTML = `<div style="font-size:64px">${w.i}</div><h1>${w.t}</h1><div style="font-size:18px;opacity:.9">${w.sub}</div>`;
+  KN.ready.then(() => {
+    const sites = KN_CATALOG.sites.filter((s) => s.w === wingKey && s.id !== wingSite.id && KN.allowed(s));
+    document.getElementById('sites').innerHTML = sites.map((s) =>
+      `<a class="tile" href="${s.u}"><span class="ic">${s.i}</span><b>${KN.esc(s.t)}</b><small>${KN.esc(s.d)}</small></a>`).join('');
+  });
+</script>
+</body>
+</html>

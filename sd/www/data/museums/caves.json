@@ -1,0 +1,222 @@
+{
+ "title": "Cave Crawl",
+ "icon": "🦇",
+ "tagline": "Grab a torch and squeeze through. There is a whole world under your feet.",
+ "theme": {
+  "bg": "#2a2522",
+  "card": "#3a332e",
+  "ink": "#f2e8dc",
+  "accent": "#e8a74c",
+  "onAccent": "#2a2522"
+ },
+ "exhibits": [
+  {
+   "i": "💧",
+   "t": "How Caves Are Made",
+   "s": "Water carves rock",
+   "x": "Most caves form in limestone. Rainwater soaks into the ground and picks up a little acid from soil. Over hundreds of thousands of years it slowly dissolves the rock, leaving tunnels and rooms.",
+   "f": "Some caves grow only about as fast as a fingernail's width every hundred years.",
+   "see": "cave",
+   "img": {
+    "u": "data/photos/cave-made.webp",
+    "t": "Gypsum \"chandeliers\" in Lechuguilla Cave, USA",
+    "spots": [
+     [
+      "Crystals",
+      0.3,
+      0.35,
+      "These white crystals grew slowly from minerals in the cave water."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🕯️",
+   "t": "Stalactites and Stalagmites",
+   "s": "Rock icicles",
+   "x": "Dripping water leaves behind tiny bits of minerals. Stalactites hang from the ceiling, and stalagmites grow up from the floor. When they meet, they make a column.\nA trick to remember: stalaCtites hold tight to the Ceiling, stalaGmites grow from the Ground.",
+   "f": "The longest stalactites are more than 20 metres long.",
+   "img": {
+    "u": "data/photos/cave-stalactites.webp",
+    "t": "Stalactites, stalagmites and columns in a cave",
+    "spots": [
+     [
+      "Stalactites",
+      0.68,
+      0.25,
+      "Stalactites hang tight to the ceiling."
+     ],
+     [
+      "Stalagmites",
+      0.55,
+      0.72,
+      "Stalagmites grow up from the ground."
+     ],
+     [
+      "Column",
+      0.28,
+      0.48,
+      "Where one grows down and another grows up, they can meet and make a column."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🏔️",
+   "t": "Son Doong",
+   "s": "Vietnam",
+   "x": "Son Doong in Vietnam is one of the largest cave passages on Earth. It is so big it has its own jungle and clouds inside!\nIn places, the roof has fallen in, letting sunlight reach the trees below.",
+   "f": "A whole city block of skyscrapers could fit inside parts of Son Doong.",
+   "img": {
+    "u": "data/photos/cave-son-doong.webp",
+    "t": "Son Doong cave in Vietnam",
+    "spots": [
+     [
+      "Hole in the roof",
+      0.5,
+      0.22,
+      "Where the roof fell in long ago, sunlight pours into the cave."
+     ],
+     [
+      "Jungle",
+      0.5,
+      0.45,
+      "Trees grow inside the cave, under the hole in the roof."
+     ],
+     [
+      "Explorers",
+      0.75,
+      0.7,
+      "The tiny people show how gigantic the cave is."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "✨",
+   "t": "Glowworm Caves",
+   "s": "New Zealand",
+   "x": "In the Waitomo Caves in New Zealand, the ceiling twinkles like a starry sky. The lights come from glowworms, fungus gnat larvae that glow to attract insects into sticky threads.",
+   "f": "Visitors float through the caves on boats in total silence so the glowworms keep shining.",
+   "img": {
+    "u": "data/photos/cave-glowworms.webp",
+    "t": "Glowworm threads in New Zealand",
+    "spots": [
+     [
+      "Glowworm",
+      0.45,
+      0.33,
+      "The glowworm hangs up here and glows to attract insects."
+     ],
+     [
+      "Sticky threads",
+      0.35,
+      0.6,
+      "Threads covered in drops of glue catch insects that fly towards the light."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🦇",
+   "t": "Cave Creatures",
+   "s": "Life in the dark",
+   "x": "Bats sleep in caves during the day and fly out at night. Some cave fish and salamanders live their whole lives in darkness and have no eyes at all.\nThey find food by feeling vibrations and by smell.",
+   "f": "The olm, a cave salamander from Europe, can live for about 100 years.",
+   "see": "bat",
+   "img": {
+    "u": "data/photos/cave-creatures.webp",
+    "t": "A greater horseshoe bat asleep in a cave, wrapped up in its wings",
+    "spots": [
+     [
+      "Nose leaf",
+      0.5,
+      0.62,
+      "The horseshoe-shaped flap round its nose aims the squeaks it uses to find its way in the dark."
+     ],
+     [
+      "Wings",
+      0.6,
+      0.8,
+      "Its wings are skin stretched between very long finger bones. Asleep, it wraps them round itself like a cloak."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "💎",
+   "t": "Crystal Cave",
+   "s": "Mexico",
+   "x": "Deep under a mine in Naica, Mexico, there is a cave full of giant crystals of a mineral called selenite. Some are longer than a bus.\nIt is so hot inside that explorers had to wear special cooling suits.",
+   "f": "The biggest Naica crystals are about 12 metres long.",
+   "img": {
+    "u": "data/photos/cave-crystals.webp",
+    "t": "The giant crystals of Naica, Mexico",
+    "spots": [
+     [
+      "Crystal",
+      0.6,
+      0.4,
+      "Each beam is one single crystal of selenite."
+     ],
+     [
+      "Explorer",
+      0.77,
+      0.75,
+      "Look how small the explorer is next to the crystals!"
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🧊",
+   "t": "Ice Caves",
+   "s": "Frozen palaces",
+   "x": "Some caves stay frozen all year. Inside Eisriesenwelt in Austria, there are ice waterfalls and frozen lakes.\nGlacier caves form inside glaciers when meltwater carves tunnels through the ice, and they glow blue.",
+   "f": "Glacier ice looks blue because thick ice soaks up red light.",
+   "img": {
+    "u": "data/photos/cave-ice.webp",
+    "t": "An ice cave in the Perito Moreno glacier, Argentina",
+    "spots": [
+     [
+      "Ice cave",
+      0.65,
+      0.8,
+      "Water has melted a tunnel into the bottom of the glacier."
+     ],
+     [
+      "Glacier",
+      0.5,
+      0.3,
+      "The glacier is a river of ice, slowly sliding down from the mountains."
+     ]
+    ]
+   }
+  },
+  {
+   "i": "🔦",
+   "t": "Cave Explorers",
+   "s": "Speleologists",
+   "x": "People who explore caves are called cavers or speleologists. They wear helmets with lights, carry three light sources, and never explore alone.\nSome caves have never been fully explored. There may be giant rooms nobody has ever seen.",
+   "f": "Mammoth Cave in Kentucky, USA, is the longest known cave system, with more than 680 kilometres of passages mapped.",
+   "img": {
+    "u": "data/photos/cave-explorers.webp",
+    "t": "A caver squeezing through a cave",
+    "spots": [
+     [
+      "Helmet light",
+      0.4,
+      0.42,
+      "A light on the helmet leaves both hands free for climbing."
+     ],
+     [
+      "Crystals",
+      0.85,
+      0.12,
+      "Delicate crystals: cavers are careful never to touch them."
+     ]
+    ]
+   }
+  }
+ ]
+}
