@@ -13,9 +13,11 @@ reviewed for security or tested widely. Use it as a starting point, not a finish
 |---|---|
 | ![The dongle's screen showing a QR code to join its Wi-Fi](docs/screenshots/device-qr.png) | ![The dongle's screen showing its Wi-Fi name and that it is open](docs/screenshots/device-wifi.png) |
 
-| Home page | The Morning Owl | Microscope |
-|---|---|---|
-| ![The kinderweb home page](docs/screenshots/index.png) | ![The Morning Owl, kinderweb's daily paper](docs/screenshots/owl.png) | ![The microscope, looking at pond water](docs/screenshots/microscope.png) |
+| Home page | The Morning Owl |
+|---|---|
+| ![The kinderweb home page](docs/screenshots/index.png) | ![The Morning Owl, kinderweb's daily paper](docs/screenshots/owl.png) |
+| **Microscope** | **Encyclopedia (Vikidia article)** |
+| ![The microscope, looking at pond water](docs/screenshots/microscope.png) | ![The encyclopedia's Volcano article from Vikidia](docs/screenshots/encyclopedia.png) |
 
 ```
 firmware/                 PlatformIO project for the dongle (C++, Arduino core 2)
