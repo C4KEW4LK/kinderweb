@@ -9,6 +9,10 @@ real internet.
 **This is a proof of concept.** It works on the dongle it was built on, but it hasn't been hardened,
 reviewed for security or tested widely. Use it as a starting point, not a finished product.
 
+| Home page | The Morning Owl | Microscope |
+|---|---|---|
+| ![The kinderweb home page](docs/screenshots/index.png) | ![The Morning Owl, kinderweb's daily paper](docs/screenshots/owl.png) | ![The microscope, looking at pond water](docs/screenshots/microscope.png) |
+
 ```
 firmware/                 PlatformIO project for the dongle (C++, Arduino core 2)
   src/                    the web server, API, screen, button, LED, SD storage
