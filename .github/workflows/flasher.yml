@@ -1,0 +1,71 @@
+# Build the firmware and the web flasher site, then publish it on GitHub Pages.
+# The encyclopedia pack (sd/www/wiki/wiki.pack, 62 MB) is not in git: it is downloaded from the
+# release named in WIKI_RELEASE and checked against tools/wiki.pack.sha256.
+# Repo Settings -> Pages -> Source must be "GitHub Actions".
+name: Flasher site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  WIKI_RELEASE: v0.1
+  TZ: Australia/Sydney   # build times shown on the flasher and caregiver pages
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+
+      - name: Install PlatformIO
+        run: pip install platformio
+
+      - name: Build firmware
+        run: cd firmware && pio run
+
+      - name: Fetch the encyclopedia pack
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download "$WIKI_RELEASE" --repo "$GITHUB_REPOSITORY" --pattern wiki.pack --dir sd/www/wiki
+          sha256sum -c tools/wiki.pack.sha256
+
+      - name: Date the encyclopedia by its last commit
+        run: touch -d "$(git log -1 --format=%cI -- sd/www/wiki/cards.json.gz)" sd/www/wiki/cards.json.gz
+
+      - name: Build flasher site
+        run: ./tools/make_flasher.sh
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: flasher-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -29,6 +29,7 @@ tools/
   build_stamp.py          PlatformIO pre-script: stamps the build time into the firmware
   make_flasher.sh         build flasher-site/: firmware images, SD zips and the flasher page
   serve_flasher.py        serve flasher-site/ over https so browsers allow flashing
+  wiki.pack.sha256        checksum of the encyclopedia pack the Pages build downloads
   flasher/                the flasher page template and esptool-js
 ```
 
@@ -157,7 +158,13 @@ in `sd/licenses/THIRD_PARTY_NOTICES.md`.
 
 ## Updating from a browser (web flasher)
 
-If the computer you build on can't reach the dongle's USB port, build a small flasher website and open
+The flasher site is built and published on GitHub Pages by `.github/workflows/flasher.yml` on every
+push to main: https://c4kew4lk.github.io/kinderweb/. The encyclopedia pack isn't in git; the workflow
+downloads `wiki.pack` from the release named in the workflow (`WIKI_RELEASE`) and checks it against
+`tools/wiki.pack.sha256`. After re-importing the wiki, attach the new pack to a release, update that
+checksum (`sha256sum sd/www/wiki/wiki.pack > tools/wiki.pack.sha256`) and, if needed, `WIKI_RELEASE`.
+
+To build it locally instead: if the computer you build on can't reach the dongle's USB port, build a small flasher website and open
 it from the computer the dongle is plugged into:
 
     cd firmware && pio run && cd ..
